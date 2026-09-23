@@ -1,0 +1,863 @@
+{
+  "teams": [
+    {
+      "id": "corsa",
+      "name": "FRC Corsa",
+      "vehicle_type": "Go-Kart",
+      "category_badge": "Go-Kart",
+      "competition": "FMAE & MMS (Mega Motorsports Series)",
+      "month": "October 4-7 & Oct 31 - Nov 4",
+      "color_accent": "#0062FF",
+      "tagline": "Precision-tuned karts engineered for maximum apex speed.",
+      "description": "FRC Corsa is FISAT's dedicated sprint go-kart division. Focused on lightweight chassis dynamics, high-RPM gearing, and laser-accurate telemetry for national tarmac circuits.",
+      "banner_url": "/images/events/event-corsa.jpeg",
+      "image_url": "/images/teams/team-corsa.jpeg",
+      "specs": {
+        "engine": "125cc 2-Stroke Tuned",
+        "top_speed": "115 km/h",
+        "chassis": "Chromoly 4130 Spaceframe",
+        "weight": "84 kg (dry)",
+        "tires": "Vega Slick Competition Compounds"
+      },
+      "lead_name": "Arjun Ramesh",
+      "lead_contact": "arjun.corsa@fisat.ac.in",
+      "members_count": 24,
+      "achievements": [
+        "Best Acceleration Award - MMS 2025",
+        "Top 5 Overall - National Karting Championship",
+        "Best Engineering Design Trophy"
+      ],
+      "socials": {
+        "instagram": "https://instagram.com",
+        "linkedin": "https://linkedin.com"
+      }
+    },
+    {
+      "id": "forza",
+      "name": "FRC Forza",
+      "vehicle_type": "BAJA SAE",
+      "category_badge": "BAJA SAE",
+      "competition": "SAE BAJA INDIA & International BAJA",
+      "month": "Jan 5-10",
+      "color_accent": "#0284C7",
+      "tagline": "Purpose-built all-terrain beast that conquers rock crawls, dunes, and 4-hour endurance tracks.",
+      "description": "FRC Forza designs, fabricates, and races rugged single-seat ATVs engineered to survive extreme off-road punishment. Features custom locked diffs, high-travel double wishbones, and hardened roll-cages.",
+      "banner_url": "/images/events/event-forza.jpeg",
+      "image_url": "/images/teams/team-forza.jpeg",
+      "specs": {
+        "engine": "Briggs & Stratton 10HP Vanguard",
+        "suspension": "Custom Fox Podium Double Wishbone (10\" travel)",
+        "chassis": "Continuous Seamless Tubing FIA-Spec",
+        "transmission": "Custom CVT with Gaged Tuned Flyweights",
+        "curb_weight": "162 kg"
+      },
+      "lead_name": "Rahul Nair",
+      "lead_contact": "rahul.forza@fisat.ac.in",
+      "members_count": 32,
+      "achievements": [
+        "Rank 4 Endurance Race - BAJA SAE India 2025",
+        "1st Place Rock Crawl & Hill Climb Challenge",
+        "Safest Vehicle Award - Pithampur Proving Grounds"
+      ],
+      "socials": {
+        "instagram": "https://instagram.com",
+        "linkedin": "https://linkedin.com"
+      }
+    },
+    {
+      "id": "redline",
+      "name": "FRC Redline",
+      "vehicle_type": "MotoGP Prototype",
+      "category_badge": "MotoGP",
+      "competition": "FMAE National Moto Student Championship",
+      "month": "Oct 31 - Nov 4",
+      "color_accent": "#0284C7",
+      "tagline": "Two-wheeled supersport prototype engineered from the ground up for high-angle lean angles.",
+      "description": "Redline pioneers university-level motorcycle engineering. Complete aerodynamic fairings, custom trellis chassis, and rider telemetry dialled in from computer telemetry.",
+      "banner_url": "/images/events/event-redline.jpeg",
+      "image_url": "/images/teams/team-redline.jpeg",
+      "specs": {
+        "powertrain": "250cc DOHC Liquid Cooled",
+        "chassis": "Trellis Chromium Molybdenum",
+        "lean_angle": "58 degrees capability",
+        "electronics": "Custom CAN-bus with Quickshifter",
+        "weight": "102 kg"
+      },
+      "lead_name": "Gautham Krishna",
+      "lead_contact": "gautham.redline@fisat.ac.in",
+      "members_count": 18,
+      "achievements": [
+        "Pole Position - FMAE Moto Qualifying 2025",
+        "Best Aerodynamic Package Innovation",
+        "Fastest Lap Award - Kari Motor Speedway"
+      ],
+      "socials": {
+        "instagram": "https://instagram.com",
+        "linkedin": "https://linkedin.com"
+      }
+    },
+    {
+      "id": "zeon",
+      "name": "FRC Zeon",
+      "vehicle_type": "E-Scooter",
+      "category_badge": "E-Scooter",
+      "competition": "ETWDC (Electric Two-Wheeler Design Competition)",
+      "month": "Jan",
+      "color_accent": "#0EA5E9",
+      "tagline": "Clean electric mobility engineered for next-generation urban transit.",
+      "description": "FRC Zeon focuses on electrified micro-mobility. The team crafts custom modular lithium battery packs, in-house CAN Battery Management Systems (BMS), and regenerative braking controllers.",
+      "banner_url": "/images/events/event-zeon.jpeg",
+      "image_url": "/images/teams/team-zeon.jpeg",
+      "specs": {
+        "motor": "4.5 kW Mid-Drive PMSM",
+        "battery_pack": "72V 45Ah NMC Smart Thermal Pack",
+        "range": "120 km per charge",
+        "acceleration": "0-50 km/h in 3.4 seconds",
+        "bms": "Custom IoT-enabled Telemetry Controller"
+      },
+      "lead_name": "Sneha Kurian",
+      "lead_contact": "sneha.zeon@fisat.ac.in",
+      "members_count": 22,
+      "achievements": [
+        "1st Place Overall - ETWDC National 2025",
+        "Best Battery Thermal Management Innovation",
+        "Clean Tech Student Patent Award"
+      ],
+      "socials": {
+        "instagram": "https://instagram.com",
+        "linkedin": "https://linkedin.com"
+      }
+    },
+    {
+      "id": "kaizen",
+      "name": "FRC Kaizen",
+      "vehicle_type": "Formula Student (F1)",
+      "category_badge": "Formula Student",
+      "competition": "Imperial & Formula Bharat",
+      "month": "Jan 19-24",
+      "color_accent": "#38BDF8",
+      "tagline": "Formula-style open-wheel single seater engineered for peak aerodynamic downforce.",
+      "description": "Kaizen represents the pinnacle of collegiate motorsport engineering at FISAT. Incorporating carbon-fiber aerofoils, undertray venturis, pushrod suspensions, and real-time motec engine management.",
+      "banner_url": "/images/events/event-kaizen.jpeg",
+      "image_url": "/images/teams/team-kaizen.jpeg",
+      "specs": {
+        "engine": "KTM Duke 390 Balanced & Ported",
+        "aero_package": "Carbon Fiber Front & Rear Multi-element Wings",
+        "downforce": "85 kg @ 80 km/h",
+        "acceleration_0_100": "3.8 seconds",
+        "suspension": "Double Wishbone with Push-rod Dampers"
+      },
+      "lead_name": "Devanand M.",
+      "lead_contact": "devanand.kaizen@fisat.ac.in",
+      "members_count": 38,
+      "achievements": [
+        "Best Cost & Manufacturing Report - Formula Bharat",
+        "3rd Place Skidpad & Dynamic Autocross",
+        "Spirit of Formula Student Trophy"
+      ],
+      "socials": {
+        "instagram": "https://instagram.com",
+        "linkedin": "https://linkedin.com"
+      }
+    },
+    {
+      "id": "stellar",
+      "name": "FRC Stellar",
+      "vehicle_type": "Autonomous Drone",
+      "category_badge": "Drone / UAV",
+      "competition": "ADDC (Autonomous Drone Development Challenge)",
+      "month": "Oct 16-17",
+      "color_accent": "#2563EB",
+      "tagline": "Autonomous aerial platform equipped with AI perception, obstacle avoidance, and precision navigation.",
+      "description": "FRC Stellar designs multi-rotor and VTOL aerial platforms. Harnessing ROS2, Jetson edge AI computing, stereo vision depth mapping, and precision payload dropping systems.",
+      "banner_url": "/images/events/event-stellar.jpeg",
+      "image_url": "/images/teams/team-stellar.jpeg",
+      "specs": {
+        "airframe": "Toray T700 Carbon Fiber Hexacopter",
+        "compute": "NVIDIA Jetson Orin Nano + Pixhawk 6X",
+        "perception": "Stereolabs ZED 2i Stereo Vision + LiDAR",
+        "endurance": "38 minutes hover",
+        "payload_capacity": "3.5 kg payload release"
+      },
+      "lead_name": "Kavya Menon",
+      "lead_contact": "kavya.stellar@fisat.ac.in",
+      "members_count": 20,
+      "achievements": [
+        "1st Place Autonomous Navigation - ADDC 2025",
+        "Best Computer Vision Algorithm Implementation",
+        "Fastest Target Recognition Award"
+      ],
+      "socials": {
+        "instagram": "https://instagram.com",
+        "linkedin": "https://linkedin.com"
+      }
+    },
+    {
+      "id": "falcon",
+      "name": "FRC Falcon",
+      "vehicle_type": "Fixed-Wing Flight Platform",
+      "category_badge": "Aerospace",
+      "competition": "DDC (Drone Development Challenge - Long Range)",
+      "month": "February",
+      "color_accent": "#1D4ED8",
+      "tagline": "Fixed-wing long-endurance aircraft tailored for aero-modelling and heavy payload air-drops.",
+      "description": "Falcon develops high-aspect ratio fixed-wing UAVs. With balsa-carbon hybrid spars, laminar flow airfoils, long-range telemetry links, and aerodynamic wind-tunnel validation.",
+      "banner_url": "/images/events/event-falcon.jpeg",
+      "image_url": "/images/teams/team-falcon.jpeg",
+      "specs": {
+        "wingspan": "2.4 meters",
+        "mtow": "6.5 kg Max Takeoff Weight",
+        "glide_ratio": "14:1",
+        "range": "25 km operational radius",
+        "propulsion": "High Torque Sunnysky Brushless Motor"
+      },
+      "lead_name": "Nikhil Varma",
+      "lead_contact": "nikhil.falcon@fisat.ac.in",
+      "members_count": 16,
+      "achievements": [
+        "Payload Fraction Champion - DDC 2025",
+        "Aero Design Excellence First Runner-Up",
+        "Longest Sustained Flight Record"
+      ],
+      "socials": {
+        "instagram": "https://instagram.com",
+        "linkedin": "https://linkedin.com"
+      }
+    },
+    {
+      "id": "ionix",
+      "name": "FRC Ionix",
+      "vehicle_type": "Electric Go-Kart",
+      "category_badge": "EV Kart",
+      "competition": "GKDC (Go-Kart Design Championship - EV Category)",
+      "month": "Feb 17-21",
+      "color_accent": "#0062FF",
+      "tagline": "Instant electric torque, regenerative braking, and track-dominating power-to-weight ratio.",
+      "description": "FRC Ionix pushes university electric karting to the limit. Featuring high-discharge lithium packs, liquid-cooled BLDC motors, and custom lightweight magnesium hubs.",
+      "banner_url": "/images/events/event-ionix.jpeg",
+      "image_url": "/images/teams/team-ionix.jpeg",
+      "specs": {
+        "motor": "12 kW Liquid-Cooled Brushless Motor",
+        "torque": "78 Nm instantaneous torque",
+        "battery": "48V 60Ah High Discharge Pouch Cells",
+        "top_speed": "105 km/h",
+        "telemetry": "Live Cloud Dashboard & Lap Time Tracking"
+      },
+      "lead_name": "Adithya Prasad",
+      "lead_contact": "adithya.ionix@fisat.ac.in",
+      "members_count": 26,
+      "achievements": [
+        "National Champion GKDC Electric 2025",
+        "Best Powertrain Innovation Award",
+        "Fastest Autocross Lap Trophy"
+      ],
+      "socials": {
+        "instagram": "https://instagram.com",
+        "linkedin": "https://linkedin.com"
+      }
+    },
+    {
+      "id": "velox",
+      "name": "FRC Velox",
+      "vehicle_type": "Monocoque Bicycle",
+      "category_badge": "Innovation",
+      "competition": "ASME HPVC & National Innovation Cup",
+      "month": "November",
+      "color_accent": "#0062FF",
+      "tagline": "Lightweight custom aluminum monocoque engineered for human-powered efficiency.",
+      "description": "FRC Velox pioneers sustainable human-powered vehicles and advanced lightweight structures. Custom formed aluminum alloy monocoque frame, disc brakes, and aerodynamically optimized rider geometry.",
+      "banner_url": "/images/events/event-velox.jpeg",
+      "image_url": "/images/teams/team-velox.jpeg",
+      "specs": {
+        "frame": "Custom Sheet Aluminum Monocoque",
+        "drivetrain": "Single-Speed Precision Chain Drive",
+        "braking": "Dual Mechanical Disc Rotors",
+        "weight": "11.2 kg",
+        "wheels": "26-inch Double-Wall Alloy Rims"
+      },
+      "lead_name": "Roshan George",
+      "lead_contact": "roshan.velox@fisat.ac.in",
+      "members_count": 18,
+      "achievements": [
+        "Best Lightweight Structural Design Award",
+        "National Innovation Challenge Finalist",
+        "Top Design Report - HPVC 2025"
+      ],
+      "socials": {
+        "instagram": "https://instagram.com",
+        "linkedin": "https://linkedin.com"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-01",
+      "slug": "mms-go-kart-championship-2026",
+      "title": "MMS National Go-Kart Championship & Sprint Series",
+      "team": "FRC Corsa",
+      "category": "Motorsport",
+      "date": "2026-10-04",
+      "end_date": "2026-10-07",
+      "time": "08:30 AM - 05:30 PM IST",
+      "venue": "Kari Motor Speedway & FISAT Tarmac Complex",
+      "description": "National sprint karting showdown featuring FRC Corsa. High-RPM cornering apex dynamics, laser telemetry data logging, and wheel-to-wheel endurance sprint cup.",
+      "fee": 0,
+      "max_capacity": 40,
+      "current_capacity": 28,
+      "banner_url": "/images/events/event-corsa.jpeg",
+      "status": "Registration Open",
+      "badge": "Track Battle",
+      "prize_pool": "₹ 1,50,000",
+      "rules": [
+        "FMAE and MMS competition sporting regulations apply.",
+        "Roll-hoop and side-impact absorption structure inspection mandatory.",
+        "DOT/SNELL certified helmet and race suit required."
+      ],
+      "tiers": [
+        {
+          "name": "Race Team Entry",
+          "price": 0,
+          "description": "Kart team registration + 4 driver passes & pit crew access"
+        },
+        {
+          "name": "Spectator Day Pass",
+          "price": 0,
+          "description": "Grandstand seating & paddock viewing"
+        }
+      ]
+    },
+    {
+      "id": "evt-02",
+      "slug": "addc-autonomous-drone-challenge-2026",
+      "title": "ADDC National Autonomous Drone & AI Perception Challenge",
+      "team": "FRC Stellar",
+      "category": "Autonomous AI / UAV",
+      "date": "2026-10-16",
+      "end_date": "2026-10-17",
+      "time": "09:00 AM - 05:00 PM IST",
+      "venue": "FISAT Outdoor Flight Proving Grounds, Angamaly",
+      "description": "Autonomous aerial robotics challenge powered by FRC Stellar. Precision obstacle avoidance, LiDAR SLAM point clouds, and AI target recognition payload drop.",
+      "fee": 0,
+      "max_capacity": 30,
+      "current_capacity": 18,
+      "banner_url": "/images/events/event-stellar.jpeg",
+      "status": "Registration Open",
+      "badge": "AI & Aerospace",
+      "prize_pool": "₹ 1,00,000",
+      "rules": [
+        "UAV must operate fully autonomously during mission course.",
+        "Geofencing fail-safe and manual pilot kill-switch mandatory.",
+        "Maximum takeoff weight under 5.0 kg."
+      ],
+      "tiers": [
+        {
+          "name": "Drone Team Entry",
+          "price": 0,
+          "description": "Team registration + flight paddock workbench + telemetry pass"
+        },
+        {
+          "name": "Observer Pass",
+          "price": 0,
+          "description": "Ground station viewing access"
+        }
+      ]
+    },
+    {
+      "id": "evt-03",
+      "slug": "fmae-moto-student-championship-2026",
+      "title": "FMAE National Moto Student Championship 2026",
+      "team": "FRC Redline",
+      "category": "Motorsport",
+      "date": "2026-10-31",
+      "end_date": "2026-11-04",
+      "time": "08:00 AM - 06:00 PM IST",
+      "venue": "Madras Motor Race Track / National Circuit",
+      "description": "Two-wheeled supersport university prototype challenge with FRC Redline. Trellis chassis dynamics, 58-degree lean angle telemetry, and dynamic qualifying heats.",
+      "fee": 0,
+      "max_capacity": 35,
+      "current_capacity": 22,
+      "banner_url": "/images/events/event-redline.jpeg",
+      "status": "Registration Open",
+      "badge": "High Octane",
+      "prize_pool": "₹ 1,80,000",
+      "rules": [
+        "FIM technical compliance and scrutineering checks mandatory.",
+        "Full leather racing suit with CE level-2 armor required.",
+        "Engine displacement capped per category specs."
+      ],
+      "tiers": [
+        {
+          "name": "Racer Team Entry",
+          "price": 0,
+          "description": "Motorcycle prototype team entry + pit crew credential"
+        },
+        {
+          "name": "Paddock Pass",
+          "price": 0,
+          "description": "Pit walk and spectator grandstand access"
+        }
+      ]
+    },
+    {
+      "id": "evt-04",
+      "slug": "monocoque-bicycle-innovation-cup-2026",
+      "title": "National Monocoque Bicycle & Human-Powered Challenge",
+      "team": "FRC Velox",
+      "category": "Vehicle Design",
+      "date": "2026-11-15",
+      "end_date": "2026-11-18",
+      "time": "09:30 AM - 04:30 PM IST",
+      "venue": "FISAT Innovation Pavilion & Speed Track",
+      "description": "Pioneering lightweight custom sheet-aluminum monocoque bicycle design. Structural stiffness analysis, sprint drag trials, and sustainable mobility innovation.",
+      "fee": 0,
+      "max_capacity": 25,
+      "current_capacity": 12,
+      "banner_url": "/images/events/event-velox.jpeg",
+      "status": "Registration Open",
+      "badge": "Innovation",
+      "prize_pool": "₹ 75,000",
+      "rules": [
+        "Frame must feature student-fabricated monocoque or hybrid structure.",
+        "Dual braking system and rollover protection compliance check.",
+        "Helmets mandatory for all dynamic sprint runs."
+      ],
+      "tiers": [
+        {
+          "name": "Design Team Entry",
+          "price": 0,
+          "description": "Full team entry + design presentation slot"
+        },
+        {
+          "name": "Student Pass",
+          "price": 0,
+          "description": "Exhibition and track trial access"
+        }
+      ]
+    },
+    {
+      "id": "evt-05",
+      "slug": "national-baja-challenge-2027",
+      "title": "National BAJA & All-Terrain Championship 2027",
+      "team": "FRC Forza",
+      "category": "Motorsport",
+      "date": "2027-01-05",
+      "end_date": "2027-01-10",
+      "time": "08:00 AM - 06:00 PM IST",
+      "venue": "FISAT Proving Grounds & Off-Road Track, Angamaly, Kerala",
+      "description": "The flagship national inter-collegiate off-road challenge with FRC Forza. 40+ engineering teams battle through rock crawls, hill climbs, and a grueling 4-hour endurance finale.",
+      "fee": 0,
+      "max_capacity": 50,
+      "current_capacity": 38,
+      "banner_url": "/images/events/event-forza.jpeg",
+      "status": "Registration Open",
+      "badge": "Flagship Event",
+      "prize_pool": "₹ 2,50,000",
+      "rules": [
+        "Teams must be SAEINDIA registered collegiate members.",
+        "Vehicle must pass static technical inspection and tilt test (45 degrees).",
+        "Fire-retardant suit, SNELL/DOT certified helmets, and neck restraints mandatory.",
+        "Team size maximum 25 students with up to 4 registered drivers."
+      ],
+      "tiers": [
+        {
+          "name": "Team Registration",
+          "price": 0,
+          "description": "Full competition team entry including pit bay & 25 pit passes"
+        },
+        {
+          "name": "Student Spectator Pass",
+          "price": 0,
+          "description": "All-day paddock & spectator grandstand access"
+        },
+        {
+          "name": "VIP Trackside Access",
+          "price": 0,
+          "description": "Pit walk, telemetry booth access, and event merchandise pack"
+        }
+      ]
+    },
+    {
+      "id": "evt-06",
+      "slug": "etwdc-electric-two-wheeler-challenge-2027",
+      "title": "ETWDC Electric Two-Wheeler Design Competition 2027",
+      "team": "FRC Zeon",
+      "category": "Electric Mobility",
+      "date": "2027-01-12",
+      "end_date": "2027-01-15",
+      "time": "09:00 AM - 05:00 PM IST",
+      "venue": "FISAT Green Mobility Lab & Circuit",
+      "description": "Next-generation electric scooter and micro-mobility showcase with FRC Zeon. Custom NMC modular battery packs, thermal simulation, and regenerative braking controllers.",
+      "fee": 0,
+      "max_capacity": 30,
+      "current_capacity": 15,
+      "banner_url": "/images/events/event-zeon.jpeg",
+      "status": "Registration Open",
+      "badge": "EV Technology",
+      "prize_pool": "₹ 1,20,000",
+      "rules": [
+        "High-voltage electrical isolation and safety interlock validation.",
+        "BMS active thermal runaway protection compliance check.",
+        "Regenerative braking efficiency measurement on dyno."
+      ],
+      "tiers": [
+        {
+          "name": "EV Team Registration",
+          "price": 0,
+          "description": "Team entry with charging station access"
+        },
+        {
+          "name": "Technical Delegate Pass",
+          "price": 0,
+          "description": "Design presentation & test track viewing"
+        }
+      ]
+    },
+    {
+      "id": "evt-07",
+      "slug": "formula-bharat-kaizen-2027",
+      "title": "Formula Bharat & Student Imperial Championship 2027",
+      "team": "FRC Kaizen",
+      "category": "Motorsport",
+      "date": "2027-01-19",
+      "end_date": "2027-01-24",
+      "time": "08:30 AM - 06:30 PM IST",
+      "venue": "Main Track Complex, Sector A, FISAT",
+      "description": "Premier open-wheel Formula Student championship with FRC Kaizen / SUPRA racecar. Skidpad cornering, 75m acceleration sprint, and precision autocross slalom judged by OEM engineers.",
+      "fee": 0,
+      "max_capacity": 35,
+      "current_capacity": 30,
+      "banner_url": "/images/events/event-kaizen.jpeg",
+      "status": "Registration Open",
+      "badge": "Premier Formula",
+      "prize_pool": "₹ 2,00,000",
+      "rules": [
+        "Formula student regulations apply (combustion or EV classes).",
+        "Aero appendages must withstand standard structural load checks.",
+        "Driver egress test under 5 seconds required before track entry."
+      ],
+      "tiers": [
+        {
+          "name": "Race Team Entry",
+          "price": 0,
+          "description": "Formula team entry with telemetry stall"
+        },
+        {
+          "name": "General Admission",
+          "price": 0,
+          "description": "Grandstand spectator seating"
+        }
+      ]
+    },
+    {
+      "id": "evt-08",
+      "slug": "ddc-aerospace-uav-challenge-2027",
+      "title": "DDC National Long-Range Fixed-Wing Aerospace Challenge",
+      "team": "FRC Falcon",
+      "category": "Aerospace",
+      "date": "2027-02-08",
+      "end_date": "2027-02-12",
+      "time": "08:00 AM - 04:30 PM IST",
+      "venue": "FISAT Aero Flight Range & Airstrip",
+      "description": "High-aspect ratio fixed-wing flight competition with FRC Falcon. Heavy payload fraction airdrop, balsa-carbon spars, laminar flow analysis, and 25km telemetry radius navigation.",
+      "fee": 0,
+      "max_capacity": 25,
+      "current_capacity": 14,
+      "banner_url": "/images/events/event-falcon.jpeg",
+      "status": "Registration Open",
+      "badge": "Aero Challenge",
+      "prize_pool": "₹ 1,10,000",
+      "rules": [
+        "Wingspan and Max Takeoff Weight verified against category regulations.",
+        "Fail-safe return-to-launch (RTL) mode verification required.",
+        "Target drop accuracy within 5-meter circle for maximum points."
+      ],
+      "tiers": [
+        {
+          "name": "Flight Team Entry",
+          "price": 0,
+          "description": "Aircraft entry + flight line pit tent pass"
+        },
+        {
+          "name": "Spectator Pass",
+          "price": 0,
+          "description": "Flight line viewing area access"
+        }
+      ]
+    },
+    {
+      "id": "evt-09",
+      "slug": "gkdc-electric-kart-championship-2027",
+      "title": "GKDC National Electric Go-Kart Championship 2027",
+      "team": "FRC Ionix",
+      "category": "Motorsport",
+      "date": "2027-02-17",
+      "end_date": "2027-02-21",
+      "time": "09:00 AM - 06:00 PM IST",
+      "venue": "FISAT International Kart Circuit",
+      "description": "High-voltage electric karting showdown with FRC Ionix. Instant 78Nm electric torque, regenerative braking calibration, and fast-paced wheel-to-wheel national sprint races.",
+      "fee": 0,
+      "max_capacity": 30,
+      "current_capacity": 20,
+      "banner_url": "/images/events/event-ionix.jpeg",
+      "status": "Registration Open",
+      "badge": "High Voltage",
+      "prize_pool": "₹ 1,60,000",
+      "rules": [
+        "GKDC Electric category rules and battery safety check mandatory.",
+        "Insulated master kill-switch and high-voltage indicator required.",
+        "Certified race suit, gloves, and helmet mandatory."
+      ],
+      "tiers": [
+        {
+          "name": "EV Kart Team Registration",
+          "price": 0,
+          "description": "Kart registration + battery charging bay + 4 team passes"
+        },
+        {
+          "name": "Paddock Spectator Pass",
+          "price": 0,
+          "description": "Pit walk and spectator grandstand access"
+        }
+      ]
+    }
+  ],
+  "registrations": [
+    {
+      "id": "reg-1790076074808",
+      "ticket_code": "SAE-2026-MOT8456",
+      "event_id": "evt-02",
+      "event_title": "Formula Student Dynamic Autocross & Sprint Cup",
+      "full_name": "Vikram Adithya",
+      "email": "vikram@iitb.ac.in",
+      "phone": "+91 98980 12345",
+      "college": "IIT Bombay",
+      "team_name": "IITB Racing",
+      "ticket_tier": "Race Team Entry",
+      "amount_paid": 2000,
+      "checked_in": false,
+      "created_at": "2026-09-22T11:21:14.808Z"
+    },
+    {
+      "id": "reg-01",
+      "ticket_code": "SAE-2026-A109",
+      "event_id": "evt-01",
+      "full_name": "Kiran Joseph",
+      "email": "kiran.j@gect.ac.in",
+      "phone": "+91 98471 23456",
+      "college": "Government Engineering College, Thrissur",
+      "team_name": "Torque Warriors GECT",
+      "ticket_tier": "Team Registration",
+      "amount_paid": 1500,
+      "checked_in": false,
+      "created_at": "2026-09-18T10:30:00Z",
+      "checked_in_at": null
+    },
+    {
+      "id": "reg-02",
+      "ticket_code": "SAE-2026-B244",
+      "event_id": "evt-01",
+      "full_name": "Meera Krishnan",
+      "email": "meera.k@cet.ac.in",
+      "phone": "+91 97455 88990",
+      "college": "College of Engineering, Trivandrum",
+      "team_name": "CET Apex Racers",
+      "ticket_tier": "Team Registration",
+      "amount_paid": 1500,
+      "checked_in": false,
+      "created_at": "2026-09-19T14:15:00Z"
+    },
+    {
+      "id": "reg-03",
+      "ticket_code": "SAE-2026-C891",
+      "event_id": "evt-03",
+      "full_name": "Rohan Varghese",
+      "email": "rohan.v@fisat.ac.in",
+      "phone": "+91 94470 11223",
+      "college": "Federal Institute of Science and Technology",
+      "team_name": "SkyByte AI",
+      "ticket_tier": "Hacker Team Pass (up to 4)",
+      "amount_paid": 800,
+      "checked_in": true,
+      "created_at": "2026-09-20T09:00:00Z",
+      "checked_in_at": "2026-09-22T15:20:25.631Z"
+    },
+    {
+      "id": "reg-04",
+      "ticket_code": "SAE-2026-D402",
+      "event_id": "evt-04",
+      "full_name": "Ananya Pillai",
+      "email": "ananya.p@scmsgroup.org",
+      "phone": "+91 99955 44332",
+      "college": "SCMS School of Engineering",
+      "team_name": "Indie EV Enthusiast",
+      "ticket_tier": "Student Workshop Pass",
+      "amount_paid": 499,
+      "checked_in": true,
+      "created_at": "2026-09-21T16:45:00Z"
+    }
+  ],
+  "schedules": [
+    {
+      "id": "sch-01",
+      "event_id": "evt-01",
+      "day": "Day 1 - Oct 15",
+      "time_slot": "08:30 AM - 12:00 PM",
+      "activity_title": "Technical Scrutineering & Safety Ingress / Egress Tests",
+      "speaker_host": "SAE Technical Inspection Board",
+      "location": "Main Pit Bay Garage"
+    },
+    {
+      "id": "sch-02",
+      "event_id": "evt-01",
+      "day": "Day 1 - Oct 15",
+      "time_slot": "01:30 PM - 05:00 PM",
+      "activity_title": "Design Evaluation & Cost Analysis Presentation",
+      "speaker_host": "Automotive Industry Jury Panel",
+      "location": "Seminar Hall Complex"
+    },
+    {
+      "id": "sch-03",
+      "event_id": "evt-01",
+      "day": "Day 2 - Oct 16",
+      "time_slot": "09:00 AM - 01:00 PM",
+      "activity_title": "Dynamic Trials: Acceleration, Brake Test & Rock Crawl",
+      "speaker_host": "Chief Safety Marshals",
+      "location": "Off-Road Proving Course B"
+    },
+    {
+      "id": "sch-04",
+      "event_id": "evt-01",
+      "day": "Day 3 - Oct 17",
+      "time_slot": "10:00 AM - 02:00 PM",
+      "activity_title": "The Great 4-Hour National Endurance Race",
+      "speaker_host": "Race Control & Track Marshals",
+      "location": "Full Circuit Arena"
+    },
+    {
+      "id": "sch-05",
+      "event_id": "evt-01",
+      "day": "Day 3 - Oct 17",
+      "time_slot": "03:30 PM - 05:30 PM",
+      "activity_title": "Podium Ceremony & Trophy Presentation",
+      "speaker_host": "SAE FISAT Governing Council",
+      "location": "Central Amphitheatre"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "ann-01",
+      "title": "Scrutineering Slot Bookings for National BAJA 2026 are Live",
+      "content": "All 40 confirmed teams can now select their preferred morning or afternoon technical inspection bay in the portal.",
+      "badge": "Urgent",
+      "date": "2026-09-21"
+    },
+    {
+      "id": "ann-02",
+      "title": "EV Battery Pack Masterclass limited seats remaining",
+      "content": "Due to safety equipment ratios, hands-on spot welding lab capacity is capped at 80 attendees.",
+      "badge": "Update",
+      "date": "2026-09-20"
+    },
+    {
+      "id": "ann-03",
+      "title": "FRC Zeon secures 1st Place at ETWDC Prelims",
+      "content": "Kudos to our student team for securing the highest dynamic score in the national qualifier!",
+      "badge": "Victory",
+      "date": "2026-09-19"
+    }
+  ],
+  "memberships": [
+    {
+      "id": "mem-1790092727556",
+      "membership_id": "SAE-MEM-2026-1523",
+      "full_name": "Beno Shinu Baby",
+      "email": "benoshinubaby19@gmail.com",
+      "phone": "8848273428",
+      "student_id": "FIT23ME038",
+      "college": "Federal Institute of Science and Technology",
+      "department": "Mechanical Engineering",
+      "year": "4th Year (Sem 7-8)",
+      "preferred_division": "FRC Corsa — Sprint Go-Kart",
+      "subsystem": "Powertrain, Engine & CVT",
+      "tier": "Team Captain & Executive",
+      "amount_paid": 1200,
+      "skills_interest": "I AM THE CHAIRMAN OF SAE FISAT 2026. I DO NOT NEED PRIOR EXPERIENCE OR SHIT. I AM BETTER THAN EVERYONE\nREMEMBER MY NAME = BENO SHINO BABYYYYYYYYYYY!!!!",
+      "status": "Active / Verified",
+      "valid_until": "2027-08-31",
+      "created_at": "2026-09-22T15:58:47.557Z"
+    },
+    {
+      "id": "mem-1790088839571",
+      "membership_id": "SAE-MEM-2026-7807",
+      "full_name": "Rohit Verma",
+      "email": "rohit.v@fisat.ac.in",
+      "phone": "+91 98460 77112",
+      "student_id": "FIT23ME104",
+      "college": "Federal Institute of Science and Technology",
+      "department": "Mechanical Engineering",
+      "year": "3rd Year (Sem 5-6)",
+      "preferred_division": "FRC Forza - BAJA Off-Road ATV",
+      "subsystem": "Chassis, Frame & Roll-cage",
+      "tier": "Racing Crew Competitor",
+      "amount_paid": 750,
+      "skills_interest": "SolidWorks, Welding, Off-road suspensions",
+      "status": "Active / Verified",
+      "valid_until": "2027-08-31",
+      "created_at": "2026-09-22T14:53:59.571Z"
+    },
+    {
+      "id": "mem-01",
+      "membership_id": "SAE-MEM-2026-0182",
+      "full_name": "Kavya Menon",
+      "email": "kavya.m@fisat.ac.in",
+      "phone": "+91 94472 88192",
+      "student_id": "FIT23ME045",
+      "college": "Federal Institute of Science and Technology",
+      "department": "Mechanical Engineering",
+      "year": "3rd Year (Semester 5)",
+      "preferred_division": "FRC Forza — BAJA Off-Road",
+      "subsystem": "Chassis & Roll-cage Dynamics",
+      "tier": "Racing Crew Competitor",
+      "amount_paid": 750,
+      "status": "Active / Verified",
+      "valid_until": "2027-08-31",
+      "created_at": "2026-09-01T10:00:00Z"
+    },
+    {
+      "id": "mem-02",
+      "membership_id": "SAE-MEM-2026-0249",
+      "full_name": "Rahul Nair",
+      "email": "rahul.n@fisat.ac.in",
+      "phone": "+91 97455 12001",
+      "student_id": "FIT22EE021",
+      "college": "Federal Institute of Science and Technology",
+      "department": "Electrical & Electronics Engineering",
+      "year": "4th Year (Semester 7)",
+      "preferred_division": "FRC Zeon — Electric Mobility",
+      "subsystem": "Battery Management & Thermal Sim",
+      "tier": "Team Captain & Executive",
+      "amount_paid": 1200,
+      "status": "Active / Verified",
+      "valid_until": "2027-08-31",
+      "created_at": "2026-09-02T11:30:00Z"
+    },
+    {
+      "id": "mem-03",
+      "membership_id": "SAE-MEM-2026-0315",
+      "full_name": "Adithya Prasad",
+      "email": "adithya.p@fisat.ac.in",
+      "phone": "+91 98950 44321",
+      "student_id": "FIT24CS112",
+      "college": "Federal Institute of Science and Technology",
+      "department": "Computer Science & Engineering",
+      "year": "2nd Year (Semester 3)",
+      "preferred_division": "FRC Stellar — Autonomous UAV",
+      "subsystem": "ROS2 & LiDAR SLAM",
+      "tier": "Student Apprentice",
+      "amount_paid": 350,
+      "status": "Pending Review",
+      "valid_until": "2027-08-31",
+      "created_at": "2026-09-15T15:20:00Z"
+    }
+  ]
+}

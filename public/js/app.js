@@ -1,0 +1,375 @@
+/**
+ * Main Application & View Controller
+ */
+
+let allEventsCache = [];
+let currentCategoryFilter = 'All';
+
+// View Router
+function switchView(viewName) {
+  // Update Nav Buttons
+  document.querySelectorAll('.nav-item-btn').forEach(btn => btn.classList.remove('active'));
+  const activeNav = document.getElementById(`nav-${viewName}`);
+  if (activeNav) activeNav.classList.add('active');
+
+  // Switch Sections
+  document.querySelectorAll('.view-section').forEach(sec => sec.style.display = 'none');
+  const targetSec = document.getElementById(`view-${viewName}`);
+  if (targetSec) {
+    targetSec.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Load section-specific data
+  if (viewName === 'events') {
+    loadAllEvents();
+  } else if (viewName === 'teams') {
+    loadTeams();
+  } else if (viewName === 'membership') {
+    if (typeof selectMembershipTier === 'function') {
+      selectMembershipTier('Collegiate Membership', 650);
+    }
+  } else if (viewName === 'schedule') {
+    loadSchedule();
+  } else if (viewName === 'admin') {
+    loadAdminDashboard();
+  } else if (viewName === 'about') {
+    // About view is static with rich collegiate history and milestones
+  } else if (viewName === 'home') {
+    loadFeaturedEvents();
+    loadStats();
+  }
+}
+
+// Countdown Timer to National BAJA 2026
+function initCountdown() {
+  const targetDate = new Date('2026-10-04T08:30:00+05:30').getTime();
+
+  function update() {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '00';
+      document.getElementById('cd-hours').textContent = '00';
+      document.getElementById('cd-mins').textContent = '00';
+      document.getElementById('cd-secs').textContent = '00';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+    const pad = (n) => String(n).padStart(2, '0');
+
+    if (document.getElementById('cd-days')) document.getElementById('cd-days').textContent = pad(days);
+    if (document.getElementById('cd-hours')) document.getElementById('cd-hours').textContent = pad(hours);
+    if (document.getElementById('cd-mins')) document.getElementById('cd-mins').textContent = pad(mins);
+    if (document.getElementById('cd-secs')) document.getElementById('cd-secs').textContent = pad(secs);
+  }
+
+  update();
+  setInterval(update, 1000);
+}
+
+// Load Home Stats
+async function loadStats() {
+  try {
+    const res = await API.getStats();
+    const stats = res.data;
+    const evtCountEl = document.getElementById('stat-events-count');
+    if (evtCountEl && !evtCountEl.dataset.static) {
+      evtCountEl.textContent = `${stats.total_events}+`;
+    }
+    if (document.getElementById('stat-regs-count')) {
+      document.getElementById('stat-regs-count').textContent = `${(stats.total_registrations || 0) + 1850}+`;
+    }
+  } catch (err) {
+    console.warn('Could not load stats', err);
+  }
+}
+
+// Load Featured Events on Home Page
+async function loadFeaturedEvents() {
+  const container = document.getElementById('featured-events-grid');
+  if (!container) return;
+
+  try {
+    const res = await API.getEvents();
+    allEventsCache = res.data;
+    const featured = allEventsCache.slice(0, 3);
+    container.innerHTML = featured.map(renderEventCard).join('');
+  } catch (err) {
+    container.innerHTML = `<div style="grid-column:1/-1; padding:2rem; text-align:center; color:#EF4444;">Failed to load events: ${err.message}</div>`;
+  }
+}
+
+// Load All Events with Filters
+async function loadAllEvents() {
+  const container = document.getElementById('all-events-grid');
+  if (!container) return;
+
+  container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:3rem; color:var(--text-muted);">Loading competition catalog...</div>';
+
+  try {
+    const params = {};
+    if (currentCategoryFilter !== 'All') {
+      params.category = currentCategoryFilter;
+    }
+    const search = document.getElementById('event-search-input')?.value.trim();
+    if (search) {
+      params.search = search;
+    }
+
+    const res = await API.getEvents(params);
+    allEventsCache = res.data;
+
+    if (allEventsCache.length === 0) {
+      container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:3rem; color:var(--text-muted);">No events found matching current criteria.</div>';
+      return;
+    }
+
+    container.innerHTML = allEventsCache.map(renderEventCard).join('');
+  } catch (err) {
+    container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; color:#EF4444;">Error loading events: ${err.message}</div>`;
+  }
+}
+
+function filterEventsByCategory(category) {
+  currentCategoryFilter = category;
+  document.querySelectorAll('#event-category-filters .filter-pill-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.category === category);
+  });
+  loadAllEvents();
+}
+
+function handleEventSearch() {
+  loadAllEvents();
+}
+
+function renderEventCard(evt) {
+  const percentFilled = Math.min(100, Math.round(((evt.current_capacity || 0) / (evt.max_capacity || 100)) * 100));
+  const spotsLeft = Math.max(0, (evt.max_capacity || 100) - (evt.current_capacity || 0));
+
+  return `
+    <article class="event-card" id="card-${evt.id}">
+      <div class="event-img-wrap">
+        <img src="${evt.banner_url}" alt="${evt.title}" class="event-img" loading="lazy" />
+        <span class="event-badge">${evt.badge || evt.status}</span>
+        <span class="event-category-tag">${evt.category}</span>
+      </div>
+
+      <div class="event-card-body">
+        <div class="event-card-meta">
+          <span>📅 ${evt.date}</span>
+          <span>📍 ${evt.venue.split(',')[0]}</span>
+        </div>
+
+        <h3 class="event-card-title">${evt.title}</h3>
+        <p class="event-card-desc">${evt.description}</p>
+
+        <div class="capacity-wrap">
+          <div class="capacity-head">
+            <span>Registration Capacity</span>
+            <span><strong>${evt.current_capacity} / ${evt.max_capacity}</strong> (${spotsLeft} left)</span>
+          </div>
+          <div class="capacity-track">
+            <div class="capacity-fill" style="width: ${percentFilled}%;"></div>
+          </div>
+        </div>
+
+        <div class="event-card-footer">
+          <div class="event-fee">
+            <span class="fee-sub">Entry</span>
+            <span class="fee-val" style="color:var(--emerald, #10B981); font-weight:700;">Free Entry</span>
+          </div>
+
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-secondary btn-sm" onclick="openEventDetails('${evt.id}')">
+              Details
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="openRegistrationModal('${evt.id}')" ${spotsLeft === 0 ? 'disabled' : ''}>
+              ${spotsLeft === 0 ? 'Sold Out' : 'Register &rarr;'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+// Event Details Modal
+async function openEventDetails(eventId) {
+  try {
+    const res = await API.getEventById(eventId);
+    const evt = res.data;
+    const body = document.getElementById('ed-modal-body');
+    document.getElementById('ed-modal-title').textContent = evt.title;
+
+    body.innerHTML = `
+      <div style="position:relative; height:240px; border-radius:var(--radius-sm); overflow:hidden; margin-bottom:1.5rem;">
+        <img src="${evt.banner_url}" style="width:100%; height:100%; object-fit:cover;" alt="${evt.title}" />
+        <div style="position:absolute; bottom:1rem; left:1rem; background:rgba(7,19,38,0.85); backdrop-filter:blur(8px); padding:0.4rem 0.85rem; border-radius:var(--radius-sm); color:#fff; font-size:0.8rem; font-weight:700;">
+          Prize Pool: <span style="color:#60A5FA;">${evt.prize_pool || '₹ 1,50,000'}</span>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.25rem;">
+        <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:var(--radius-sm); border:1px solid var(--border-light);">
+          <div style="font-size:0.72rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Date & Time</div>
+          <div style="font-size:0.9rem; font-weight:700; color:var(--navy-dark);">${evt.date} &bull; ${evt.time}</div>
+        </div>
+        <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:var(--radius-sm); border:1px solid var(--border-light);">
+          <div style="font-size:0.72rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Track / Venue</div>
+          <div style="font-size:0.9rem; font-weight:700; color:var(--navy-dark);">${evt.venue}</div>
+        </div>
+      </div>
+
+      <h4 style="font-family:var(--font-heading); font-size:1.15rem; color:var(--navy-dark); margin-bottom:0.5rem;">Event Overview</h4>
+      <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.6; margin-bottom:1.5rem;">${evt.description}</p>
+
+      <h4 style="font-family:var(--font-heading); font-size:1.15rem; color:var(--navy-dark); margin-bottom:0.5rem;">Rules & Regulations</h4>
+      <ul style="padding-left:1.25rem; font-size:0.85rem; color:var(--text-muted); margin-bottom:1.5rem; line-height:1.6;">
+        ${(evt.rules || ['Standard collegiate automotive safety regulations apply.']).map(r => `<li>${r}</li>`).join('')}
+      </ul>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-light); padding-top:1.25rem;">
+        <div>
+          <span style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Entry</span>
+          <div style="font-family:var(--font-heading); font-size:1.4rem; font-weight:700; color:var(--emerald, #10B981);">Free Admission</div>
+        </div>
+        <button class="btn btn-primary" onclick="closeModal('modal-event-details'); openRegistrationModal('${evt.id}');">
+          Register for Free &rarr;
+        </button>
+      </div>
+    `;
+
+    openModal('modal-event-details');
+  } catch (err) {
+    showToast('Failed to load event details.', 'error');
+  }
+}
+
+// Load Competition Teams (Matching SAE FISAT reference style)
+async function loadTeams() {
+  const container = document.getElementById('teams-container');
+  if (!container) return;
+
+  container.innerHTML = '<div style="text-align:center; padding:3rem; color:var(--text-muted);">Loading competition teams roster...</div>';
+
+  try {
+    const res = await API.getTeams();
+    const teams = res.data;
+
+    container.innerHTML = teams.map((t, index) => {
+      const isReversed = index % 2 === 1;
+
+      return `
+        <article class="team-card ${isReversed ? 'reversed' : ''}" id="${t.id}">
+          <div class="team-media">
+            <img src="${t.image_url}" alt="${t.name}" class="team-img" loading="lazy" />
+            <div class="team-category-badge">${t.category_badge}</div>
+          </div>
+
+          <div class="team-content">
+            <h2 class="team-title">${t.name}</h2>
+            <div class="team-tagline">${t.tagline}</div>
+            <p class="team-desc">${t.description}</p>
+
+            <div class="team-specs-table">
+              <div class="spec-row">
+                <span class="spec-key">Vehicle</span>
+                <span class="spec-val">${t.vehicle_type}</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Competition</span>
+                <span class="spec-val">${t.competition}</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Competition Dates</span>
+                <span class="spec-val highlight">${t.month}</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Team Lead</span>
+                <span class="spec-val" style="font-family:var(--font-main); font-size:0.8rem;">${t.lead_name} (${t.lead_contact})</span>
+              </div>
+            </div>
+
+            <div class="team-footer-actions">
+              <div class="social-links">
+                <a href="${t.socials?.instagram || '#'}" target="_blank" class="social-btn" title="Instagram">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                  </svg>
+                </a>
+                <a href="${t.socials?.linkedin || '#'}" target="_blank" class="social-btn" title="LinkedIn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect width="4" height="12" x="2" y="9"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </a>
+              </div>
+
+              <div style="font-size:0.8rem; font-weight:700; color:var(--blue-primary); text-transform:uppercase; letter-spacing:0.05em;">
+                ${t.members_count} Student Engineers
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  } catch (err) {
+    container.innerHTML = `<div style="text-align:center; padding:3rem; color:#EF4444;">Error loading teams: ${err.message}</div>`;
+  }
+}
+
+// Load Schedule Timeline
+async function loadSchedule() {
+  const container = document.getElementById('schedule-timeline');
+  if (!container) return;
+
+  container.innerHTML = '<div style="text-align:center; padding:3rem; color:var(--text-muted);">Loading track agenda...</div>';
+
+  try {
+    const res = await API.getSchedule();
+    const items = res.data;
+
+    container.innerHTML = items.map(item => `
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <span class="timeline-day">${item.day}</span>
+            <span class="timeline-time">${item.time_slot}</span>
+          </div>
+          <h4 class="timeline-title">${item.activity_title}</h4>
+          <div class="timeline-meta">
+            <span>📍 ${item.location}</span>
+            <span>👤 Lead: <strong>${item.speaker_host}</strong></span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  } catch (err) {
+    container.innerHTML = `<div style="text-align:center; padding:3rem; color:#EF4444;">Error loading schedule: ${err.message}</div>`;
+  }
+}
+
+// Initial Boot
+function initApp() {
+  initCountdown();
+  loadFeaturedEvents();
+  loadStats();
+  if (typeof updateAdminNavVisibility === 'function') {
+    updateAdminNavVisibility();
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  initApp();
+});
