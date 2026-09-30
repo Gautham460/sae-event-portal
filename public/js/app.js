@@ -38,11 +38,6 @@ function switchView(viewName) {
   } else if (viewName === 'home') {
     loadFeaturedEvents();
     loadStats();
-    setTimeout(() => {
-      if (typeof window.initAerodynamicsVisualizer === 'function') {
-        window.initAerodynamicsVisualizer();
-      }
-    }, 50);
   }
 }
 
@@ -436,17 +431,59 @@ async function loadTeams() {
   }
 }
 
-// Load Schedule Timeline
+// Load Schedule Timeline (Dynamic Chronological Cards in Previous Portal Style)
 async function loadSchedule() {
   const container = document.getElementById('schedule-timeline');
-  if (!container) return; // Schedule view displays static Competition Timeline table
+  if (!container) return;
+
+  container.innerHTML = '<div style="text-align:center; padding:3rem; color:var(--text-muted);">Loading competition timeline...</div>';
 
   try {
     const res = await API.getSchedule();
     const items = res.data;
-    if (!items || !items.length) return;
+
+    if (!items || !items.length) {
+      container.innerHTML = '<div style="text-align:center; padding:3rem; color:var(--text-muted);">No timeline items available.</div>';
+      return;
+    }
+
+    container.innerHTML = items.map(item => {
+      const teamName = item.team || item.activity_title.split('—')[0].trim();
+      const vehicle = item.vehicle || 'RACE VEHICLE';
+      const competition = item.competition || item.location;
+      const month = item.month || item.day;
+      const lead = item.speaker_host || 'SAE FISAT';
+      const dotColor = item.color || '#0062FF';
+
+      return `
+        <div class="timeline-item">
+          <div class="timeline-dot" style="border-color:${dotColor};"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <span class="timeline-day" style="color:${dotColor}; border-color:${dotColor}40; background:${dotColor}12;">📅 ${month}</span>
+              <span class="timeline-time">🏆 ${competition}</span>
+            </div>
+            <h4 class="timeline-title">
+              <span style="color:${dotColor}; font-style:italic;">${teamName}</span>
+              <span class="timeline-vehicle-badge">🏎️ ${vehicle}</span>
+            </h4>
+            <div class="timeline-meta">
+              <span class="timeline-meta-item">
+                <strong>Championship:</strong> ${competition}
+              </span>
+              <span class="timeline-meta-item">
+                <strong>Vehicle Spec:</strong> ${vehicle}
+              </span>
+              <span class="timeline-meta-item">
+                <strong>Division:</strong> ${lead}
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
   } catch (err) {
-    console.warn('Schedule sync notice:', err.message);
+    container.innerHTML = `<div style="text-align:center; padding:3rem; color:#EF4444;">Error loading timeline: ${err.message}</div>`;
   }
 }
 

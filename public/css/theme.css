@@ -1141,137 +1141,131 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   OFFICIAL COMPETITION TIMELINE TABLE (MATCHING GRAPHIC)
+   OFFICIAL COMPETITION TIMELINE (VERTICAL CHRONOLOGY)
    ========================================================================== */
-.competition-timeline-banner {
+.timeline-container {
+  max-width: 860px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.timeline-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--blue-primary), var(--cyan-bright));
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 55px;
+  margin-bottom: 2rem;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 11px;
+  top: 14px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--blue-primary);
+  box-shadow: 0 0 10px rgba(0, 98, 255, 0.35);
+  z-index: 2;
+}
+
+.timeline-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.65rem;
+  box-shadow: 0 4px 16px rgba(11, 25, 48, 0.05);
+  transition: var(--transition);
+}
+
+.timeline-card:hover {
+  border-color: var(--blue-primary);
+  box-shadow: 0 10px 28px rgba(0, 98, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.65rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.timeline-day {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid;
+}
+
+.timeline-time {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  background: rgba(0, 98, 255, 0.06);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 98, 255, 0.18);
+  text-transform: uppercase;
+}
+
+.timeline-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--navy-dark);
+  margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  margin-bottom: 2.25rem;
-  text-align: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
 }
 
-.timeline-banner-rule {
-  flex: 1;
-  max-width: 140px;
-  height: 4px;
-  background: #B91C1C;
-  border-radius: 2px;
-}
-
-@media (max-width: 600px) {
-  .timeline-banner-rule {
-    max-width: 40px;
-    height: 3px;
-  }
-}
-
-.competition-timeline-title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.8rem, 4.2vw, 3rem);
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  color: #0F172A;
-  text-transform: uppercase;
-  margin: 0;
-  font-style: italic;
-}
-
-.competition-table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  border-radius: 8px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  border: 2px solid #0F172A;
-  background: #FFFFFF;
-}
-
-.competition-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: center;
-  font-family: var(--font-heading);
-  min-width: 680px;
-}
-
-.competition-table thead th {
-  background: #A30000;
-  color: #FFFFFF;
-  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  padding: 1.15rem 1rem;
-  border: 2px solid #0F172A;
-  text-transform: uppercase;
-}
-
-.competition-table tbody td {
-  padding: 1.1rem 1rem;
-  border: 2px solid #0F172A;
-  vertical-align: middle;
-}
-
-.competition-table .team-col {
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: 0.02em;
-  text-align: center;
-}
-
-.competition-table .vehicle-col {
-  font-family: var(--font-heading);
-  font-size: clamp(1rem, 1.8vw, 1.2rem);
-  font-weight: 800;
-  color: #0F172A;
-  text-transform: uppercase;
-}
-
-.competition-table .comp-col {
-  font-family: var(--font-heading);
-  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
-  font-weight: 800;
-  color: #0F172A;
-  text-transform: uppercase;
-  line-height: 1.35;
-}
-
-.competition-table .comp-subtext {
-  display: block;
-  font-family: var(--font-main);
+.timeline-title .timeline-vehicle-badge {
   font-size: 0.72rem;
+  font-family: var(--font-mono);
   font-weight: 700;
-  color: #475569;
-  letter-spacing: 0.04em;
-  margin-top: 0.2rem;
-}
-
-.competition-table .month-col {
-  font-family: var(--font-heading);
-  font-size: clamp(1rem, 1.8vw, 1.25rem);
-  font-weight: 900;
+  padding: 0.2rem 0.6rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  color: var(--navy-dark);
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
-/* Row-specific team colors matching graphic */
-.team-corsa, .month-corsa { color: #C51111; }
-.team-forza, .month-forza { color: #1A56DB; }
-.team-redline, .month-redline { color: #B81414; }
-.team-zeon, .month-zeon { color: #0F766E; }
-.team-kaizen, .month-kaizen { color: #B45309; }
-.team-stellar, .month-stellar { color: #6D28D9; }
-.team-falcon, .month-falcon { color: #C2410C; }
-.team-ionix, .month-ionix { color: #1E3A8A; }
-.team-vortex, .month-vortex { color: #0284C7; }
-
-.competition-table tbody tr {
-  transition: background-color 0.15s ease;
+.timeline-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-light);
 }
 
-.competition-table tbody tr:hover {
-  background: rgba(0, 98, 255, 0.03);
+.timeline-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 /* ==========================================================================

@@ -1101,83 +1101,18 @@
     <!-- VIEW 5: SCHEDULE & TIMELINE -->
     <section id="view-schedule" class="view-section" style="display:none; padding: 3.5rem 0 5rem;">
       <div class="container">
-        <!-- Authentic Competition Timeline Header Banner (Matches Graphic) -->
-        <div class="competition-timeline-banner">
-          <div class="timeline-banner-rule"></div>
-          <h1 class="competition-timeline-title">COMPETITION TIMELINE</h1>
-          <div class="timeline-banner-rule"></div>
+        <div class="section-head" style="text-align:center; max-width:760px; margin:0 auto 3rem;">
+          <div class="telemetry-micro-tag" style="margin: 0 auto 0.5rem;"><span class="badge-pulse-blue"></span> 2026–2027 RACING CALENDAR</div>
+          <span class="section-tag">/ Track &amp; Technical Timeline</span>
+          <h2 class="section-title">Competition Timeline &amp; Championship Schedule</h2>
+          <p class="section-subtitle">Official collegiate season schedule across all 9 competition divisions, vehicle scrutineering, and national championships.</p>
         </div>
 
-        <div class="competition-table-wrap">
-          <table class="competition-table">
-            <thead>
-              <tr>
-                <th style="width: 22%;">TEAM</th>
-                <th style="width: 18%;">VEHICLE</th>
-                <th style="width: 40%;">COMPETITION</th>
-                <th style="width: 20%;">MONTH</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="team-col team-corsa">FRC CORSA</td>
-                <td class="vehicle-col">GOKART</td>
-                <td class="comp-col">FMAE &amp; MMS</td>
-                <td class="month-col month-corsa">OCTOBER</td>
-              </tr>
-              <tr>
-                <td class="team-col team-forza">FRC FORZA</td>
-                <td class="vehicle-col">BAJA</td>
-                <td class="comp-col">SAE BAJA</td>
-                <td class="month-col month-forza">FEBRUARY</td>
-              </tr>
-              <tr>
-                <td class="team-col team-redline">FRC REDLINE</td>
-                <td class="vehicle-col">MOTOGP</td>
-                <td class="comp-col">FMAE</td>
-                <td class="month-col month-redline">OCTOBER</td>
-              </tr>
-              <tr>
-                <td class="team-col team-zeon">FRC ZEON</td>
-                <td class="vehicle-col">E SCOOTER</td>
-                <td class="comp-col">ETWDC</td>
-                <td class="month-col month-zeon">JANUARY</td>
-              </tr>
-              <tr>
-                <td class="team-col team-kaizen">FRC KAIZEN</td>
-                <td class="vehicle-col">F1</td>
-                <td class="comp-col">IMPERIAL &amp; FORMULA BHARATH</td>
-                <td class="month-col month-kaizen">NOVEMBER &amp; JANUARY</td>
-              </tr>
-              <tr>
-                <td class="team-col team-stellar">FRC STELLAR</td>
-                <td class="vehicle-col">DRONE</td>
-                <td class="comp-col">ADDC<br><span class="comp-subtext">(AUTONOMOUS DRONE DEVELOPMENT CHALLENGE)</span></td>
-                <td class="month-col month-stellar">SEPTEMBER</td>
-              </tr>
-              <tr>
-                <td class="team-col team-falcon">FRC FALCON</td>
-                <td class="vehicle-col">FLIGHT</td>
-                <td class="comp-col">DDC<br><span class="comp-subtext">(DRONE DEVELOPMENT CHALLENGE)</span></td>
-                <td class="month-col month-falcon">OCTOBER</td>
-              </tr>
-              <tr>
-                <td class="team-col team-ionix">FRC IONIX</td>
-                <td class="vehicle-col">GOKART</td>
-                <td class="comp-col">GKDC</td>
-                <td class="month-col month-ionix">FEBRUARY</td>
-              </tr>
-              <tr>
-                <td class="team-col team-vortex">FRC VORTEX</td>
-                <td class="vehicle-col">CYCLE</td>
-                <td class="comp-col">DDC</td>
-                <td class="month-col month-vortex">OCTOBER</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="timeline-container" id="schedule-timeline">
+          <!-- Populated dynamically via JS with extracted competition details -->
         </div>
 
-        <div style="margin-top: 2.25rem; text-align: center; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+        <div style="margin-top: 2.75rem; text-align: center; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
           <button class="btn btn-primary" onclick="switchView('teams')">
             Explore All 9 Competition Teams &rarr;
           </button>
