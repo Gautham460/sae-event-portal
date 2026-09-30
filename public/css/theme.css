@@ -2303,40 +2303,15 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   EXECUTIVE CHAPTER LEADERSHIP (SEPARATED FACULTY & STUDENT CHAIRMAN COLUMNS)
+   EXECUTIVE CHAPTER LEADERSHIP (FACULTY ADVISORS & STUDENT CHAIRMAN TIERS)
    ========================================================================== */
-.leadership-dual-columns {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 2rem;
-  align-items: stretch;
+.leadership-tier {
   margin-top: 2rem;
 }
 
-@media (max-width: 1080px) {
-  .leadership-dual-columns {
-    grid-template-columns: 1fr;
-    gap: 2.75rem;
-  }
-}
-
-.leadership-column-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.leadership-column-header {
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.85rem;
-  border-bottom: 2px solid var(--border-light);
-}
-
-.faculty-group .leadership-column-header {
-  border-bottom-color: rgba(0, 98, 255, 0.3);
-}
-
-.chairman-group .leadership-column-header {
-  border-bottom-color: rgba(245, 158, 11, 0.4);
+.leadership-tier-header {
+  margin-bottom: 2rem;
+  text-align: center;
 }
 
 .leadership-header-badge {
@@ -2367,47 +2342,57 @@ button, input, select, textarea {
 
 .leadership-group-title {
   font-family: var(--font-heading);
-  font-size: 1.35rem;
+  font-size: 1.55rem;
   font-weight: 800;
   color: var(--navy-dark);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.35rem;
   line-height: 1.2;
 }
 
 .leadership-group-desc {
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
   line-height: 1.5;
-  margin: 0;
+  margin: 0 auto;
+  max-width: 620px;
 }
 
 .faculty-cards-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  flex: 1;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 980px;
+  margin: 0 auto;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 768px) {
   .faculty-cards-grid {
     grid-template-columns: 1fr;
+    max-width: 480px;
   }
 }
 
-.chairman-card-wrap {
-  flex: 1;
-  display: flex;
+.chairman-single-column {
+  max-width: 490px;
+  margin: 0 auto;
 }
 
-.chairman-card-wrap .executive-leader-card {
+.chairman-single-column .executive-leader-card {
   width: 100%;
-  border-color: rgba(245, 158, 11, 0.35);
-  box-shadow: 0 12px 35px rgba(245, 158, 11, 0.08), 0 4px 12px rgba(11, 25, 48, 0.06);
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 14px 38px rgba(245, 158, 11, 0.09), 0 4px 14px rgba(11, 25, 48, 0.06);
 }
 
-.chairman-card-wrap .executive-leader-card:hover {
-  border-color: rgba(245, 158, 11, 0.65);
-  box-shadow: 0 24px 48px rgba(245, 158, 11, 0.16), 0 0 24px rgba(251, 191, 36, 0.2);
+.chairman-single-column .executive-leader-card:hover {
+  border-color: rgba(245, 158, 11, 0.7);
+  box-shadow: 0 24px 48px rgba(245, 158, 11, 0.18), 0 0 24px rgba(251, 191, 36, 0.22);
+}
+
+/* Backward compatibility */
+.leadership-dual-columns {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
 }
 
 .leadership-executive-grid {
