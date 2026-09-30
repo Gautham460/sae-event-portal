@@ -33,7 +33,8 @@
         "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20CORSA",
         "insta_handle": "frc_corsa",
         "linkedin_name": "FRC CORSA"
-      }
+      },
+      "location": "CoASTT High Performance Centre in Coimbatore, Tamil Nadu"
     },
     {
       "id": "forza",
@@ -68,7 +69,8 @@
         "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20FORZA",
         "insta_handle": "frc_forza",
         "linkedin_name": "FRC FORZA"
-      }
+      },
+      "location": "Hyderabad"
     },
     {
       "id": "redline",
@@ -103,7 +105,8 @@
         "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20REDLINE",
         "insta_handle": "frc.redline",
         "linkedin_name": "FRC REDLINE"
-      }
+      },
+      "location": "Coimbatore"
     },
     {
       "id": "zeon",
@@ -138,7 +141,8 @@
         "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20ZEON",
         "insta_handle": "frc.zeon",
         "linkedin_name": "FRC ZEON"
-      }
+      },
+      "location": "Chennai"
     },
     {
       "id": "kaizen",
@@ -173,7 +177,8 @@
         "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20KAIZEN",
         "insta_handle": "frc_kaizen",
         "linkedin_name": "FRC KAIZEN"
-      }
+      },
+      "location": "Kari Motor Speedway, Coimbatore"
     },
     {
       "id": "stellar",
@@ -208,7 +213,8 @@
         "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20STELLAR",
         "insta_handle": "frc_stellar",
         "linkedin_name": "STELLAR"
-      }
+      },
+      "location": "Chengalpattu, Tamil Nadu, India"
     },
     {
       "id": "falcon",
@@ -243,7 +249,8 @@
         "linkedin": "https://www.linkedin.com/company/sae-fisat",
         "insta_handle": "sae_fisat",
         "linkedin_name": "SAE FISAT"
-      }
+      },
+      "location": "KCG College of Technology in Chennai, Tamil Nadu"
     },
     {
       "id": "ionix",
@@ -278,7 +285,8 @@
         "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20IONIX",
         "insta_handle": "frc.ionix",
         "linkedin_name": "FRC IONIX"
-      }
+      },
+      "location": "Coimbatore"
     },
     {
       "id": "vortex",
@@ -313,7 +321,8 @@
         "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20VORTEX",
         "insta_handle": "frc_vortex",
         "linkedin_name": "FRC VORTEX"
-      }
+      },
+      "location": "Kollam"
     }
   ],
   "events": [
@@ -326,7 +335,7 @@
       "date": "2026-10-04",
       "end_date": "2026-10-07",
       "time": "08:30 AM - 05:30 PM IST",
-      "venue": "Kari Motor Speedway & FISAT Tarmac Complex",
+      "venue": "CoASTT High Performance Centre in Coimbatore, Tamil Nadu",
       "description": "National sprint karting showdown featuring FRC Corsa at Morphin Motorsports. High-RPM cornering apex dynamics, laser telemetry data logging, and wheel-to-wheel endurance sprint cup.",
       "fee": 0,
       "max_capacity": 35,
@@ -363,7 +372,7 @@
       "date": "2026-10-16",
       "end_date": "2026-10-17",
       "time": "09:00 AM - 05:00 PM IST",
-      "venue": "FISAT Outdoor Flight Proving Grounds, Angamaly",
+      "venue": "Chengalpattu, Tamil Nadu, India",
       "description": "Autonomous aerial robotics challenge powered by FRC Stellar in the Autonomous Drone Development Challenge. Precision obstacle avoidance, LiDAR SLAM point clouds, and AI target recognition payload drop.",
       "fee": 0,
       "max_capacity": 20,
@@ -400,7 +409,7 @@
       "date": "2026-10-31",
       "end_date": "2026-11-04",
       "time": "08:00 AM - 06:00 PM IST",
-      "venue": "Madras Motor Race Track / National Circuit",
+      "venue": "Coimbatore, Tamil Nadu",
       "description": "Two-wheeled supersport university prototype challenge with FRC Redline. Trellis chassis dynamics, 58-degree lean angle telemetry, and dynamic qualifying heats.",
       "fee": 0,
       "max_capacity": 35,
@@ -437,7 +446,7 @@
       "date": "2026-11-15",
       "end_date": "2026-11-18",
       "time": "09:30 AM - 04:30 PM IST",
-      "venue": "FISAT Innovation Pavilion & Speed Track",
+      "venue": "Kollam, Kerala",
       "description": "Pioneering lightweight custom sheet-aluminum monocoque bicycle design in the Bicycle Design Challenge with FRC Vortex. Structural stiffness analysis, sprint drag trials, and sustainable mobility innovation.",
       "fee": 0,
       "max_capacity": 10,
@@ -474,7 +483,7 @@
       "date": "2027-01-05",
       "end_date": "2027-01-10",
       "time": "08:00 AM - 06:00 PM IST",
-      "venue": "FISAT Proving Grounds & Off-Road Track, Angamaly, Kerala",
+      "venue": "Hyderabad, Telangana",
       "description": "The flagship national inter-collegiate off-road challenge with FRC Forza. 40+ engineering teams battle through rock crawls, hill climbs, and a grueling 4-hour endurance finale.",
       "fee": 0,
       "max_capacity": 40,
@@ -517,7 +526,7 @@
       "date": "2027-01-12",
       "end_date": "2027-01-15",
       "time": "09:00 AM - 05:00 PM IST",
-      "venue": "FISAT Green Mobility Lab & Circuit",
+      "venue": "Chennai, Tamil Nadu",
       "description": "Next-generation electric scooter and micro-mobility showcase with FRC Zeon. Custom NMC modular battery packs, thermal simulation, and regenerative braking controllers.",
       "fee": 0,
       "max_capacity": 10,
@@ -554,7 +563,7 @@
       "date": "2027-01-19",
       "end_date": "2027-01-24",
       "time": "08:30 AM - 06:30 PM IST",
-      "venue": "Main Track Complex, Sector A, FISAT",
+      "venue": "Kari Motor Speedway, Coimbatore, Tamil Nadu",
       "description": "Premier open-wheel Formula Student championship with FRC Kaizen / SUPRA racecar. Skidpad cornering, 75m acceleration sprint, and precision autocross slalom judged by OEM engineers.",
       "fee": 0,
       "max_capacity": 40,
@@ -591,7 +600,7 @@
       "date": "2027-02-08",
       "end_date": "2027-02-12",
       "time": "08:00 AM - 04:30 PM IST",
-      "venue": "FISAT Aero Flight Range & Airstrip",
+      "venue": "KCG College of Technology in Chennai, Tamil Nadu",
       "description": "High-aspect ratio fixed-wing flight competition with FRC Falcon in the DDC Drone Development Challenge. Heavy payload fraction airdrop, balsa-carbon spars, laminar flow analysis, and 25km telemetry radius navigation.",
       "fee": 0,
       "max_capacity": 10,
@@ -628,7 +637,7 @@
       "date": "2027-02-17",
       "end_date": "2027-02-21",
       "time": "09:00 AM - 06:00 PM IST",
-      "venue": "FISAT International Kart Circuit",
+      "venue": "Coimbatore, Tamil Nadu",
       "description": "High-voltage electric karting showdown with FRC Ionix. Instant 78Nm electric torque, regenerative braking calibration, and fast-paced wheel-to-wheel national sprint races.",
       "fee": 0,
       "max_capacity": 35,
@@ -669,7 +678,7 @@
       "day": "OCTOBER",
       "time_slot": "FMAE & MMS",
       "activity_title": "FRC CORSA — GOKART",
-      "location": "FMAE & MMS",
+      "location": "CoASTT High Performance Centre in Coimbatore, Tamil Nadu",
       "speaker_host": "SAE FISAT FRC CORSA"
     },
     {
@@ -682,7 +691,7 @@
       "day": "FEBRUARY",
       "time_slot": "SAE BAJA",
       "activity_title": "FRC FORZA — BAJA",
-      "location": "SAE BAJA",
+      "location": "Hyderabad",
       "speaker_host": "SAE FISAT FRC FORZA"
     },
     {
@@ -695,7 +704,7 @@
       "day": "OCTOBER",
       "time_slot": "FMAE",
       "activity_title": "FRC REDLINE — MOTOGP",
-      "location": "FMAE",
+      "location": "Coimbatore",
       "speaker_host": "SAE FISAT FRC REDLINE"
     },
     {
@@ -708,7 +717,7 @@
       "day": "JANUARY",
       "time_slot": "ETWDC",
       "activity_title": "FRC ZEON — E SCOOTER",
-      "location": "ETWDC",
+      "location": "Chennai",
       "speaker_host": "SAE FISAT FRC ZEON"
     },
     {
@@ -721,7 +730,7 @@
       "day": "NOVEMBER & JANUARY",
       "time_slot": "IMPERIAL & FORMULA BHARATH",
       "activity_title": "FRC KAIZEN — F1",
-      "location": "IMPERIAL & FORMULA BHARATH",
+      "location": "Kari Motor Speedway, Coimbatore",
       "speaker_host": "SAE FISAT FRC KAIZEN"
     },
     {
@@ -734,7 +743,7 @@
       "day": "SEPTEMBER",
       "time_slot": "ADDC (AUTONOMOUS DRONE DEVELOPMENT CHALLENGE)",
       "activity_title": "FRC STELLAR — DRONE",
-      "location": "ADDC (AUTONOMOUS DRONE DEVELOPMENT CHALLENGE)",
+      "location": "Chengalpattu, Tamil Nadu, India",
       "speaker_host": "SAE FISAT FRC STELLAR"
     },
     {
@@ -747,7 +756,7 @@
       "day": "OCTOBER",
       "time_slot": "DDC (DRONE DEVELOPMENT CHALLENGE)",
       "activity_title": "FRC FALCON — FLIGHT",
-      "location": "DDC (DRONE DEVELOPMENT CHALLENGE)",
+      "location": "KCG College of Technology in Chennai, Tamil Nadu",
       "speaker_host": "SAE FISAT FRC FALCON"
     },
     {
@@ -760,7 +769,7 @@
       "day": "FEBRUARY",
       "time_slot": "GKDC",
       "activity_title": "FRC IONIX — GOKART",
-      "location": "GKDC",
+      "location": "Coimbatore",
       "speaker_host": "SAE FISAT FRC IONIX"
     },
     {
@@ -773,7 +782,7 @@
       "day": "OCTOBER",
       "time_slot": "DDC",
       "activity_title": "FRC VORTEX — CYCLE",
-      "location": "DDC",
+      "location": "Kollam",
       "speaker_host": "SAE FISAT FRC VORTEX"
     }
   ],
@@ -807,63 +816,72 @@
       "vehicle": "GOKART",
       "competition": "FMAE & MMS",
       "month": "OCTOBER",
-      "color": "#DC2626"
+      "color": "#DC2626",
+      "location": "CoASTT High Performance Centre in Coimbatore, Tamil Nadu"
     },
     {
       "team": "FRC FORZA",
       "vehicle": "BAJA",
       "competition": "SAE BAJA",
       "month": "FEBRUARY",
-      "color": "#1D4ED8"
+      "color": "#1D4ED8",
+      "location": "Hyderabad"
     },
     {
       "team": "FRC REDLINE",
       "vehicle": "MOTOGP",
       "competition": "FMAE",
       "month": "OCTOBER",
-      "color": "#B91C1C"
+      "color": "#B91C1C",
+      "location": "Coimbatore"
     },
     {
       "team": "FRC ZEON",
       "vehicle": "E SCOOTER",
       "competition": "ETWDC",
       "month": "JANUARY",
-      "color": "#0D9488"
+      "color": "#0D9488",
+      "location": "Chennai"
     },
     {
       "team": "FRC KAIZEN",
       "vehicle": "F1",
       "competition": "IMPERIAL & FORMULA BHARATH",
       "month": "NOVEMBER & JANUARY",
-      "color": "#D97706"
+      "color": "#D97706",
+      "location": "Kari Motor Speedway, Coimbatore"
     },
     {
       "team": "FRC STELLAR",
       "vehicle": "DRONE",
       "competition": "ADDC (AUTONOMOUS DRONE DEVELOPMENT CHALLENGE)",
       "month": "SEPTEMBER",
-      "color": "#7C3AED"
+      "color": "#7C3AED",
+      "location": "Chengalpattu, Tamil Nadu, India"
     },
     {
       "team": "FRC FALCON",
       "vehicle": "FLIGHT",
       "competition": "DDC (DRONE DEVELOPMENT CHALLENGE)",
       "month": "OCTOBER",
-      "color": "#EA580C"
+      "color": "#EA580C",
+      "location": "KCG College of Technology in Chennai, Tamil Nadu"
     },
     {
       "team": "FRC IONIX",
       "vehicle": "GOKART",
       "competition": "GKDC",
       "month": "FEBRUARY",
-      "color": "#1E3A8A"
+      "color": "#1E3A8A",
+      "location": "Coimbatore"
     },
     {
       "team": "FRC VORTEX",
       "vehicle": "CYCLE",
       "competition": "DDC",
       "month": "OCTOBER",
-      "color": "#0284C7"
+      "color": "#0284C7",
+      "location": "Kollam"
     }
   ]
 }

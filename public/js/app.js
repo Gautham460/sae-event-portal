@@ -380,6 +380,10 @@ async function loadTeams() {
                 <span class="spec-val highlight" style="font-weight:800; text-transform:uppercase;">${t.month}</span>
               </div>
               <div class="spec-row">
+                <span class="spec-key">Venue / Circuit</span>
+                <span class="spec-val" style="font-weight:700; color:var(--navy-dark); font-size:0.85rem;">📍 ${t.location || 'Official National Circuit'}</span>
+              </div>
+              <div class="spec-row">
                 <span class="spec-key">Team Lead</span>
                 <span class="spec-val" style="font-family:var(--font-main); font-size:0.85rem;">
                   <strong style="color:var(--navy-dark); display:block; font-size:0.95rem;">${t.lead_name}</strong>
@@ -450,9 +454,10 @@ async function loadSchedule() {
     container.innerHTML = items.map(item => {
       const teamName = item.team || item.activity_title.split('—')[0].trim();
       const vehicle = item.vehicle || 'RACE VEHICLE';
-      const competition = item.competition || item.location;
+      const competition = item.competition || item.activity_title || 'National Championship';
       const month = item.month || item.day;
       const lead = item.speaker_host || 'SAE FISAT';
+      const location = item.location || 'National Racing Circuit';
       const dotColor = item.color || '#0062FF';
 
       return `
@@ -467,6 +472,10 @@ async function loadSchedule() {
               <span style="color:${dotColor}; font-style:italic;">${teamName}</span>
               <span class="timeline-vehicle-badge">🏎️ ${vehicle}</span>
             </h4>
+            <div class="timeline-location-row" style="margin: 0.35rem 0 0.65rem; font-size: 0.9rem; font-weight: 700; color: var(--navy-dark); display: flex; align-items: center; gap: 0.4rem;">
+              <span style="color: #EF4444; font-size: 1rem;">📍</span>
+              <span>${location}</span>
+            </div>
             <div class="timeline-meta">
               <span class="timeline-meta-item">
                 <strong>Championship:</strong> ${competition}
