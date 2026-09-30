@@ -3,6 +3,7 @@ node_modules/
 package-lock.json
 
 # Temporary / Scratch scripts
+scratch/
 download_git.js
 rotate_images.ps1
 scratch_*.js

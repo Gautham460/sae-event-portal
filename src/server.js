@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const url = require('url');
 const db = require('./db');
+const emailService = require('./emailService');
 
 const crypto = require('crypto');
 
@@ -63,7 +64,7 @@ function parseBody(req) {
     let body = '';
     req.on('data', chunk => {
       body += chunk.toString();
-      if (body.length > 2e6) {
+      if (body.length > 15e6) {
         req.destroy();
         reject(new Error('Payload too large'));
       }
@@ -144,7 +145,8 @@ const server = http.createServer(async (req, res) => {
       // Admin Authentication Routes
       if (pathname === '/api/admin/login' && method === 'POST') {
         const body = await parseBody(req);
-        if (body.username === ADMIN_USERNAME && body.password === ADMIN_PASSWORD) {
+        const givenSecret = body.password || body.passcode;
+        if (body.username === ADMIN_USERNAME && givenSecret === ADMIN_PASSWORD) {
           const token = generateAdminToken();
           return sendJson(res, 200, {
             success: true,
@@ -254,17 +256,48 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { success: true, data: team });
       }
 
-      // 9. Registrations - Create
+      // 8.1 Update Team (Admin Only)
+      if (pathname.startsWith('/api/teams/') && (method === 'PUT' || method === 'PATCH')) {
+        if (!verifyAdmin(req, query)) {
+          return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin authentication required.' });
+        }
+        const id = pathname.replace('/api/teams/', '');
+        const body = await parseBody(req);
+        const updated = db.updateTeam(id, body);
+        if (!updated) {
+          return sendJson(res, 404, { success: false, error: 'Team not found' });
+        }
+        return sendJson(res, 200, { success: true, message: 'Team details updated successfully', data: updated });
+      }
+
+      // 9. Registrations - Create (Exclusive to verified SAE members)
       if (pathname === '/api/registrations' && method === 'POST') {
         const body = await parseBody(req);
-        if (!body.event_id || !body.full_name || !body.email) {
-          return sendJson(res, 400, { success: false, error: 'Name, email, and event ID are required.' });
+        if (!body.event_id || !body.sae_id) {
+          return sendJson(res, 400, { success: false, error: 'Event ID and official 9-digit SAE Member ID are required.' });
         }
         try {
           const result = db.createRegistration(body);
+
+          // Asynchronously dispatch automated emails:
+          // 1. Details to Team Lead (result.team?.lead_contact)
+          // 2. Details to Chapter Headquarters (saefisat@gmail.com)
+          // 3. Automated congratulatory confirmation to the registered user
+          emailService.sendEventRegistrationEmails(result.registration, result.event, result.team)
+            .then(() => {
+              db.updateRegistrationEmailStatus(result.registration.id, {
+                email_sent_to_admin: 'saefisat@gmail.com',
+                email_sent_to_lead: result.team ? result.team.lead_contact : null,
+                email_sent_to_user: result.registration.email,
+                email_status: 'Delivered',
+                email_sent_at: new Date().toISOString()
+              });
+            })
+            .catch(err => console.error('Error dispatching registration emails:', err.message));
+
           return sendJson(res, 201, {
             success: true,
-            message: 'Registration confirmed! Digital pass generated.',
+            message: 'Registration confirmed! Digital pass generated and confirmation email sent.',
             data: result.registration,
             event: result.event
           });
@@ -309,17 +342,36 @@ const server = http.createServer(async (req, res) => {
         });
       }
 
+      // 12.1 Update Attendee SAE ID (Admin Only)
+      if (pathname.startsWith('/api/registrations/') && pathname.endsWith('/sae-id') && (method === 'PATCH' || method === 'POST' || method === 'PUT')) {
+        if (!verifyAdmin(req, query)) {
+          return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin authentication required.' });
+        }
+        const id = pathname.replace('/api/registrations/', '').replace('/sae-id', '');
+        const body = await parseBody(req);
+        try {
+          const updated = db.updateRegistrationSaeId(id, body.sae_id);
+          if (!updated) {
+            return sendJson(res, 404, { success: false, error: 'Registration not found' });
+          }
+          return sendJson(res, 200, { success: true, message: 'Attendee SAE 9-Digit ID updated.', data: updated });
+        } catch (err) {
+          return sendJson(res, 400, { success: false, error: err.message });
+        }
+      }
+
       // 13. Export Registrations CSV (Admin Only)
       if (pathname === '/api/registrations/export/csv' && method === 'GET') {
         if (!verifyAdmin(req, query)) {
           return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin authentication required.' });
         }
         const regs = db.getRegistrations();
-        const headers = ['Ticket Code', 'Event Title', 'Attendee Name', 'Email', 'Phone', 'College', 'Team Name', 'Tier', 'Amount Paid', 'Checked In', 'Registered At'];
+        const headers = ['Registration ID', 'Event Title', 'Attendee Name', 'Official SAE 9-Digit ID', 'Email', 'Phone', 'College', 'Team Name', 'Tier', 'Amount Paid', 'Checked In', 'Registered At'];
         const rows = regs.map(r => [
-          r.ticket_code,
+          r.id,
           `"${(r.event_title || '').replace(/"/g, '""')}"`,
           `"${(r.full_name || '').replace(/"/g, '""')}"`,
+          `"${r.sae_id || ''}"`,
           `"${r.email}"`,
           `"${r.phone}"`,
           `"${(r.college || '').replace(/"/g, '""')}"`,
@@ -357,14 +409,42 @@ const server = http.createServer(async (req, res) => {
         }
         try {
           const newMember = db.createMembership(body);
+
+          // Asynchronously dispatch automated emails:
+          // 1. Details to saefisat@gmail.com
+          // 2. Automated congratulatory card to the recruited student
+          emailService.sendMembershipEmails(newMember)
+            .then(() => {
+              db.updateMembershipEmailStatus(newMember.id, {
+                email_sent_to_admin: 'saefisat@gmail.com',
+                email_sent_to_user: newMember.email,
+                email_status: 'Delivered',
+                email_sent_at: new Date().toISOString()
+              });
+            })
+            .catch(err => console.error('Error dispatching membership emails:', err.message));
+
           return sendJson(res, 201, {
             success: true,
-            message: 'SAE Collegiate Membership Confirmed! Digital ID Card Issued.',
+            message: 'SAE Collegiate Membership Confirmed! Registration complete and confirmation email dispatched.',
             data: newMember
           });
         } catch (err) {
           return sendJson(res, 400, { success: false, error: err.message });
         }
+      }
+
+      // 16.1 Admin Email Outbox & Automated Logs (Admin Only)
+      if (pathname === '/api/admin/emails/outbox' && method === 'GET') {
+        if (!verifyAdmin(req, query)) {
+          return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin authentication required.' });
+        }
+        const outbox = emailService.getEmailOutbox();
+        return sendJson(res, 200, { success: true, count: outbox.length, data: outbox });
+      }
+
+      if (pathname === '/api/admin/emails/status' && method === 'GET') {
+        return sendJson(res, 200, { success: true, data: emailService.getEmailServiceStatus() });
       }
 
       // 17. Memberships - List & Filter (Admin Only)
@@ -386,6 +466,39 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { success: true, data: member });
       }
 
+      // 18.1 Verify SAE 9-Digit Member ID (Public validation for event registration)
+      if (pathname.startsWith('/api/members/verify/') && method === 'GET') {
+        const q = decodeURIComponent(pathname.replace('/api/members/verify/', ''));
+        const member = db.getMemberBySaeId(q);
+        if (!member) {
+          return sendJson(res, 404, {
+            success: false,
+            verified: false,
+            error: `SAE Member ID '${q}' not found in chapter database. Only official SAE members can register for competition events.`
+          });
+        }
+        const memberData = {
+          id: member.id,
+          sae_id: member.sae_id,
+          membership_id: member.membership_id,
+          full_name: member.full_name,
+          email: member.email,
+          phone: member.phone,
+          student_id: member.student_id,
+          college: member.college,
+          department: member.department,
+          year: member.year,
+          status: member.status
+        };
+        return sendJson(res, 200, {
+          success: true,
+          verified: true,
+          message: 'Active SAE Member verified!',
+          member: memberData,
+          data: memberData
+        });
+      }
+
       // 19. Memberships - Status Update (Admin Only)
       if (pathname.startsWith('/api/memberships/') && pathname.endsWith('/status') && (method === 'PATCH' || method === 'POST')) {
         if (!verifyAdmin(req, query)) {
@@ -400,19 +513,48 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { success: true, message: 'Member status updated.', data: updated });
       }
 
+      // 19.1 Memberships - Chairman Assign / Update Official SAE 9-Digit ID (Admin Only)
+      if (pathname.startsWith('/api/memberships/') && pathname.endsWith('/sae-id') && (method === 'PATCH' || method === 'POST' || method === 'PUT')) {
+        if (!verifyAdmin(req, query)) {
+          return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin/Chairman authentication required.' });
+        }
+        const id = pathname.replace('/api/memberships/', '').replace('/sae-id', '');
+        const body = await parseBody(req);
+        try {
+          const updated = db.updateMemberSaeId(id, body.sae_id, body.status);
+          if (!updated) {
+            return sendJson(res, 404, { success: false, error: 'Member not found.' });
+          }
+
+          // Asynchronously dispatch automated notification to student
+          if (body.send_email !== false && typeof emailService.sendSaeIdAssignedEmail === 'function') {
+            emailService.sendSaeIdAssignedEmail(updated)
+              .catch(err => console.error('Error dispatching SAE ID assigned email:', err.message));
+          }
+
+          return sendJson(res, 200, {
+            success: true,
+            message: `Official SAE 9-Digit ID '${updated.sae_id}' successfully assigned to ${updated.full_name}!`,
+            data: updated
+          });
+        } catch (err) {
+          return sendJson(res, 400, { success: false, error: err.message });
+        }
+      }
+
       // 20. Export Memberships CSV (Admin Only)
       if (pathname === '/api/memberships/export/csv' && method === 'GET') {
         if (!verifyAdmin(req, query)) {
           return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin authentication required.' });
         }
         const members = db.getMemberships();
-        const headers = ['Membership ID', 'Full Name', 'Email', 'Phone', 'Student Roll No', 'College', 'Department', 'Year', 'Division', 'Subsystem', 'Tier', 'Fee Paid', 'Status', 'Valid Until', 'Joined At'];
+        const headers = ['Official SAE 9-Digit ID', 'Student Roll No', 'Full Name', 'Email', 'Phone', 'College', 'Department', 'Year', 'Division', 'Subsystem', 'Tier', 'Fee Paid', 'Status', 'Valid Until', 'Joined At'];
         const rows = members.map(m => [
-          m.membership_id,
+          `"${m.sae_id || ''}"`,
+          `"${m.student_id || ''}"`,
           `"${(m.full_name || '').replace(/"/g, '""')}"`,
           `"${m.email}"`,
           `"${m.phone}"`,
-          `"${m.student_id || ''}"`,
           `"${(m.college || '').replace(/"/g, '""')}"`,
           `"${(m.department || '').replace(/"/g, '""')}"`,
           `"${(m.year || '').replace(/"/g, '""')}"`,

@@ -121,6 +121,13 @@ const API = {
     return this.request(`/api/teams/${id}`);
   },
 
+  updateTeam(id, teamData) {
+    return this.request(`/api/teams/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(teamData)
+    });
+  },
+
   // Registrations
   createRegistration(regData) {
     return this.request('/api/registrations', {
@@ -161,10 +168,28 @@ const API = {
     return this.request(`/api/memberships/lookup/${encodeURIComponent(query)}`);
   },
 
+  verifyMember(saeId) {
+    return this.request(`/api/members/verify/${encodeURIComponent(saeId)}`);
+  },
+
   updateMembershipStatus(id, status) {
     return this.request(`/api/memberships/${id}/status`, {
       method: 'PATCH',
       body: JSON.stringify({ status })
+    });
+  },
+
+  updateMemberSaeId(id, saeId, status = 'Active / Verified', sendEmail = true) {
+    return this.request(`/api/memberships/${id}/sae-id`, {
+      method: 'PATCH',
+      body: JSON.stringify({ sae_id: saeId, status, send_email: sendEmail })
+    });
+  },
+
+  updateRegistrationSaeId(id, saeId) {
+    return this.request(`/api/registrations/${id}/sae-id`, {
+      method: 'PATCH',
+      body: JSON.stringify({ sae_id: saeId })
     });
   },
 

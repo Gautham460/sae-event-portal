@@ -127,6 +127,9 @@ async function loadAdminDashboard() {
   }
 }
 
+let currentAdminRegistrations = [];
+let currentAdminMembers = [];
+
 async function loadAdminRegistrations() {
   const tbody = document.getElementById('admin-registrations-tbody');
   if (!tbody) return;
@@ -143,6 +146,7 @@ async function loadAdminRegistrations() {
 
     const res = await API.getRegistrations(params);
     const regs = res.data;
+    currentAdminRegistrations = regs || [];
 
     if (!regs || regs.length === 0) {
       tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--text-muted);">No attendee registrations matching criteria.</td></tr>';
@@ -151,11 +155,6 @@ async function loadAdminRegistrations() {
 
     tbody.innerHTML = regs.map(reg => `
       <tr id="row-reg-${reg.id}">
-        <td>
-          <code style="font-family:var(--font-mono); font-weight:700; color:var(--blue-primary); background:var(--blue-soft); padding:0.2rem 0.4rem; border-radius:3px;">
-            ${reg.ticket_code}
-          </code>
-        </td>
         <td>
           <div style="font-weight:700; color:var(--navy-dark);">${reg.full_name}</div>
           <div style="font-size:0.75rem; color:var(--text-muted);">${reg.email} &bull; ${reg.phone}</div>
@@ -166,8 +165,17 @@ async function loadAdminRegistrations() {
           <div style="font-weight:600; font-size:0.85rem;">${reg.event_title || 'Collegiate Event'}</div>
           <div style="font-size:0.72rem; color:var(--text-muted);">${reg.ticket_tier}</div>
         </td>
-        <td style="font-family:var(--font-mono); font-weight:700; color:var(--blue-primary);">
-          &#8377; ${(reg.amount_paid || 0).toLocaleString('en-IN')}
+        <td>
+          <div style="font-family:var(--font-mono); font-weight:800; color:var(--blue-primary); font-size:0.92rem; letter-spacing:0.04em; background:var(--blue-soft); padding:0.25rem 0.55rem; border-radius:5px; display:inline-block; border:1px solid rgba(0,98,255,0.2);">
+            ${reg.sae_id || 'N/A'}
+          </div>
+          ${reg.member_id ? `<div style="font-size:0.68rem; color:var(--text-muted); margin-top:0.2rem;">Card: ${reg.member_id}</div>` : ''}
+        </td>
+        <td>
+          <span style="background:#ECFDF5; color:#065F46; font-size:0.72rem; padding:0.22rem 0.5rem; border-radius:4px; font-weight:700; display:inline-flex; align-items:center; gap:0.25rem;">
+            ✓ Active SAE Member
+          </span>
+          <div style="font-size:0.68rem; color:var(--text-muted); margin-top:0.2rem;">Complimentary Access (&#8377;0)</div>
         </td>
         <td>
           <span class="checkin-badge ${reg.checked_in ? 'checked' : 'pending'}" id="badge-${reg.id}">
@@ -358,21 +366,93 @@ async function exportMembersCSV() {
 function switchAdminTab(tabName) {
   const panelRegs = document.getElementById('admin-panel-regs');
   const panelMembers = document.getElementById('admin-panel-members');
+  const panelTeams = document.getElementById('admin-panel-teams');
+  const panelEvents = document.getElementById('admin-panel-events');
+  const panelEmails = document.getElementById('admin-panel-emails');
+
   const btnRegs = document.getElementById('admin-tab-regs');
   const btnMembers = document.getElementById('admin-tab-members');
+  const btnTeams = document.getElementById('admin-tab-teams');
+  const btnEvents = document.getElementById('admin-tab-events');
+  const btnEmails = document.getElementById('admin-tab-emails');
+
+  [panelRegs, panelMembers, panelTeams, panelEvents, panelEmails].forEach(p => { if (p) p.style.display = 'none'; });
+  [btnRegs, btnMembers, btnTeams, btnEvents, btnEmails].forEach(b => { if (b) b.classList.remove('active'); });
 
   if (tabName === 'members') {
-    if (panelRegs) panelRegs.style.display = 'none';
     if (panelMembers) panelMembers.style.display = 'block';
-    if (btnRegs) btnRegs.classList.remove('active');
     if (btnMembers) btnMembers.classList.add('active');
     loadAdminMemberships();
+  } else if (tabName === 'teams') {
+    if (panelTeams) panelTeams.style.display = 'block';
+    if (btnTeams) btnTeams.classList.add('active');
+    if (typeof loadAdminTeams === 'function') loadAdminTeams();
+  } else if (tabName === 'events') {
+    if (panelEvents) panelEvents.style.display = 'block';
+    if (btnEvents) btnEvents.classList.add('active');
+    if (typeof loadAdminEvents === 'function') loadAdminEvents();
+  } else if (tabName === 'emails') {
+    if (panelEmails) panelEmails.style.display = 'block';
+    if (btnEmails) btnEmails.classList.add('active');
+    loadAdminEmails();
   } else {
     if (panelRegs) panelRegs.style.display = 'block';
-    if (panelMembers) panelMembers.style.display = 'none';
     if (btnRegs) btnRegs.classList.add('active');
-    if (btnMembers) btnMembers.classList.remove('active');
     loadAdminRegistrations();
+  }
+}
+
+async function loadAdminEmails() {
+  const tbody = document.getElementById('admin-emails-tbody');
+  if (!tbody) return;
+
+  tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text-muted);">Fetching email dispatch records...</td></tr>';
+
+  try {
+    const token = API.getAdminToken();
+    const res = await fetch('/api/admin/emails/outbox', {
+      headers: {
+        'Authorization': `Bearer ${token}`
+      }
+    });
+
+    const data = await res.json();
+    const emails = data.data || [];
+
+    if (emails.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text-muted);">No emails dispatched yet. New registrations will automatically log here and sync with saefisat@gmail.com.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = emails.map(e => `
+      <tr>
+        <td style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); white-space:nowrap;">
+          ${new Date(e.timestamp).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
+        </td>
+        <td>
+          <div style="font-weight:700; color:var(--navy-dark); font-size:0.85rem;">
+            ${e.to === 'saefisat@gmail.com' ? '🛡️ saefisat@gmail.com (Headquarters Alert)' : `👤 ${e.to}`}
+          </div>
+          <div style="font-size:0.72rem; color:var(--text-muted);">${e.from}</div>
+        </td>
+        <td>
+          <div style="font-weight:600; font-size:0.85rem; color:var(--blue-accent);">${e.subject}</div>
+        </td>
+        <td>
+          <span style="font-size:0.72rem; background:var(--blue-soft); color:var(--blue-primary); padding:0.2rem 0.5rem; border-radius:4px; font-weight:700; display:inline-block;">
+            ${e.type || 'Automated Alert'}
+          </span>
+          ${e.reference_id ? `<div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); margin-top:0.2rem;">Ref: ${e.reference_id}</div>` : ''}
+        </td>
+        <td>
+          <span class="checkin-badge checked" style="font-size:0.72rem;">
+            ✓ ${e.status}
+          </span>
+        </td>
+      </tr>
+    `).join('');
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:2rem; color:#EF4444;">Error loading emails: ${err.message}</td></tr>`;
   }
 }
 
@@ -383,7 +463,7 @@ async function loadAdminMemberships() {
   const tierFilter = document.getElementById('admin-member-tier-filter')?.value;
   const search = document.getElementById('admin-member-search-input')?.value.trim();
 
-  tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--text-muted);">Loading collegiate membership roster...</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:2rem; color:var(--text-muted);">Loading collegiate membership roster...</td></tr>';
 
   try {
     const params = {};
@@ -392,35 +472,64 @@ async function loadAdminMemberships() {
 
     const res = await API.getMemberships(params);
     const members = res.data;
+    currentAdminMembers = members || [];
 
     if (!members || members.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--text-muted);">No members matching current criteria.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:2rem; color:var(--text-muted);">No members matching current criteria.</td></tr>';
       return;
     }
 
     tbody.innerHTML = members.map(m => `
       <tr id="row-mem-${m.id}">
         <td>
-          <code style="font-family:var(--font-mono); font-weight:700; color:var(--blue-primary); background:var(--blue-soft); padding:0.2rem 0.4rem; border-radius:3px;">
-            ${m.membership_id}
-          </code>
-        </td>
-        <td>
           <div style="font-weight:700; color:var(--navy-dark);">${m.full_name}</div>
           <div style="font-size:0.75rem; color:var(--text-muted);">${m.email} &bull; ${m.phone}</div>
-          <div style="font-size:0.72rem; color:var(--text-muted);">Roll: <strong>${m.student_id || 'N/A'}</strong></div>
+        </td>
+        <td>
+          ${m.sae_id ? `
+            <div>
+              <code style="font-family:var(--font-mono); font-weight:800; color:var(--blue-primary); background:var(--blue-soft); padding:0.25rem 0.55rem; border-radius:4px; font-size:0.88rem; letter-spacing:0.04em; border:1px solid rgba(0,98,255,0.2); display:inline-block;">
+                ${m.sae_id}
+              </code>
+            </div>
+            <button class="btn btn-sm btn-outline" style="font-size:0.7rem; padding:0.2rem 0.5rem; margin-top:0.35rem;" onclick="openAssignSaeIdModal('${m.id}')">
+              ✏️ Edit SAE ID
+            </button>
+          ` : `
+            <div style="background:#FEF3C7; color:#92400E; font-size:0.72rem; padding:0.22rem 0.5rem; border-radius:4px; font-weight:700; border:1px dashed #F59E0B; margin-bottom:0.35rem; display:inline-block;">
+              ⚠️ Pending Chairman Entry
+            </div>
+            <div>
+              <button class="btn btn-sm btn-primary" style="font-size:0.75rem; padding:0.3rem 0.65rem; font-weight:700; background:var(--blue-primary); color:#fff; display:inline-flex; align-items:center; gap:0.25rem;" onclick="openAssignSaeIdModal('${m.id}')">
+                ➕ Enter SAE 9-ID
+              </button>
+            </div>
+          `}
+        </td>
+        <td>
+          <span style="font-family:var(--font-mono); font-weight:600; font-size:0.85rem; color:var(--navy-dark);">
+            ${m.student_id || 'N/A'}
+          </span>
         </td>
         <td style="font-size:0.85rem;">
           <div style="font-weight:600;">${m.department}</div>
           <div style="font-size:0.75rem; color:var(--text-muted);">${m.year}</div>
         </td>
         <td>
-          <div style="font-weight:700; font-size:0.85rem; color:var(--blue-accent);">${m.preferred_division}</div>
-          <div style="font-size:0.72rem; color:var(--text-muted);">${m.subsystem}</div>
+          <div style="font-weight:700; font-size:0.85rem; color:var(--blue-accent);">SAE Chapter Member</div>
+          <div style="font-size:0.72rem; color:var(--text-muted);">${m.preferred_division && !m.preferred_division.includes('FRC') ? m.preferred_division : 'Full Chapter &bull; Universal 9 Divisions'}</div>
         </td>
         <td>
-          <div style="font-weight:600; font-size:0.82rem;">${m.tier}</div>
-          <div style="font-family:var(--font-mono); font-weight:700; color:var(--blue-primary); font-size:0.85rem;">&#8377; ${m.amount_paid}</div>
+          ${m.payment_screenshot ? `
+            <button class="proof-view-btn" onclick="openPaymentProofModal('${m.id}', 'membership')">
+              📸 View Proof
+            </button>
+            ${m.transaction_id ? `<div style="font-size:0.68rem; font-family:var(--font-mono); color:var(--text-muted); margin-top:0.25rem;">UTR: ${m.transaction_id}</div>` : ''}
+          ` : `
+            <span style="background:#FEF3C7; color:#92400E; font-size:0.72rem; padding:0.2rem 0.5rem; border-radius:4px; font-weight:700; display:inline-block;">Pending Receipt</span>
+            ${m.transaction_id ? `<div style="font-size:0.68rem; font-family:var(--font-mono); color:var(--text-muted); margin-top:0.25rem;">UTR: ${m.transaction_id}</div>` : ''}
+          `}
+          <div style="font-family:var(--font-mono); font-weight:700; color:var(--blue-primary); font-size:0.8rem; margin-top:0.25rem;">&#8377; ${m.amount_paid}</div>
         </td>
         <td>
           <span class="checkin-badge ${m.status.includes('Active') ? 'checked' : 'pending'}" id="mem-status-badge-${m.id}">
@@ -428,20 +537,25 @@ async function loadAdminMemberships() {
           </span>
         </td>
         <td>
-          <button class="btn btn-sm ${m.status.includes('Active') ? 'btn-secondary' : 'btn-primary'}"
-                  id="btn-mem-status-${m.id}"
-                  onclick="handleToggleMemberStatus('${m.id}', '${m.status}')">
-            ${m.status.includes('Active') ? 'Mark In Review' : 'Approve & Verify'}
-          </button>
+          <div style="display:flex; flex-direction:column; gap:0.35rem;">
+            <button class="btn btn-sm ${m.status.includes('Active') ? 'btn-secondary' : 'btn-primary'}"
+                    id="btn-mem-status-${m.id}"
+                    onclick="handleToggleMemberStatus('${m.id}', '${m.status}')">
+              ${m.status.includes('Active') ? 'Mark In Review' : 'Approve & Verify'}
+            </button>
+            <button class="btn btn-sm btn-outline" style="font-size:0.72rem; padding:0.22rem 0.45rem;" onclick="openAssignSaeIdModal('${m.id}')">
+              ${m.sae_id ? '🆔 Update ID' : '➕ Assign SAE ID'}
+            </button>
+          </div>
         </td>
       </tr>
     `).join('');
   } catch (err) {
     if (err.message && err.message.toLowerCase().includes('unauthorized')) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:2rem; color:#EF4444;">🔒 Admin session expired. Please sign in again.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:2rem; color:#EF4444;">🔒 Admin session expired. Please sign in again.</td></tr>`;
       handleAdminLogout();
     } else {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:2rem; color:#EF4444;">Error loading members: ${err.message}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:2rem; color:#EF4444;">Error loading members: ${err.message}</td></tr>`;
     }
   }
 }
@@ -499,3 +613,433 @@ async function handleResetDatabase() {
 document.addEventListener('DOMContentLoaded', () => {
   updateAdminNavVisibility();
 });
+
+
+// Open Modal for Chairman to Enter or Edit Official 9-Digit SAE ID
+function openAssignSaeIdModal(memberId) {
+  const member = currentAdminMembers.find(m => m.id === memberId || m.membership_id === memberId);
+  if (!member) {
+    showToast('Member details not found. Please refresh list.', 'error');
+    return;
+  }
+
+  document.getElementById('msae-member-id').value = member.id;
+  document.getElementById('msae-input-id').value = member.sae_id || '';
+  
+  const statusSelect = document.getElementById('msae-status');
+  if (statusSelect) {
+    statusSelect.value = (member.status && member.status.includes('Active')) ? 'Active / Verified' : 'Active / Verified';
+  }
+
+  const emailCheck = document.getElementById('msae-send-email');
+  if (emailCheck) emailCheck.checked = true;
+
+  const summary = document.getElementById('msae-member-summary');
+  if (summary) {
+    summary.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.5rem;">
+        <div>
+          <strong style="color:var(--navy-dark); font-size:1.02rem;">${member.full_name}</strong>
+          <div style="color:var(--text-muted); font-size:0.78rem;">${member.email} &bull; ${member.phone}</div>
+        </div>
+        <span class="checkin-badge ${member.status.includes('Active') ? 'checked' : 'pending'}" style="font-size:0.72rem;">
+          ${member.status}
+        </span>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem; font-size:0.78rem; border-top:1px solid #E2E8F0; padding-top:0.45rem; margin-top:0.45rem;">
+        <div><strong>Student Roll:</strong> <span style="font-family:var(--font-mono); color:var(--blue-primary); font-weight:700;">${member.student_id || 'N/A'}</span></div>
+        <div><strong>Department:</strong> ${member.department} (${member.year})</div>
+        <div><strong>Chapter Scope:</strong> Universal 9 Divisions</div>
+        <div><strong>Current SAE ID:</strong> ${member.sae_id ? `<code style="font-family:var(--font-mono); font-weight:800; color:var(--blue-primary); background:var(--blue-soft); padding:0.15rem 0.4rem; border-radius:3px;">${member.sae_id}</code>` : '<span style="color:#D97706; font-weight:700;">⚠️ Not Yet Entered</span>'}</div>
+      </div>
+    `;
+  }
+
+  const modalTitle = document.getElementById('msae-modal-title');
+  if (modalTitle) {
+    modalTitle.textContent = member.sae_id ? `Edit SAE 9-ID for ${member.full_name}` : `Enter SAE 9-ID for ${member.full_name}`;
+  }
+
+  openModal('modal-assign-sae-id');
+  setTimeout(() => {
+    const input = document.getElementById('msae-input-id');
+    if (input) {
+      input.focus();
+      if (input.value) input.select();
+    }
+  }, 100);
+}
+
+async function handleSaveMemberSaeId(event) {
+  event.preventDefault();
+
+  const memberId = document.getElementById('msae-member-id').value;
+  const inputEl = document.getElementById('msae-input-id');
+  const rawId = inputEl ? inputEl.value.trim() : '';
+  const cleanId = rawId.replace(/\D/g, '');
+  const status = document.getElementById('msae-status')?.value || 'Active / Verified';
+  const sendEmail = document.getElementById('msae-send-email')?.checked ?? true;
+
+  if (!cleanId || cleanId.length < 5) {
+    showToast('Please enter a valid official SAE India Member ID (at least 7-9 digits from saeindia.org).', 'error');
+    if (inputEl) inputEl.focus();
+    return;
+  }
+
+  const saveBtn = document.getElementById('btn-save-sae-id');
+  const origText = saveBtn ? saveBtn.innerHTML : 'Saving...';
+  if (saveBtn) {
+    saveBtn.disabled = true;
+    saveBtn.innerHTML = 'Saving & Syncing Portal...';
+  }
+
+  try {
+    const res = await API.updateMemberSaeId(memberId, cleanId, status, sendEmail);
+    showToast(`✓ Official SAE ID '${cleanId}' assigned to ${res.data?.full_name || 'member'}!`, 'success');
+    closeModal('modal-assign-sae-id');
+
+    // Reload memberships and registrations tables and stats
+    await loadAdminMemberships();
+    if (typeof loadAdminRegistrations === 'function') loadAdminRegistrations();
+    if (typeof loadStats === 'function') loadStats();
+  } catch (err) {
+    showToast(err.message || 'Failed to assign SAE ID', 'error');
+  } finally {
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.innerHTML = origText;
+    }
+  }
+}
+
+// Load Teams in Admin
+async function loadAdminTeams() {
+  const tbody = document.getElementById('admin-teams-tbody');
+  if (!tbody) return;
+
+  tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--text-muted);">Loading competition teams...</td></tr>';
+
+  try {
+    const res = await API.getTeams();
+    let teams = res.data || [];
+    const search = (document.getElementById('admin-teams-search')?.value || '').toLowerCase().trim();
+
+    if (search) {
+      teams = teams.filter(function(t) {
+        return (t.name || '').toLowerCase().includes(search) ||
+               (t.lead_name || '').toLowerCase().includes(search) ||
+               (t.vehicle_type || '').toLowerCase().includes(search);
+      });
+    }
+
+    if (teams.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--text-muted);">No teams found matching search.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = teams.map(function(t) {
+      return `
+        <tr id="row-team-${t.id}">
+          <td>
+            <div style="font-weight:700; color:var(--navy-dark);">${t.name}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${t.competition || ''}</div>
+          </td>
+          <td>
+            <span class="checkin-badge checked" style="font-size:0.72rem;">${t.vehicle_type || t.category_badge}</span>
+          </td>
+          <td>
+            <div style="font-weight:700; color:var(--blue-primary);">${t.lead_name}</div>
+          </td>
+          <td>
+            <a href="mailto:${t.lead_contact}" style="font-size:0.82rem; color:var(--blue-accent); text-decoration:none;">${t.lead_contact}</a>
+          </td>
+          <td>
+            <span style="font-family:var(--font-mono); font-weight:700; font-size:0.95rem; color:var(--navy-dark);">${t.members_count}</span> Engineers
+          </td>
+          <td>
+            <button class="btn btn-sm btn-secondary" onclick="openEditTeamModal('${t.id}')">
+              ✏️ Edit Team
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch (err) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem; color:#EF4444;">Failed to load teams: ' + err.message + '</td></tr>';
+  }
+}
+
+// Edit Team Modal Handlers
+let currentEditTeamData = null;
+
+async function openEditTeamModal(teamId) {
+  try {
+    const res = await API.getTeamById(teamId);
+    const team = res.data;
+    currentEditTeamData = team;
+
+    document.getElementById('et-team-id').value = team.id;
+    document.getElementById('et-team-name').value = team.name;
+    document.getElementById('et-lead-name').value = team.lead_name;
+    document.getElementById('et-lead-contact').value = team.lead_contact;
+    document.getElementById('et-members-count').value = team.members_count;
+    document.getElementById('et-modal-title').textContent = 'Edit ' + team.name + ' Details';
+
+    openModal('modal-edit-team');
+  } catch (err) {
+    showToast('Failed to open team details: ' + err.message, 'error');
+  }
+}
+
+async function handleSaveTeam(event) {
+  event.preventDefault();
+  const id = document.getElementById('et-team-id').value;
+  const name = document.getElementById('et-team-name').value.trim();
+  const leadName = document.getElementById('et-lead-name').value.trim();
+  const leadContact = document.getElementById('et-lead-contact').value.trim();
+  const membersCount = Number(document.getElementById('et-members-count').value);
+
+  const submitBtn = event.target.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Saving...';
+
+  try {
+    const payload = {
+      name: name,
+      lead_name: leadName,
+      lead_contact: leadContact,
+      members_count: membersCount
+    };
+
+    await API.updateTeam(id, payload);
+    showToast('Team ' + name + ' updated successfully!', 'success');
+    closeModal('modal-edit-team');
+
+    // Refresh views
+    loadAdminTeams();
+    if (typeof loadTeams === 'function') loadTeams();
+    if (typeof loadStats === 'function') loadStats();
+  } catch (err) {
+    showToast(err.message || 'Failed to update team', 'error');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Save Changes & Update Portal →';
+  }
+}
+
+// Load Events in Admin
+async function loadAdminEvents() {
+  const tbody = document.getElementById('admin-events-tbody');
+  if (!tbody) return;
+
+  tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--text-muted);">Loading event catalog...</td></tr>';
+
+  try {
+    const res = await API.getEvents();
+    let events = res.data || [];
+    const search = (document.getElementById('admin-events-search')?.value || '').toLowerCase().trim();
+
+    if (search) {
+      events = events.filter(function(e) {
+        return (e.title || '').toLowerCase().includes(search) ||
+               (e.team || '').toLowerCase().includes(search) ||
+               (e.venue || '').toLowerCase().includes(search);
+      });
+    }
+
+    tbody.innerHTML = events.map(function(e) {
+      const spotsLeft = Math.max(0, (e.max_capacity || 0) - (e.current_capacity || 0));
+      const isFull = spotsLeft === 0;
+
+      return `
+        <tr id="row-evt-${e.id}">
+          <td>
+            <div style="font-weight:700; color:var(--navy-dark);">${e.title}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${e.category}</div>
+          </td>
+          <td>
+            <span class="badge" style="background:var(--blue-soft); color:var(--blue-primary); font-weight:700;">${e.team || 'Collegiate'}</span>
+          </td>
+          <td>
+            <div style="font-size:0.85rem; font-weight:600;">${e.date}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${e.venue.split(',')[0]}</div>
+          </td>
+          <td>
+            <span style="font-family:var(--font-mono); font-weight:700; color:var(--blue-primary); font-size:0.95rem;">${e.current_capacity} / ${e.max_capacity}</span>
+            <span style="font-size:0.75rem; color:var(--text-muted);">${isFull ? '(Full)' : '(" + spotsLeft + " left)'}</span>
+          </td>
+          <td>
+            <span class="checkin-badge ${isFull ? 'pending' : 'checked'}">${e.status || (isFull ? 'Fully Booked' : 'Open')}</span>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-secondary" onclick="openEditEventModal('${e.id}')">
+              ⚙️ Capacity
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch (err) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem; color:#EF4444;">Failed to load events: ' + err.message + '</td></tr>';
+  }
+}
+
+// Edit Event Capacity Handlers
+async function openEditEventModal(eventId) {
+  try {
+    const res = await API.getEventById(eventId);
+    const evt = res.data;
+
+    document.getElementById('ee-event-id').value = evt.id;
+    document.getElementById('ee-event-title').value = evt.title;
+    document.getElementById('ee-current-capacity').value = evt.current_capacity || 0;
+    document.getElementById('ee-max-capacity').value = evt.max_capacity || 100;
+    document.getElementById('ee-status').value = evt.status || 'Registration Open';
+
+    openModal('modal-edit-event');
+  } catch (err) {
+    showToast('Failed to open event: ' + err.message, 'error');
+  }
+}
+
+async function handleSaveEvent(event) {
+  event.preventDefault();
+  const id = document.getElementById('ee-event-id').value;
+  const currentCapacity = Number(document.getElementById('ee-current-capacity').value);
+  const maxCapacity = Number(document.getElementById('ee-max-capacity').value);
+  const status = document.getElementById('ee-status').value;
+
+  const submitBtn = event.target.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Saving...';
+
+  try {
+    const payload = {
+      current_capacity: currentCapacity,
+      max_capacity: maxCapacity,
+      status: status
+    };
+
+    await API.updateEvent(id, payload);
+    showToast('Event capacity updated!', 'success');
+    closeModal('modal-edit-event');
+
+    loadAdminEvents();
+    if (typeof loadAllEvents === 'function') loadAllEvents();
+    if (typeof loadFeaturedEvents === 'function') loadFeaturedEvents();
+    if (typeof loadStats === 'function') loadStats();
+  } catch (err) {
+    showToast(err.message || 'Failed to update event', 'error');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Save Capacity & Update Portal →';
+  }
+}
+
+// Payment Screenshot Proof Viewer Modal Handler
+function openPaymentProofModal(id, type = 'registration') {
+  let record = null;
+  if (type === 'registration') {
+    record = currentAdminRegistrations.find(r => r.id === id);
+  } else {
+    record = currentAdminMembers.find(m => m.id === id);
+  }
+
+  if (!record) {
+    showToast('Record not found', 'error');
+    return;
+  }
+
+  const titleEl = document.getElementById('proof-modal-title');
+  const bodyEl = document.getElementById('proof-modal-body');
+
+  if (titleEl) {
+    titleEl.innerHTML = `🛡️ Payment Verification: ${record.full_name || 'Attendee'}`;
+  }
+
+  const isReg = (type === 'registration');
+  const screenshotSrc = record.payment_screenshot || '';
+  const utrCode = record.transaction_id || 'Not specified';
+  const amount = isReg ? (record.amount_paid || 0) : (record.amount_paid || 650);
+  const tier = isReg ? (record.ticket_tier || 'Delegate Pass') : (record.tier || 'Collegiate Membership');
+  const subInfo = isReg ? (record.event_title || 'Collegiate Event') : (record.preferred_division || 'Division');
+  const affiliation = isReg 
+    ? `${record.college || 'N/A'} &bull; SAE 9-ID: ${record.sae_id || 'N/A'}` 
+    : `${record.department || ''} &bull; Roll: ${record.student_id || 'N/A'} &bull; SAE 9-ID: ${record.sae_id || 'N/A'}`;
+
+  if (bodyEl) {
+    bodyEl.innerHTML = `
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; margin-bottom:1.25rem; background:var(--blue-soft); padding:0.9rem; border-radius:8px; border:1px solid rgba(0,98,255,0.15);">
+        <div>
+          <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Delegate / Member</div>
+          <div style="font-weight:700; color:var(--navy-dark); font-size:0.95rem;">${record.full_name}</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">${affiliation}</div>
+        </div>
+        <div>
+          <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Category &amp; Amount</div>
+          <div style="font-weight:700; color:var(--blue-primary); font-size:1.1rem; font-family:var(--font-mono);">&#8377; ${amount.toLocaleString('en-IN')}</div>
+          <div style="font-size:0.75rem; color:var(--navy-dark); font-weight:600;">${subInfo} &bull; ${tier}</div>
+        </div>
+        <div>
+          <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">UPI Reference / UTR Number</div>
+          <div style="display:flex; align-items:center; gap:0.4rem; margin-top:0.2rem;">
+            <code style="font-family:var(--font-mono); font-size:0.85rem; font-weight:700; color:var(--navy-dark); background:#fff; padding:0.2rem 0.5rem; border-radius:4px; border:1px solid #CBD5E1;">
+              ${utrCode}
+            </code>
+            ${record.transaction_id ? `<button type="button" class="btn btn-sm" style="padding:0.2rem 0.5rem; font-size:0.7rem;" onclick="copyUpiId('${record.transaction_id}')">📋 Copy</button>` : ''}
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Payment Status</div>
+          <div style="margin-top:0.2rem;">
+            <span class="checkin-badge ${screenshotSrc ? 'checked' : 'pending'}">
+              ${screenshotSrc ? '✓ Receipt Attached' : (amount > 0 ? '⚠️ Pending Receipt' : '✓ Free Pass')}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screenshot Viewer -->
+      <div style="text-align:center;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <span style="font-size:0.82rem; font-weight:700; color:var(--navy-dark);">Official Payment Screenshot</span>
+          ${screenshotSrc ? `
+            <a href="${screenshotSrc}" download="SAE_Payment_Proof_${record.id}.jpg" class="btn btn-sm btn-outline" style="font-size:0.75rem; padding:0.25rem 0.6rem;">
+              &darr; Download Full Image
+            </a>
+          ` : ''}
+        </div>
+        
+        <div class="proof-modal-image-wrap">
+          ${screenshotSrc ? `
+            <img src="${screenshotSrc}" alt="Uploaded UPI Payment Proof Screenshot" />
+          ` : `
+            <div style="padding:3.5rem 1rem; color:#94A3B8;">
+              <div style="font-size:2.8rem; margin-bottom:0.6rem;">⚠️</div>
+              <div style="font-size:1rem; font-weight:700; color:#E2E8F0;">No payment screenshot file was attached to this record.</div>
+              <div style="font-size:0.82rem; margin-top:0.4rem; color:#94A3B8;">Attendee provided UTR / Ref: <strong style="color:#60A5FA;">${utrCode}</strong></div>
+            </div>
+          `}
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1.25rem;">
+        <button class="btn btn-secondary" onclick="closeModal('modal-payment-proof')">
+          Close Preview
+        </button>
+        ${isReg ? `
+          <button class="btn btn-primary" onclick="closeModal('modal-payment-proof'); handleToggleCheckIn('${record.id}')">
+            ${record.checked_in ? 'Undo Check-In' : '✓ Check-In Attendee Now'}
+          </button>
+        ` : `
+          <button class="btn btn-primary" onclick="closeModal('modal-payment-proof'); handleToggleMemberStatus('${record.id}', '${record.status}')">
+            ${record.status.includes('Active') ? 'Mark In Review' : '✓ Approve & Verify Member'}
+          </button>
+        `}
+      </div>
+    `;
+  }
+
+  openModal('modal-payment-proof');
+}
+

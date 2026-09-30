@@ -9,7 +9,7 @@ let currentCategoryFilter = 'All';
 function switchView(viewName) {
   // Update Nav Buttons
   document.querySelectorAll('.nav-item-btn').forEach(btn => btn.classList.remove('active'));
-  const activeNav = document.getElementById(`nav-${viewName}`);
+  const activeNav = document.getElementById(`nav-${viewName}`) || (viewName === 'event-register' ? document.getElementById('nav-events') : null);
   if (activeNav) activeNav.classList.add('active');
 
   // Switch Sections
@@ -38,22 +38,67 @@ function switchView(viewName) {
   } else if (viewName === 'home') {
     loadFeaturedEvents();
     loadStats();
+    setTimeout(() => {
+      if (typeof window.initAerodynamicsVisualizer === 'function') {
+        window.initAerodynamicsVisualizer();
+      }
+    }, 50);
   }
 }
 
-// Countdown Timer to National BAJA 2026
-function initCountdown() {
-  const targetDate = new Date('2026-10-04T08:30:00+05:30').getTime();
+// Dynamic Countdown Timer to the Next Upcoming Championship
+let countdownTimerId = null;
+
+function initCountdown(nextEvent) {
+  if (countdownTimerId) {
+    clearInterval(countdownTimerId);
+  }
+
+  // If nextEvent is not provided, pick first from cache
+  if (!nextEvent && allEventsCache && allEventsCache.length > 0) {
+    nextEvent = allEventsCache[0];
+  }
+
+  const targetDateStr = nextEvent && nextEvent.date ? (nextEvent.date + 'T08:30:00+05:30') : '2026-10-04T08:30:00+05:30';
+  const targetDate = new Date(targetDateStr).getTime();
+
+  // Populate dynamic event card info
+  if (nextEvent) {
+    const titleEl = document.getElementById('cd-event-title');
+    if (titleEl) titleEl.textContent = nextEvent.title;
+
+    const subEl = document.getElementById('cd-event-subtitle');
+    if (subEl) {
+      subEl.innerHTML = nextEvent.venue.split(',')[0] + ' &bull; Starts ' + nextEvent.date;
+    }
+
+    const badgeEl = document.getElementById('cd-category-badge');
+    if (badgeEl) badgeEl.textContent = nextEvent.badge || nextEvent.category || 'Flagship';
+
+    const spotEl = document.getElementById('cd-spot-limit');
+    if (spotEl) {
+      const isFull = (nextEvent.current_capacity || 0) >= (nextEvent.max_capacity || 1);
+      spotEl.innerHTML = nextEvent.current_capacity + ' / ' + nextEvent.max_capacity + ' Filled ' + (isFull ? '<span style="color:#EF4444; font-weight:700;">(Full)</span>' : '');
+    }
+
+    const actionBtn = document.getElementById('cd-action-btn');
+    if (actionBtn) {
+      const isFull = (nextEvent.current_capacity || 0) >= (nextEvent.max_capacity || 1);
+      actionBtn.onclick = function() { openEventRegistration(nextEvent.id); };
+      actionBtn.disabled = isFull;
+      actionBtn.textContent = isFull ? 'Sold Out' : 'Register for Event &rarr;';
+    }
+  }
 
   function update() {
     const now = new Date().getTime();
     const diff = targetDate - now;
 
     if (diff <= 0) {
-      document.getElementById('cd-days').textContent = '00';
-      document.getElementById('cd-hours').textContent = '00';
-      document.getElementById('cd-mins').textContent = '00';
-      document.getElementById('cd-secs').textContent = '00';
+      if (document.getElementById('cd-days')) document.getElementById('cd-days').textContent = '00';
+      if (document.getElementById('cd-hours')) document.getElementById('cd-hours').textContent = '00';
+      if (document.getElementById('cd-mins')) document.getElementById('cd-mins').textContent = '00';
+      if (document.getElementById('cd-secs')) document.getElementById('cd-secs').textContent = '00';
       return;
     }
 
@@ -62,7 +107,7 @@ function initCountdown() {
     const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
     const secs = Math.floor((diff % (1000 * 60)) / 1000);
 
-    const pad = (n) => String(n).padStart(2, '0');
+    const pad = function(n) { return String(n).padStart(2, '0'); };
 
     if (document.getElementById('cd-days')) document.getElementById('cd-days').textContent = pad(days);
     if (document.getElementById('cd-hours')) document.getElementById('cd-hours').textContent = pad(hours);
@@ -71,7 +116,21 @@ function initCountdown() {
   }
 
   update();
-  setInterval(update, 1000);
+  countdownTimerId = setInterval(update, 1000);
+}
+
+// Dynamically populate membership division dropdown
+function populateMembershipDivisions(teams) {
+  const sel = document.getElementById('mem-division');
+  if (!sel || !teams || !teams.length) return;
+  const currentVal = sel.value;
+  sel.innerHTML = teams.map(function(t) {
+    const optLabel = t.name + ' — ' + (t.vehicle_type || t.category_badge);
+    return '<option value="' + optLabel + '">' + optLabel + '</option>';
+  }).join('');
+  if (currentVal && teams.some(function(t) { return currentVal.includes(t.name); })) {
+    sel.value = currentVal;
+  }
 }
 
 // Load Home Stats
@@ -79,12 +138,40 @@ async function loadStats() {
   try {
     const res = await API.getStats();
     const stats = res.data;
-    const evtCountEl = document.getElementById('stat-events-count');
-    if (evtCountEl && !evtCountEl.dataset.static) {
-      evtCountEl.textContent = `${stats.total_events}+`;
+
+    // Racing Teams
+    const teamsCountEl = document.getElementById('stat-teams-count');
+    if (teamsCountEl) {
+      teamsCountEl.textContent = String(stats.total_teams || 9).padStart(2, '0');
     }
-    if (document.getElementById('stat-regs-count')) {
-      document.getElementById('stat-regs-count').textContent = `${(stats.total_registrations || 0) + 1850}+`;
+
+    // Events Count
+    const evtCountEl = document.getElementById('stat-events-count');
+    if (evtCountEl) {
+      evtCountEl.textContent = String(stats.total_events || 9).padStart(2, '0');
+    }
+
+    // Registrations Count
+    const regCountEl = document.getElementById('stat-regs-count');
+    if (regCountEl) {
+      regCountEl.textContent = ((stats.total_registrations || 0) + 1850) + '+';
+    }
+
+    // Calculate total active student engineers across all 9 teams
+    const teamsRes = await API.getTeams();
+    if (teamsRes && teamsRes.data) {
+      const totalEngineers = teamsRes.data.reduce(function(sum, t) { return sum + (Number(t.members_count) || 0); }, 0);
+      const engEl = document.getElementById('stat-engineers-count');
+      if (engEl) engEl.textContent = String(totalEngineers);
+
+      const aboutMembersEl = document.getElementById('about-members-count');
+      if (aboutMembersEl) aboutMembersEl.textContent = totalEngineers + '+ Members';
+
+      const aboutTeamsEl = document.getElementById('about-teams-count');
+      if (aboutTeamsEl) aboutTeamsEl.textContent = teamsRes.data.length + ' Divisions';
+
+      // Populate membership dropdown
+      populateMembershipDivisions(teamsRes.data);
     }
   } catch (err) {
     console.warn('Could not load stats', err);
@@ -99,10 +186,16 @@ async function loadFeaturedEvents() {
   try {
     const res = await API.getEvents();
     allEventsCache = res.data;
+
+    // Dynamically bind the upcoming flagship to hero countdown
+    if (allEventsCache && allEventsCache.length > 0) {
+      initCountdown(allEventsCache[0]);
+    }
+
     const featured = allEventsCache.slice(0, 3);
     container.innerHTML = featured.map(renderEventCard).join('');
   } catch (err) {
-    container.innerHTML = `<div style="grid-column:1/-1; padding:2rem; text-align:center; color:#EF4444;">Failed to load events: ${err.message}</div>`;
+    container.innerHTML = '<div style="grid-column:1/-1; padding:2rem; text-align:center; color:#EF4444;">Failed to load events: ' + err.message + '</div>';
   }
 }
 
@@ -190,7 +283,7 @@ function renderEventCard(evt) {
             <button class="btn btn-secondary btn-sm" onclick="openEventDetails('${evt.id}')">
               Details
             </button>
-            <button class="btn btn-primary btn-sm" onclick="openRegistrationModal('${evt.id}')" ${spotsLeft === 0 ? 'disabled' : ''}>
+            <button class="btn btn-primary btn-sm" onclick="openEventRegistration('${evt.id}')" ${spotsLeft === 0 ? 'disabled' : ''}>
               ${spotsLeft === 0 ? 'Sold Out' : 'Register &rarr;'}
             </button>
           </div>
@@ -240,8 +333,8 @@ async function openEventDetails(eventId) {
           <span style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Entry</span>
           <div style="font-family:var(--font-heading); font-size:1.4rem; font-weight:700; color:var(--emerald, #10B981);">Free Admission</div>
         </div>
-        <button class="btn btn-primary" onclick="closeModal('modal-event-details'); openRegistrationModal('${evt.id}');">
-          Register for Free &rarr;
+        <button class="btn btn-primary" onclick="closeModal('modal-event-details'); openEventRegistration('${evt.id}');">
+          Register for Event &rarr;
         </button>
       </div>
     `;

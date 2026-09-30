@@ -39,7 +39,6 @@
           <li><button class="nav-item-btn" id="nav-membership" onclick="switchView('membership')">Membership</button>
           </li>
           <li><button class="nav-item-btn" id="nav-schedule" onclick="switchView('schedule')">Schedule</button></li>
-          <li><button class="nav-item-btn" id="nav-lookup" onclick="switchView('lookup')">My Ticket</button></li>
           <li id="nav-admin-li" style="display:none;"><button class="nav-item-btn" id="nav-admin"
               onclick="switchView('admin')" style="color:var(--blue-primary); font-weight:700;">🛡️ Admin</button></li>
         </ul>
@@ -71,6 +70,8 @@
     <section id="view-home" class="view-section active">
       <!-- Hero -->
       <div class="hero-section">
+        <!-- Interactive Laminar Airflow Streamlines & Velocity Particle Canvas -->
+        <canvas id="hero-aerodynamics-canvas" class="hero-bg-canvas"></canvas>
         <div class="container">
           <div class="hero-grid">
             <div class="hero-content">
@@ -103,40 +104,39 @@
             <div class="hero-sidebar">
               <div class="countdown-card">
                 <div class="countdown-header">
-                  <span class="countdown-label">Next Flagship Championship</span>
-                  <span class="badge"
-                    style="background:#0062FF; color:#fff; font-size:0.7rem; padding:0.2rem 0.5rem; border-radius:4px;">National
-                    Track</span>
+                  <span class="countdown-label" id="cd-flagship-label">Next Flagship Championship</span>
+                  <span class="badge" id="cd-category-badge"
+                    style="background:#0062FF; color:#fff; font-size:0.7rem; padding:0.2rem 0.5rem; border-radius:4px;">National Track</span>
                 </div>
-                <h3 class="countdown-event-name">MMS National Go-Kart Championship & Sprint Series</h3>
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+                <h3 class="countdown-event-name" id="cd-event-title">Morphin Motorsports</h3>
+                <p id="cd-event-subtitle" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
                   Kari Motor Speedway &bull; Starts Oct 04, 2026
                 </p>
 
                 <div class="countdown-boxes">
                   <div class="countdown-unit">
-                    <div class="countdown-num" id="cd-days">23</div>
+                    <div class="countdown-num" id="cd-days">--</div>
                     <div class="countdown-sub">Days</div>
                   </div>
                   <div class="countdown-unit">
-                    <div class="countdown-num" id="cd-hours">14</div>
+                    <div class="countdown-num" id="cd-hours">--</div>
                     <div class="countdown-sub">Hours</div>
                   </div>
                   <div class="countdown-unit">
-                    <div class="countdown-num" id="cd-mins">35</div>
+                    <div class="countdown-num" id="cd-mins">--</div>
                     <div class="countdown-sub">Mins</div>
                   </div>
                   <div class="countdown-unit">
-                    <div class="countdown-num" id="cd-secs">19</div>
+                    <div class="countdown-num" id="cd-secs">--</div>
                     <div class="countdown-sub">Secs</div>
                   </div>
                 </div>
 
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.25rem;">
                   <span style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">
-                    Spot Limit: <strong style="color:var(--blue-primary)">38 / 50 Filled</strong>
+                    Spot Limit: <strong style="color:var(--blue-primary)" id="cd-spot-limit">30 / 35 Filled</strong>
                   </span>
-                  <button class="btn btn-primary btn-sm" onclick="openRegistrationModal('evt-01')">
+                  <button class="btn btn-primary btn-sm" id="cd-action-btn" onclick="openRegistrationModal('evt-01')">
                     Book Pit Pass
                   </button>
                 </div>
@@ -151,14 +151,21 @@
         <div class="container">
           <div class="stats-grid">
             <div class="stat-item">
-              <div class="stat-number">09</div>
+              <div class="stat-number" id="stat-teams-count">09</div>
               <div class="stat-title">Racing Teams</div>
             </div>
             <div class="stat-item">
-              <div class="stat-number" id="stat-events-count" data-static="true">15+</div>
+              <div class="stat-number" id="stat-events-count">09</div>
               <div class="stat-title">National Competitions</div>
             </div>
-
+            <div class="stat-item">
+              <div class="stat-number" id="stat-engineers-count">189</div>
+              <div class="stat-title">Student Engineers</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="stat-regs-count">1,850+</div>
+              <div class="stat-title">Event Registrations</div>
+            </div>
           </div>
         </div>
       </section>
@@ -181,6 +188,177 @@
 
           <div class="events-grid" id="featured-events-grid">
             <!-- Populated via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Digital Wind Tunnel & Aerodynamics Telemetry Suite (Modern & Engineering-Grade Animation) -->
+      <section class="telemetry-showcase-section">
+        <div class="container">
+          <div class="section-head" style="text-align:center; max-width:780px; margin:0 auto 2.5rem;">
+            <span class="section-tag">/ Real-Time Computational Dynamics</span>
+            <h2 class="section-title">Motorsport Aerodynamics &amp; Wind Tunnel Simulation</h2>
+            <p class="section-subtitle">
+              Interactive high-precision boundary-layer airflow visualization and live telemetry across our student-engineered competition platforms.
+            </p>
+          </div>
+
+          <div class="telemetry-dashboard-card">
+            <!-- Header with Live Status & Vehicle Selector -->
+            <div class="telemetry-card-header">
+              <div class="telemetry-header-title">
+                <span style="font-size:1.3rem;">🏁</span>
+                <span>AeroDynamics Telemetry Studio <span style="font-size:0.75rem; color:#00D2FF; font-family:var(--font-mono); font-weight:400;">v2.6.4</span></span>
+                <span class="telemetry-status-badge">
+                  <span class="telemetry-status-dot"></span>
+                  Laminar Flow Active
+                </span>
+              </div>
+
+              <!-- Vehicle Switcher Tabs -->
+              <div class="telemetry-tabs">
+                <button class="telemetry-tab-btn active" onclick="switchTelemetryVehicle('kart')">
+                  🏁 FRC Corsa (Kart)
+                </button>
+                <button class="telemetry-tab-btn" onclick="switchTelemetryVehicle('formula')">
+                  🏎️ FRC Kaizen (Formula)
+                </button>
+                <button class="telemetry-tab-btn" onclick="switchTelemetryVehicle('baja')">
+                  🚙 FRC Forza (BAJA)
+                </button>
+                <button class="telemetry-tab-btn" onclick="switchTelemetryVehicle('drone')">
+                  🛸 FRC Stellar (Drone)
+                </button>
+              </div>
+            </div>
+
+            <!-- Visualizer Body Grid (Canvas + Telemetry HUD) -->
+            <div class="telemetry-body-grid">
+              <div class="telemetry-canvas-container">
+                <canvas id="home-telemetry-canvas"></canvas>
+                <div class="telemetry-canvas-overlay-watermark">
+                  // SAE FISAT AERODYNAMICS LAB &bull; BOUNDARY LAYER STREAMLINE SIMULATION
+                </div>
+              </div>
+
+              <div class="telemetry-hud-sidebar">
+                <!-- Vehicle Title & Status -->
+                <div class="telemetry-hud-block" style="background:rgba(0, 98, 255, 0.12); border-color:rgba(0, 163, 255, 0.35);">
+                  <div class="telemetry-hud-label"><span>Selected Machine</span><span id="telemetry-chassis-id">CHASSIS #01</span></div>
+                  <div style="font-family:var(--font-heading); font-size:1.15rem; color:#FFFFFF;" id="telemetry-vehicle-title">FRC CORSA &bull; Morphin Kart</div>
+                  <div style="font-size:0.75rem; color:#94A3B8; margin-top:0.25rem;" id="telemetry-vehicle-sub">125cc 2-Stroke &bull; Ground-Effect Floor</div>
+                </div>
+
+                <!-- Live Metrics -->
+                <div class="telemetry-hud-block">
+                  <div class="telemetry-hud-label"><span>Test Velocity</span><span>LIVE CONTROL</span></div>
+                  <div class="telemetry-hud-val"><span id="telemetry-speed-val">115</span><span class="telemetry-hud-unit">km/h</span></div>
+                  <div class="telemetry-speed-slider-wrap">
+                    <input type="range" min="30" max="220" value="115" class="telemetry-slider" id="telemetry-speed-slider" oninput="updateTelemetrySpeed(this.value)" />
+                  </div>
+                </div>
+
+                <div class="telemetry-hud-block">
+                  <div class="telemetry-hud-label"><span>Aerodynamic Downforce</span><span id="telemetry-downforce-pct">69%</span></div>
+                  <div class="telemetry-hud-val"><span id="telemetry-downforce-val">317</span><span class="telemetry-hud-unit">N</span></div>
+                  <div class="telemetry-hud-gauge-bar">
+                    <div class="telemetry-hud-gauge-fill" id="telemetry-downforce-fill" style="width: 69%;"></div>
+                  </div>
+                </div>
+
+                <div class="telemetry-hud-block">
+                  <div class="telemetry-hud-label"><span>Drag Coefficient (Cd)</span><span>LAMINAR</span></div>
+                  <div class="telemetry-hud-val"><span id="telemetry-drag-val">0.317</span><span class="telemetry-hud-unit">Cd</span></div>
+                  <div class="telemetry-hud-gauge-bar">
+                    <div class="telemetry-hud-gauge-fill" id="telemetry-drag-fill" style="width: 32%; background: linear-gradient(90deg, #10B981, #00D2FF);"></div>
+                  </div>
+                </div>
+
+                <div class="telemetry-hud-block">
+                  <div class="telemetry-hud-label"><span>Powertrain Telemetry</span><span>LIVE SENSORS</span></div>
+                  <div class="telemetry-hud-val"><span id="telemetry-rpm-val">12,880</span><span class="telemetry-hud-unit">RPM</span></div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:#94A3B8; margin-top:0.4rem; font-family:var(--font-mono);">
+                    <span>LATERAL: <strong style="color:#00D2FF;" id="telemetry-lat-g">1.44 G</strong></span>
+                    <span>FLOW: <strong style="color:#34D399;">OPTIMAL</strong></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter Executive Leadership Highlight on Home -->
+      <section style="padding: 4.5rem 0; background: #FFFFFF; border-bottom: 1px solid var(--border-light);">
+        <div class="container">
+          <div class="section-head" style="text-align:center; max-width:760px; margin:0 auto 2.5rem;">
+            <span class="section-tag">/ Executive Leadership</span>
+            <h2 class="section-title">Faculty Advisors &amp; Student Chairman</h2>
+            <p class="section-subtitle">
+              Steered by distinguished academic mentorship and driven by visionary student leadership.
+            </p>
+          </div>
+
+          <div class="leadership-executive-grid">
+            <!-- Card 1: Assistant Professor Priyadarshi Dutt -->
+            <div class="executive-leader-card">
+              <div class="leader-photo-frame">
+                <img src="/images/leadership/advisor-priyadarshi-dutt.jpg" alt="Assistant Professor Priyadarshi Dutt" loading="lazy" />
+                <div class="leader-photo-gradient"></div>
+                <span class="leader-role-badge badge-advisor">🎓 Faculty Advisor</span>
+              </div>
+              <div class="leader-content">
+                <h3 class="leader-name">Assistant Professor Priyadarshi Dutt</h3>
+                <div class="leader-designation">Faculty Advisor &bull; SAE FISAT</div>
+                <p class="leader-bio">
+                  Providing strategic academic mentorship, technical design oversight, and collegiate motorsport engineering guidance across all racing and technical divisions at FISAT.
+                </p>
+                <div class="leader-footer">
+                  <span>Dept. of Mechanical Engineering</span>
+                  <span style="color:var(--blue-primary); font-weight:700;">FISAT</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Joseph Pappachan -->
+            <div class="executive-leader-card">
+              <div class="leader-photo-frame">
+                <img src="/images/leadership/advisor-joseph-pappachan.jpg" alt="Joseph Pappachan" loading="lazy" />
+                <div class="leader-photo-gradient"></div>
+                <span class="leader-role-badge badge-advisor">🎓 Faculty Advisor</span>
+              </div>
+              <div class="leader-content">
+                <h3 class="leader-name">Joseph Pappachan</h3>
+                <div class="leader-designation">Faculty Advisor &bull; SAE FISAT</div>
+                <p class="leader-bio">
+                  Guiding students in hands-on vehicle fabrication, powertrain integration, project management, and national competition readiness in collegiate engineering championships.
+                </p>
+                <div class="leader-footer">
+                  <span>Dept. of Mechanical Engineering</span>
+                  <span style="color:var(--blue-primary); font-weight:700;">FISAT</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Beno Shinu Baby -->
+            <div class="executive-leader-card">
+              <div class="leader-photo-frame">
+                <img src="/images/leadership/chairman-beno-shinu-baby.jpg" alt="Beno Shinu Baby" loading="lazy" />
+                <div class="leader-photo-gradient"></div>
+                <span class="leader-role-badge badge-chairman">⭐ Student Chairman</span>
+              </div>
+              <div class="leader-content">
+                <h3 class="leader-name">Beno Shinu Baby</h3>
+                <div class="leader-designation">Student Chairman &bull; SAE FISAT</div>
+                <p class="leader-bio">
+                  Leading collegiate chapter operations, team coordination across all 9 competition divisions, official SAE ID allocations, event executions, and national track campaigns.
+                </p>
+                <div class="leader-footer">
+                  <span>Executive Council</span>
+                  <span style="color:#B45309; font-weight:700;">Chapter Chairman</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -219,8 +397,11 @@
             Pioneering Collegiate Motorsport & Mobility Engineering
           </h1>
           <p class="section-subtitle" style="max-width: 840px; margin: 0 auto; font-size: 1.05rem; line-height: 1.75;">
-            SAE FISAT is a collegiate chapter dedicated to developing the next generation of engineers through hands-on engineering, motorsport, innovation, and leadership.<br><br>
-            Our students conceptualize, design, manufacture, test, and compete with machines built from the ground up. Beyond competitions, SAE FISAT creates an environment where technical knowledge, teamwork, project management, and leadership come together.
+            SAE FISAT is a collegiate chapter dedicated to developing the next generation of engineers through hands-on
+            engineering, motorsport, innovation, and leadership.<br><br>
+            Our students conceptualize, design, manufacture, test, and compete with machines built from the ground up.
+            Beyond competitions, SAE FISAT creates an environment where technical knowledge, teamwork, project
+            management, and leadership come together.
           </p>
 
           <!-- Key Stat Badges -->
@@ -243,7 +424,7 @@
             </div>
             <div class="about-stat-pill">
               <span>⚡ Electric & Hybrid:</span>
-              <strong>4 EV Platforms</strong>
+              <strong>2 EV Platforms</strong>
             </div>
           </div>
         </div>
@@ -256,7 +437,9 @@
               style="font-family:var(--font-heading); font-size:1.6rem; color:var(--navy-dark); margin-bottom:0.75rem;">
               Our Mission</h3>
             <p style="color:var(--text-muted); line-height:1.7; font-size:0.95rem;">
-              To empower students through hands-on engineering, innovation, and motorsport, providing a platform to design, build, test, and compete while developing the technical, managerial, and leadership skills needed to solve real-world challenges.
+              To empower students through hands-on engineering, innovation, and motorsport, providing a platform to
+              design, build, test, and compete while developing the technical, managerial, and leadership skills needed
+              to solve real-world challenges.
             </p>
           </div>
 
@@ -266,194 +449,78 @@
               style="font-family:var(--font-heading); font-size:1.6rem; color:var(--navy-dark); margin-bottom:0.75rem;">
               Our Vision</h3>
             <p style="color:var(--text-muted); line-height:1.7; font-size:0.95rem;">
-              To build a leading student engineering community that inspires innovation, advances mobility and technology, and develops engineers capable of creating solutions that shape the future.
-            </p>
-          </div>
-        </div>
-
-        <!-- 4 Engineering Pillars -->
-        <div style="text-align:center; margin-bottom: 2.5rem;">
-          <div class="section-tag">/ Core Capabilities</div>
-          <h2 class="section-title">The Four Engineering Pillars</h2>
-          <p class="section-subtitle">How multidisciplinary teams transform raw materials into national
-            championship-winning racecraft.</p>
-        </div>
-
-        <div class="about-pillars-grid">
-          <div class="about-pillar-card">
-            <div class="pillar-icon-box">🏎️</div>
-            <h4
-              style="font-family:var(--font-heading); font-size:1.3rem; color:var(--navy-dark); margin-bottom:0.5rem;">
-              Chassis & Dynamics</h4>
-            <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6;">
-              Custom 4130 chromoly tubular space frames, double wishbone push-rod suspensions, steering geometry
-              optimization (Ackermann), and dynamic lap time simulation.
-            </p>
-          </div>
-
-          <div class="about-pillar-card">
-            <div class="pillar-icon-box">⚡</div>
-            <h4
-              style="font-family:var(--font-heading); font-size:1.3rem; color:var(--navy-dark); margin-bottom:0.5rem;">
-              Powertrain & EV Systems</h4>
-            <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6;">
-              High-discharge lithium-ion battery pack assembly, custom liquid-cooled BMS architecture, BLDC & PMSM
-              motors, torque-vectoring controllers, and regenerative braking.
-            </p>
-          </div>
-
-          <div class="about-pillar-card">
-            <div class="pillar-icon-box">🌪️</div>
-            <h4
-              style="font-family:var(--font-heading); font-size:1.3rem; color:var(--navy-dark); margin-bottom:0.5rem;">
-              Aerodynamics & Composites</h4>
-            <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6;">
-              Multi-element carbon-fiber wings, undertray venturi ground effect tunnels, vacuum-bagged composite nose
-              cones, and computational fluid dynamics (CFD) modeling in ANSYS.
-            </p>
-          </div>
-
-          <div class="about-pillar-card">
-            <div class="pillar-icon-box">🛰️</div>
-            <h4
-              style="font-family:var(--font-heading); font-size:1.3rem; color:var(--navy-dark); margin-bottom:0.5rem;">
-              Autonomous & Edge AI</h4>
-            <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6;">
-              ROS2 robotics middleware, NVIDIA Jetson edge computing, stereo vision depth mapping, LiDAR spatial SLAM,
-              and automated waypoint UAV navigation for ADDC challenges.
-            </p>
-          </div>
-        </div>
-
-        <!-- Campus Facilities & FabLab -->
-        <div style="text-align:center; margin-bottom: 2.5rem;">
-          <div class="section-tag">/ Research & Prototyping Infrastructure</div>
-          <h2 class="section-title">World-Class Campus Facilities</h2>
-          <p class="section-subtitle">Our collegiate club operates in dedicated on-campus facilities equipped for
-            professional prototyping.</p>
-        </div>
-
-        <div class="about-labs-grid">
-          <div class="about-lab-item">
-            <div
-              style="font-weight:700; color:var(--blue-primary); font-size:0.8rem; text-transform:uppercase; margin-bottom:0.25rem;">
-              Facility 01</div>
-            <h4
-              style="font-family:var(--font-heading); font-size:1.25rem; color:var(--navy-dark); margin-bottom:0.5rem;">
-              Automotive Fabrication Garage</h4>
-            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6;">
-              Equipped with hydraulic pipe benders, TIG/MIG welding units, metal lathe, precision drill presses, and
-              chassis jigging tables for BAJA and Formula Student vehicle construction.
-            </p>
-          </div>
-
-          <div class="about-lab-item">
-            <div
-              style="font-weight:700; color:var(--blue-primary); font-size:0.8rem; text-transform:uppercase; margin-bottom:0.25rem;">
-              Facility 02</div>
-            <h4
-              style="font-family:var(--font-heading); font-size:1.25rem; color:var(--navy-dark); margin-bottom:0.5rem;">
-              EV Battery Pack & BMS Test Bay</h4>
-            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6;">
-              Dedicated spot welding workstations, programmable electronic DC loads, thermal camera inspection benches,
-              and fire-isolated battery charging bunkers for EV karting and e-scooters.
-            </p>
-          </div>
-
-          <div class="about-lab-item">
-            <div
-              style="font-weight:700; color:var(--blue-primary); font-size:0.8rem; text-transform:uppercase; margin-bottom:0.25rem;">
-              Facility 03</div>
-            <h4
-              style="font-family:var(--font-heading); font-size:1.25rem; color:var(--navy-dark); margin-bottom:0.5rem;">
-              FabLab 3D Rapid Prototyping</h4>
-            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6;">
-              Industrial FDM and SLA 3D printers, laser cutting tables, and composite vacuum-infusion resin traps for
-              rapid aerodynamic testing and steering knuckle mold fabrication.
-            </p>
-          </div>
-
-          <div class="about-lab-item">
-            <div
-              style="font-weight:700; color:var(--blue-primary); font-size:0.8rem; text-transform:uppercase; margin-bottom:0.25rem;">
-              Facility 04</div>
-            <h4
-              style="font-family:var(--font-heading); font-size:1.25rem; color:var(--navy-dark); margin-bottom:0.5rem;">
-              Outdoor Track & Proving Grounds</h4>
-            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6;">
-              On-campus 400m test circuit with custom dirt obstacles, rock crawl ramps, acceleration straight, and
-              skid-pad markings for real-time telemetry calibration.
+              To build a leading student engineering community that inspires innovation, advances mobility and
+              technology, and develops engineers capable of creating solutions that shape the future.
             </p>
           </div>
         </div>
 
         <!-- Leadership Council -->
         <div style="text-align:center; margin-bottom: 2.5rem;">
-          <div class="section-tag">/ Chapter Governance</div>
-          <h2 class="section-title">Faculty Mentors & Student Leadership</h2>
-          <p class="section-subtitle">Guided by distinguished academia and driven by passionate student motorsport
-            captains.</p>
+          <div class="section-tag">/ Chapter Governance &amp; Leadership</div>
+          <h2 class="section-title">Faculty Mentors &amp; Student Leadership</h2>
+          <p class="section-subtitle">Guided by distinguished academic mentorship and driven by passionate student leadership.</p>
         </div>
 
-        <div class="about-team-grid">
-          <div class="about-leader-card">
-            <div class="leader-avatar-circle">RC</div>
-            <h4
-              style="font-family:var(--font-heading); font-size:1.15rem; color:var(--navy-dark); margin-bottom:0.2rem;">
-              Dr. Rejeesh C. R.</h4>
-            <div
-              style="font-size:0.75rem; color:var(--blue-primary); font-weight:700; text-transform:uppercase; margin-bottom:0.4rem;">
-              Chief Faculty Advisor</div>
-            <p style="font-size:0.78rem; color:var(--text-muted);">Head, Dept. of Mechanical Engineering &bull; PhD in
-              Thermal Fluid Systems</p>
+        <div class="leadership-executive-grid">
+          <!-- Card 1: Assistant Professor Priyadarshi Dutt -->
+          <div class="executive-leader-card">
+            <div class="leader-photo-frame">
+              <img src="/images/leadership/advisor-priyadarshi-dutt.jpg" alt="Assistant Professor Priyadarshi Dutt" loading="lazy" />
+              <div class="leader-photo-gradient"></div>
+              <span class="leader-role-badge badge-advisor">🎓 Faculty Advisor</span>
+            </div>
+            <div class="leader-content">
+              <h3 class="leader-name">Assistant Professor Priyadarshi Dutt</h3>
+              <div class="leader-designation">Faculty Advisor &bull; SAE FISAT</div>
+              <p class="leader-bio">
+                Providing strategic academic mentorship, technical design oversight, and collegiate motorsport engineering guidance across all racing and technical divisions at FISAT.
+              </p>
+              <div class="leader-footer">
+                <span>Dept. of Mechanical Engineering</span>
+                <span style="color:var(--blue-primary); font-weight:700;">FISAT</span>
+              </div>
+            </div>
           </div>
 
-          <div class="about-leader-card">
-            <div class="leader-avatar-circle">MP</div>
-            <h4
-              style="font-family:var(--font-heading); font-size:1.15rem; color:var(--navy-dark); margin-bottom:0.2rem;">
-              Asst. Prof. Midhun P.</h4>
-            <div
-              style="font-size:0.75rem; color:var(--blue-primary); font-weight:700; text-transform:uppercase; margin-bottom:0.4rem;">
-              Technical Co-Advisor</div>
-            <p style="font-size:0.78rem; color:var(--text-muted);">Dept. of Mechanical Engineering &bull; CAD/CAM &
-              Vehicle Dynamics</p>
+          <!-- Card 2: Joseph Pappachan -->
+          <div class="executive-leader-card">
+            <div class="leader-photo-frame">
+              <img src="/images/leadership/advisor-joseph-pappachan.jpg" alt="Joseph Pappachan" loading="lazy" />
+              <div class="leader-photo-gradient"></div>
+              <span class="leader-role-badge badge-advisor">🎓 Faculty Advisor</span>
+            </div>
+            <div class="leader-content">
+              <h3 class="leader-name">Joseph Pappachan</h3>
+              <div class="leader-designation">Faculty Advisor &bull; SAE FISAT</div>
+              <p class="leader-bio">
+                Guiding students in hands-on vehicle fabrication, powertrain integration, project management, and national competition readiness in collegiate engineering championships.
+              </p>
+              <div class="leader-footer">
+                <span>Dept. of Mechanical Engineering</span>
+                <span style="color:var(--blue-primary); font-weight:700;">FISAT</span>
+              </div>
+            </div>
           </div>
 
-          <div class="about-leader-card">
-            <div class="leader-avatar-circle">KJ</div>
-            <h4
-              style="font-family:var(--font-heading); font-size:1.15rem; color:var(--navy-dark); margin-bottom:0.2rem;">
-              Kiran Joseph</h4>
-            <div
-              style="font-size:0.75rem; color:var(--blue-primary); font-weight:700; text-transform:uppercase; margin-bottom:0.4rem;">
-              Student Chapter Chair</div>
-            <p style="font-size:0.78rem; color:var(--text-muted);">4th Year Mechanical &bull; Lead Strategist & BAJA
-              Technical Inspector</p>
-          </div>
-
-          <div class="about-leader-card">
-            <div class="leader-avatar-circle">KM</div>
-            <h4
-              style="font-family:var(--font-heading); font-size:1.15rem; color:var(--navy-dark); margin-bottom:0.2rem;">
-              Kavya Menon</h4>
-            <div
-              style="font-size:0.75rem; color:var(--blue-primary); font-weight:700; text-transform:uppercase; margin-bottom:0.4rem;">
-              Vice-Chair & Racing Lead</div>
-            <p style="font-size:0.78rem; color:var(--text-muted);">3rd Year Mechanical &bull; FRC Forza BAJA Suspension
-              Designer</p>
-          </div>
-
-          <div class="about-leader-card">
-            <div class="leader-avatar-circle">RN</div>
-            <h4
-              style="font-family:var(--font-heading); font-size:1.15rem; color:var(--navy-dark); margin-bottom:0.2rem;">
-              Rahul Nair</h4>
-            <div
-              style="font-size:0.75rem; color:var(--blue-primary); font-weight:700; text-transform:uppercase; margin-bottom:0.4rem;">
-              EV Technical Director</div>
-            <p style="font-size:0.78rem; color:var(--text-muted);">4th Year EEE &bull; Battery Management & Motor
-              Controller Lead</p>
+          <!-- Card 3: Beno Shinu Baby -->
+          <div class="executive-leader-card">
+            <div class="leader-photo-frame">
+              <img src="/images/leadership/chairman-beno-shinu-baby.jpg" alt="Beno Shinu Baby" loading="lazy" />
+              <div class="leader-photo-gradient"></div>
+              <span class="leader-role-badge badge-chairman">⭐ Student Chairman</span>
+            </div>
+            <div class="leader-content">
+              <h3 class="leader-name">Beno Shinu Baby</h3>
+              <div class="leader-designation">Student Chairman &bull; SAE FISAT</div>
+              <p class="leader-bio">
+                Leading collegiate chapter operations, team coordination across all 9 competition divisions, official SAE ID allocations, event executions, and national track campaigns.
+              </p>
+              <div class="leader-footer">
+                <span>Executive Council</span>
+                <span style="color:#B45309; font-weight:700;">Chapter Chairman</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -562,6 +629,154 @@
       </div>
     </section>
 
+    <!-- VIEW: DEDICATED SEPARATE EVENT REGISTRATION -->
+    <section id="view-event-register" class="view-section" style="display:none; padding: 2.5rem 0 5rem;">
+      <div class="container" style="max-width: 860px;">
+        <!-- Top Back Nav -->
+        <div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+          <button class="btn btn-outline btn-sm" onclick="switchView('events')">
+            &larr; Back to Events Calendar
+          </button>
+          <div style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">
+            SAE FISAT Official Competition Registration &bull; Direct Team Lead Dispatch
+          </div>
+        </div>
+
+        <!-- Success Step Container -->
+        <div id="event-reg-page-success" style="display:none;"></div>
+
+        <!-- Main Registration Card -->
+        <div id="event-reg-page-form-wrap" class="registration-form-card" style="background:#fff; border:1px solid var(--border-light); border-radius:var(--radius-md); box-shadow:var(--shadow-card); overflow:hidden;">
+          
+          <!-- Event Header Strip -->
+          <div id="event-reg-hero-banner" style="position:relative; height:180px; overflow:hidden; background:var(--navy-dark);">
+            <img id="event-reg-banner-img" src="/images/events/event-corsa.jpeg" style="width:100%; height:100%; object-fit:cover; opacity:0.85;" alt="Event Banner" />
+            <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(7,19,38,0.92) 0%, rgba(7,19,38,0.3) 100%);"></div>
+            <div style="position:absolute; bottom:1.25rem; left:1.75rem; right:1.75rem; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <span id="event-reg-badge" class="badge" style="background:var(--blue-primary); color:#fff; font-size:0.72rem; padding:0.25rem 0.65rem; border-radius:4px; font-weight:700;">Competition Event</span>
+                <h2 id="event-reg-title" style="font-family:var(--font-heading); font-size:1.85rem; color:#fff; margin:0.4rem 0 0.2rem 0; line-height:1.2;">Event Registration</h2>
+                <div id="event-reg-meta" style="font-size:0.85rem; color:#93C5FD;">FISAT Campus &bull; Date TBA</div>
+              </div>
+              <div id="event-reg-prize" style="background:rgba(255,255,255,0.15); backdrop-filter:blur(6px); color:#fff; padding:0.4rem 0.8rem; border-radius:6px; font-size:0.82rem; font-weight:700; border:1px solid rgba(255,255,255,0.25);">
+                Prize Pool: ₹ 1,50,000
+              </div>
+            </div>
+          </div>
+
+          <!-- Dedicated Team Lead Dispatch Callout -->
+          <div style="background:#EFF6FF; border-bottom:1px solid #BFDBFE; padding:1.25rem 1.75rem; display:flex; align-items:center; gap:1rem;">
+            <div style="width:48px; height:48px; border-radius:50%; background:#DBEAFE; color:#1D4ED8; display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0;">
+              🛡️
+            </div>
+            <div style="flex-grow:1;">
+              <div style="font-size:0.72rem; text-transform:uppercase; font-weight:800; letter-spacing:0.08em; color:#1D4ED8; margin-bottom:0.15rem;">
+                Hosting Division &amp; Designated Team Lead
+              </div>
+              <div style="font-size:0.95rem; font-weight:700; color:var(--navy-dark);" id="event-reg-lead-info">
+                Loading division lead...
+              </div>
+              <div style="font-size:0.78rem; color:#475569; margin-top:0.2rem;">
+                ✉️ <em>Upon registration, your participant details and payment screenshot will be sent directly to the Team Lead and chapter headquarters via email.</em>
+              </div>
+            </div>
+          </div>
+
+          <!-- Registration Form -->
+          <div style="padding: 2rem 2.25rem;">
+            <form id="dedicated-event-registration-form" onsubmit="submitDedicatedRegistration(event)">
+              <input type="hidden" id="deg-event-id" />
+
+              <!-- Official 9-Digit SAE Member ID Verification -->
+              <div class="sae-verification-box" style="background:#F0F6FF; border:1.5px solid #0062FF; border-radius:var(--radius-sm); padding:1.25rem 1.4rem; margin-bottom:1.75rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem; flex-wrap:wrap; gap:0.5rem;">
+                  <label class="form-label" style="font-size:0.92rem; font-weight:800; color:var(--navy-dark); margin:0;">
+                    Official SAE 9-Digit Member ID *
+                  </label>
+                  <span style="font-size:0.75rem; color:#1D4ED8; font-weight:700; background:#DBEAFE; padding:0.2rem 0.65rem; border-radius:12px; border:1px solid #BFDBFE;">
+                    Generated via saeindia.org
+                  </span>
+                </div>
+                <p style="font-size:0.8rem; color:#475569; margin:0 0 0.85rem; line-height:1.45;">
+                  Event entry is an exclusive privilege reserved for verified SAE Collegiate Members. Enter your official 9-digit Member ID to verify your eligibility from the chapter database.
+                </p>
+                
+                <div style="display:flex; gap:0.6rem; align-items:stretch;">
+                  <input type="text" id="deg-sae-id" class="form-control" placeholder="Enter 9-Digit SAE ID (e.g. 724018291)" maxlength="12" style="font-family:var(--font-mono); font-weight:700; font-size:1.05rem; letter-spacing:0.04em;" required oninput="handleSaeIdInputChange(this.value)" />
+                  <button type="button" class="btn btn-primary" id="deg-verify-sae-btn" onclick="verifySaeMemberId()" style="white-space:nowrap; padding: 0.5rem 1.25rem; font-size:0.88rem;">
+                    🔍 Verify Member
+                  </button>
+                </div>
+
+                <div id="deg-sae-feedback" style="margin-top:0.75rem; display:none;"></div>
+                
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.6rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+                  <span>🔒 Verified in real-time against SAE FISAT Chapter Database</span>
+                  <a href="javascript:void(0)" onclick="switchView('membership')" style="color:#0062FF; font-weight:700; text-decoration:underline;">Not an SAE member yet? Apply here &rarr;</a>
+                </div>
+              </div>
+
+              <!-- SAE Member Free Entry Privilege Banner -->
+              <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:var(--radius-sm); padding:1rem 1.25rem; margin-bottom:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+                <div style="display:flex; align-items:center; gap:0.75rem;">
+                  <div style="width:36px; height:36px; border-radius:50%; background:#DCFCE7; color:#15803D; display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:700;">✓</div>
+                  <div>
+                    <div style="font-size:0.72rem; text-transform:uppercase; color:#15803D; font-weight:800; letter-spacing:0.06em;">Collegiate Chapter Privilege</div>
+                    <div style="font-size:0.95rem; font-weight:700; color:var(--navy-dark);">No Payment Required &bull; Free Event Pass for SAE Members</div>
+                  </div>
+                </div>
+                <div style="background:#ECFDF5; color:#065F46; font-size:0.75rem; font-weight:800; padding:0.35rem 0.75rem; border-radius:20px; border:1px solid #A7F3D0;">
+                  ₹ 0 / Complimentary Entry
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Full Name (Delegate / Driver / Team Captain) *</label>
+                <input type="text" id="deg-name" class="form-control" placeholder="e.g. Arjun Sharma" required />
+              </div>
+
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem;">
+                <div class="form-group">
+                  <label class="form-label">Email Address *</label>
+                  <input type="email" id="deg-email" class="form-control" placeholder="delegate@fisat.ac.in" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Phone Number *</label>
+                  <input type="tel" id="deg-phone" class="form-control" placeholder="+91 98765 43210" required />
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem;">
+                <div class="form-group">
+                  <label class="form-label">Institution / College *</label>
+                  <input type="text" id="deg-college" class="form-control" placeholder="e.g. FISAT Kerala" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Team / Club Name</label>
+                  <input type="text" id="deg-team" class="form-control" placeholder="e.g. Apex Racers (Optional)" />
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem;">
+                <div class="form-group">
+                  <label class="form-label">Select Ticket / Pass Tier *</label>
+                  <select id="deg-tier" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Delegation / Crew Size</label>
+                  <input type="number" id="deg-delegation-size" class="form-control" min="1" max="30" value="1" placeholder="Number of attendees" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="deg-submit-btn" style="width:100%; padding:0.95rem; font-size:1.05rem; margin-top:0.75rem;">
+                Confirm Registration &amp; Notify Team Lead &rarr;
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- VIEW 3: COMPETITION TEAMS (Reference: https://saefisat.lovable.app/teams) -->
     <section id="view-teams" class="view-section" style="display:none;">
       <div class="hero-section" style="padding: 3.5rem 0 2.5rem;">
@@ -607,15 +822,15 @@
             <div>
               <strong style="color:var(--navy-dark); display:block; font-size:0.95rem;">Already an SAE Collegiate
                 Member?</strong>
-              <span style="font-size:0.8rem; color:var(--text-muted);">Retrieve your digital credential ID card or
-                verify active status.</span>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Check your membership registration status or
+                retrieve your official confirmation receipt.</span>
             </div>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
               <input type="text" id="lookup-member-input" class="form-control"
-                style="width:220px; padding:0.45rem 0.8rem; font-family:var(--font-mono); text-transform:uppercase;"
-                placeholder="SAE-MEM-2026-XXXX or Email" />
+                style="width:230px; padding:0.45rem 0.8rem;"
+                placeholder="Email or Student Roll No" />
               <button class="btn btn-primary btn-sm" onclick="handleMemberLookup()">
-                Find Card &rarr;
+                Verify Status &rarr;
               </button>
             </div>
           </div>
@@ -659,8 +874,8 @@
             <h4
               style="font-family:var(--font-heading); font-size:1.15rem; color:var(--navy-dark); margin-bottom:0.35rem;">
               Official SAEINDIA Credential</h4>
-            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5;">Recognized national membership ID
-              card, networking with automotive OEMs, and tech seminar invitations.</p>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5;">Recognized national collegiate chapter
+              credentials, networking with automotive OEMs, and tech seminar invitations.</p>
           </div>
           <div
             style="background:#fff; border:1px solid var(--border-light); border-radius:var(--radius-md); padding:1.5rem; box-shadow:var(--shadow-sm);">
@@ -677,7 +892,8 @@
         <div class="section-head" style="text-align:center;">
           <span class="section-tag">/ Membership Plans & Recruitment</span>
           <h2 class="section-title">Official Collegiate Membership</h2>
-          <p class="section-subtitle" style="margin: 0.5rem auto 0;">Join SAE FISAT for the academic year — gain workshop access, competition team eligibility, and national chapter credentials.</p>
+          <p class="section-subtitle" style="margin: 0.5rem auto 0;">Join SAE FISAT for the academic year — gain
+            workshop access, competition team eligibility, and national chapter credentials.</p>
         </div>
 
         <div class="membership-tiers-grid single-tier">
@@ -686,15 +902,17 @@
             onclick="selectMembershipTier('Collegiate Membership', 650)">
             <div class="tier-popular-pill">Official Chapter Pass</div>
             <div class="tier-name">Collegiate Membership Pass</div>
-            <div class="tier-desc">Complete annual membership granting full access to all 9 racing divisions, workshops, FabLab fabrication, and national competition eligibility.</div>
+            <div class="tier-desc">Complete annual membership granting full access to all 9 racing divisions, workshops,
+              FabLab fabrication, and national competition eligibility.</div>
             <div class="tier-price-row">
               <span class="tier-price">&#8377; 650</span>
               <span class="tier-duration">/ academic year</span>
             </div>
             <ul class="tier-perks-list">
-              <li><strong>Direct Eligibility for all 9 Racing Teams</strong> (BAJA, Formula, Kart, Drone, UAV, EV, HPVC)</li>
+              <li><strong>Direct Eligibility for all 9 Racing Teams</strong> (BAJA, Formula, Kart, Drone, UAV, EV, HPVC)
+              </li>
               <li>24/7 Workshop & FabLab access (CNC, TIG welding, 3D printing & Dyno testing labs)</li>
-              <li>Official SAE Collegiate Membership ID card & verifiable digital pass</li>
+              <li>Official SAE Collegiate Membership registration & chapter-wide verified status</li>
               <li>Free access to chapter technical bootcamps, masterclasses, and software licenses</li>
               <li>Exclusive subsidized registration rates for national championships</li>
             </ul>
@@ -710,8 +928,8 @@
               <div>
                 <h3 style="font-family:var(--font-heading); font-size:1.6rem; color:var(--navy-dark);">Collegiate
                   Membership Application</h3>
-                <p style="font-size:0.85rem; color:var(--text-muted);">Please fill your student details to generate your
-                  digital SAE membership card.</p>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Please fill your student details to complete your
+                  official SAE Collegiate Chapter membership registration.</p>
               </div>
               <div style="text-align:right;">
                 <span
@@ -774,40 +992,33 @@
                 </div>
               </div>
 
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
-                <div class="form-group">
-                  <label class="form-label">Preferred Racing Team Division *</label>
-                  <select id="mem-division" class="form-control" required>
-                    <option value="FRC Corsa — Sprint Go-Kart">FRC Corsa — Sprint Go-Kart</option>
-                    <option value="FRC Forza — BAJA Off-Road ATV">FRC Forza — BAJA Off-Road ATV</option>
-                    <option value="FRC Redline — MotoGP Prototype">FRC Redline — MotoGP Prototype</option>
-                    <option value="FRC Zeon — Electric Scooter & BMS">FRC Zeon — Electric Scooter & BMS</option>
-                    <option value="FRC Kaizen — Formula Student (F1)">FRC Kaizen — Formula Student (F1)</option>
-                    <option value="FRC Stellar — Autonomous Drone / AI">FRC Stellar — Autonomous Drone / AI</option>
-                    <option value="FRC Falcon — Fixed-Wing UAV">FRC Falcon — Fixed-Wing UAV</option>
-                    <option value="FRC Ionix — High-Torque EV Kart">FRC Ionix — High-Torque EV Kart</option>
-                    <option value="FRC Velox — Monocoque Bicycle / HPVC">FRC Velox — Monocoque Bicycle / HPVC</option>
-                  </select>
+              <!-- Universal Chapter Membership Scope (No Division Segregation) -->
+              <div style="background: linear-gradient(135deg, rgba(0, 98, 255, 0.05), rgba(0, 210, 255, 0.06)); border: 1.5px solid rgba(0, 98, 255, 0.25); border-radius: var(--radius-md); padding: 1.25rem 1.35rem; margin-bottom: 1.25rem;">
+                <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.45rem;">
+                  <span style="font-size:1.4rem;">🏁</span>
+                  <div>
+                    <strong style="color:var(--navy-dark); font-size:0.98rem; display:block;">Universal SAE Collegiate Chapter Membership</strong>
+                    <span style="font-size:0.75rem; color:var(--blue-primary); font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">Full Chapter Status &bull; All 9 Divisions Included</span>
+                  </div>
                 </div>
-                <div class="form-group">
-                  <label class="form-label">Specialized Subsystem Focus *</label>
-                  <select id="mem-subsystem" class="form-control" required>
-                    <option value="Chassis, Frame & Roll-cage">Chassis, Frame & Roll-cage</option>
-                    <option value="Powertrain, Engine & CVT">Powertrain, Engine & CVT</option>
-                    <option value="EV Battery & Power Electronics">EV Battery & Power Electronics</option>
-                    <option value="Suspension, Steering & Brakes">Suspension, Steering & Brakes</option>
-                    <option value="Aerodynamics, CFD & Wings">Aerodynamics, CFD & Wings</option>
-                    <option value="Autonomous Navigation, ROS2 & AI">Autonomous Navigation, ROS2 & AI</option>
-                    <option value="Telemetry, Sensors & CAN-Bus">Telemetry, Sensors & CAN-Bus</option>
-                    <option value="Sponsorship, Media & Logistics">Sponsorship, Media & Logistics</option>
-                  </select>
-                </div>
+                <p style="font-size:0.83rem; color:var(--text-muted); line-height:1.5; margin:0;">
+                  As an official SAEINDIA Collegiate Member, you are a member of the entire chapter rather than being restricted to any single division. You receive direct eligibility across <strong>all 9 competition divisions</strong> (Formula Student, BAJA ATV, Go-Kart, MotoGP, EV Mobility, Drones, Fixed-Wing UAV, HPVC) and full access to our collegiate FabLab &amp; workshop.
+                </p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" style="display:flex; justify-content:space-between; align-items:center;">
+                  <span>Official SAE 9-Digit Member ID</span>
+                  <span style="font-size:0.75rem; color:var(--text-muted); font-weight:400;">(Optional — Leave blank if new; Chairman will enter your official ID from saeindia.org)</span>
+                </label>
+                <input type="text" id="mem-sae-id" class="form-control" placeholder="e.g. 724018291 (Leave blank if you don't have it yet)" maxlength="12" style="font-family:var(--font-mono); font-weight:700;" />
               </div>
 
               <div class="form-group">
                 <label class="form-label">Membership Tier *</label>
                 <select id="mem-tier-select" class="form-control" onchange="handleTierDropdownChange()">
-                  <option value="Collegiate Membership" data-fee="650" selected>Collegiate Membership Pass — ₹ 650/yr</option>
+                  <option value="Collegiate Membership" data-fee="650" selected>Collegiate Membership Pass — ₹ 650/yr
+                  </option>
                 </select>
               </div>
 
@@ -817,8 +1028,89 @@
                   placeholder="Mention CAD software, Arduino/microcontrollers, welding, racing interest, or any projects you worked on..."></textarea>
               </div>
 
-              <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem; font-size:1rem;">
-                Submit Application & Issue Official Member Card &rarr;
+              <!-- UPI Payment Box for Membership (₹650) -->
+              <div id="mem-payment-section" class="upi-payment-card">
+                <div class="upi-payment-header">
+                  <div>
+                    <div style="font-size:0.72rem; font-weight:700; color:var(--blue-primary); text-transform:uppercase; letter-spacing:0.06em;">Annual Chapter Dues Gateway</div>
+                    <div style="font-weight:700; color:var(--navy-dark); font-size:0.95rem;">Scan QR &amp; Upload Payment Proof (₹ 650)</div>
+                  </div>
+                  <div style="background:#ECFDF5; color:#065F46; font-size:0.72rem; font-weight:700; padding:0.25rem 0.6rem; border-radius:20px; border:1px solid #A7F3D0;">
+                    ₹ 650 / Academic Year
+                  </div>
+                </div>
+
+                <div class="upi-payment-grid">
+                  <div class="upi-qr-image-wrapper">
+                    <img src="/images/sae-upi-qr.jpg" alt="Official UPI QR Code — Riyas Rahman" style="border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1);" />
+                    <div style="font-size:0.65rem; font-weight:700; color:var(--text-muted); margin-top:0.35rem; text-align:center;">SCAN TO PAY ₹ 650</div>
+                  </div>
+
+                  <div>
+                    <div style="font-size:0.85rem; color:var(--navy-dark); font-weight:700;">
+                      Payee: Riyas Rahman
+                    </div>
+                    <div style="font-size:0.82rem; color:var(--text-muted); line-height:1.45; margin-top:0.2rem;">
+                      Scan with <strong>Google Pay, PhonePe, Paytm, or BHIM</strong> to complete your annual collegiate membership fee of <strong>₹ 650</strong>.
+                    </div>
+
+                    <div style="margin-top:0.6rem;">
+                      <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Official UPI VPA:</div>
+                      <div class="upi-id-pill">
+                        <span>riyasrahman77@okicici</span>
+                        <button type="button" class="upi-id-copy-btn" onclick="copyUpiId('riyasrahman77@okicici')">📋 Copy</button>
+                      </div>
+                    </div>
+
+                    <div style="margin-top:0.6rem; display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+                      <span style="font-size:0.7rem; color:var(--text-muted);">Accepted:</span>
+                      <span style="font-size:0.7rem; background:#fff; border:1px solid #CBD5E1; padding:0.15rem 0.4rem; border-radius:4px; font-weight:600; color:#0284C7;">GPay</span>
+                      <span style="font-size:0.7rem; background:#fff; border:1px solid #CBD5E1; padding:0.15rem 0.4rem; border-radius:4px; font-weight:600; color:#5F259F;">PhonePe</span>
+                      <span style="font-size:0.7rem; background:#fff; border:1px solid #CBD5E1; padding:0.15rem 0.4rem; border-radius:4px; font-weight:600; color:#00B9F1;">Paytm</span>
+                      <span style="font-size:0.7rem; background:#fff; border:1px solid #CBD5E1; padding:0.15rem 0.4rem; border-radius:4px; font-weight:600; color:#0062FF;">BHIM</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Transaction ID / UTR Input -->
+                <div class="form-group" style="margin-top:1.1rem; margin-bottom:0.85rem;">
+                  <label class="form-label" style="display:flex; justify-content:space-between;">
+                    <span>UPI Reference / UTR Number / Transaction ID *</span>
+                    <span style="font-weight:400; font-size:0.75rem; color:var(--text-muted);">(From your UPI app)</span>
+                  </label>
+                  <input type="text" id="mem-transaction-id" class="form-control" placeholder="12-digit UTR Number from your UPI app" />
+                </div>
+
+                <!-- Payment Screenshot Upload Zone -->
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" style="display:flex; justify-content:space-between;">
+                    <span>Upload Payment Screenshot / Transfer Receipt *</span>
+                    <span style="font-weight:400; font-size:0.75rem; color:var(--text-muted);">JPG / PNG / WEBP (Max 15MB)</span>
+                  </label>
+                  <div class="file-upload-box" id="mem-screenshot-dropzone" onclick="document.getElementById('mem-payment-screenshot').click()">
+                    <input type="file" id="mem-payment-screenshot" accept="image/*" style="display:none;" onchange="handlePaymentScreenshotUpload(this, 'mem')" />
+                    
+                    <div id="mem-placeholder-wrap">
+                      <div style="font-size:1.8rem; margin-bottom:0.25rem;">📸</div>
+                      <div style="font-weight:700; font-size:0.88rem; color:var(--navy-dark);">Click to select or drag &amp; drop payment screenshot</div>
+                      <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.2rem;">Receipt will be validated for official chapter membership verification</div>
+                    </div>
+
+                    <div id="mem-preview-wrap" style="display:none;">
+                      <div style="display:inline-block; position:relative;">
+                        <img id="mem-screenshot-preview" src="" alt="Payment Screenshot Preview" style="max-height:140px; max-width:100%; border-radius:8px; border:1px solid #CBD5E1; display:block; margin:0 auto;" />
+                      </div>
+                      <div style="margin-top:0.5rem; display:flex; align-items:center; justify-content:center; gap:0.6rem;">
+                        <span id="mem-filename-text" style="font-size:0.75rem; font-weight:600; color:var(--navy-dark);"></span>
+                        <button type="button" class="btn btn-sm" style="background:#FEE2E2; color:#DC2626; border:none; padding:0.2rem 0.5rem; font-size:0.72rem; cursor:pointer;" onclick="removePaymentScreenshot(event, 'mem')">✕ Change</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem; font-size:1rem; margin-top:0.5rem;">
+                Complete SAE Membership Registration &rarr;
               </button>
             </form>
           </div>
@@ -841,29 +1133,6 @@
 
         <div class="timeline-container" id="schedule-timeline">
           <!-- Populated via JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 5: MY TICKET LOOKUP -->
-    <section id="view-lookup" class="view-section" style="display:none; padding: 4.5rem 0 6rem;">
-      <div class="container">
-        <div class="lookup-card">
-          <span class="section-tag">/ Attendee Self-Service</span>
-          <h2 class="section-title" style="font-size: 2rem; margin: 0.5rem 0;">Find & Download Your E-Ticket</h2>
-          <p style="font-size: 0.9rem; color: var(--text-muted); max-width: 480px; margin: 0 auto;">
-            Enter your unique booking ticket code (e.g. <code>SAE-2026-A109</code>) to view your verified QR pass,
-            check-in status, and event entry details.
-          </p>
-
-          <div class="lookup-input-group">
-            <input type="text" id="lookup-ticket-input" class="lookup-input" placeholder="SAE-2026-XXXX" />
-            <button class="btn btn-primary" onclick="handleTicketLookup()">
-              Search Pass &rarr;
-            </button>
-          </div>
-
-          <div id="lookup-result-wrap" style="margin-top: 1.5rem;"></div>
         </div>
       </div>
     </section>
@@ -978,12 +1247,21 @@
 
           <!-- Admin Navigation Tabs -->
           <div
-            style="display:flex; gap:0.5rem; margin-bottom:1.5rem; border-bottom:1px solid var(--border-light); padding-bottom:0.75rem;">
+            style="display:flex; gap:0.5rem; margin-bottom:1.5rem; border-bottom:1px solid var(--border-light); padding-bottom:0.75rem; flex-wrap:wrap;">
             <button class="filter-pill-btn active" id="admin-tab-regs" onclick="switchAdminTab('regs')">
               🎟️ Event Registrations Roster
             </button>
             <button class="filter-pill-btn" id="admin-tab-members" onclick="switchAdminTab('members')">
-              🏎️ Collegiate Membership Roster
+              👥 Collegiate Membership Roster
+            </button>
+            <button class="filter-pill-btn" id="admin-tab-teams" onclick="switchAdminTab('teams')">
+              🏎️ Teams Roster & Division Leads
+            </button>
+            <button class="filter-pill-btn" id="admin-tab-events" onclick="switchAdminTab('events')">
+              📅 Events Catalog & Capacities
+            </button>
+            <button class="filter-pill-btn" id="admin-tab-emails" onclick="switchAdminTab('emails')">
+              ✉️ Email Outbox &amp; saefisat@gmail.com Sync
             </button>
           </div>
 
@@ -1005,7 +1283,7 @@
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
                 <input type="text" id="admin-search-input" class="search-input"
-                  placeholder="Search attendee, email, ticket code..." oninput="loadAdminRegistrations()" />
+                  placeholder="Search attendee, email, college, team..." oninput="loadAdminRegistrations()" />
               </div>
             </div>
 
@@ -1013,12 +1291,12 @@
               <table class="admin-table">
                 <thead>
                   <tr>
-                    <th>Ticket Code</th>
                     <th>Attendee & Team</th>
                     <th>College</th>
                     <th>Event & Tier</th>
-                    <th>Fee Paid</th>
-                    <th>Status</th>
+                    <th>Official SAE 9-Digit ID</th>
+                    <th>Membership Eligibility</th>
+                    <th>Gate Status</th>
                     <th>Check-In Action</th>
                   </tr>
                 </thead>
@@ -1050,7 +1328,7 @@
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
                 <input type="text" id="admin-member-search-input" class="search-input"
-                  placeholder="Search member name, ID, roll no..." oninput="loadAdminMemberships()" />
+                  placeholder="Search member name, roll no, department..." oninput="loadAdminMemberships()" />
               </div>
             </div>
 
@@ -1058,11 +1336,12 @@
               <table class="admin-table">
                 <thead>
                   <tr>
-                    <th>Member ID</th>
                     <th>Student Member</th>
+                    <th>Official SAE 9-Digit ID</th>
+                    <th>Roll / Student ID</th>
                     <th>Dept & Year</th>
-                    <th>Assigned Division & Subsystem</th>
-                    <th>Tier & Fee</th>
+                    <th>Chapter Scope</th>
+                    <th>Dues Receipt</th>
                     <th>Verification</th>
                     <th>Action</th>
                   </tr>
@@ -1072,6 +1351,110 @@
                 </tbody>
               </table>
             </div>
+          </div>
+          <!-- PANEL 3: TEAMS ROSTER & DIVISION LEADS -->
+          <div id="admin-panel-teams" style="display:none;">
+            <div class="admin-actions-bar">
+              <div style="font-size:0.9rem; font-weight:700; color:var(--navy-dark);">
+                9 Active Competition Divisions & Leads
+              </div>
+              <div class="search-input-wrap" style="min-width: 280px;">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="admin-teams-search" class="search-input" placeholder="Search team, lead name..." oninput="loadAdminTeams()" />
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Division / Team</th>
+                    <th>Category</th>
+                    <th>Team Lead</th>
+                    <th>Lead Contact Email</th>
+                    <th>Active Engineers</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-teams-tbody">
+                  <!-- Loaded via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANEL 4: EVENTS CATALOG & CAPACITIES -->
+          <div id="admin-panel-events" style="display:none;">
+            <div class="admin-actions-bar">
+              <div style="font-size:0.9rem; font-weight:700; color:var(--navy-dark);">
+                All National Events & Spot Capacities
+              </div>
+              <div class="search-input-wrap" style="min-width: 280px;">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="admin-events-search" class="search-input" placeholder="Search events..." oninput="loadAdminEvents()" />
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Event Title</th>
+                    <th>Division / Team</th>
+                    <th>Date & Venue</th>
+                    <th>Current / Max Capacity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-events-tbody">
+                  <!-- Loaded via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANEL 5: AUTOMATED EMAIL DISPATCH & OUTBOX -->
+          <div id="admin-panel-emails" style="display:none;">
+            <div style="background:var(--blue-soft); border:1px solid rgba(0,98,255,0.25); border-radius:var(--radius-sm); padding:1rem 1.25rem; margin-bottom:1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+              <div>
+                <div style="font-weight:700; color:var(--navy-dark); font-size:1rem; display:flex; align-items:center; gap:0.4rem;">
+                  <span>📧 Automated Notification Dispatch System</span>
+                  <span class="checkin-badge checked" style="font-size:0.68rem;">Live Database Sync</span>
+                </div>
+                <div style="font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem;">
+                  Every event registration and member recruit triggers automated emails to <strong style="color:var(--blue-primary);">saefisat@gmail.com</strong>, plus automated congratulatory confirmation to the delegate.
+                </div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="loadAdminEmails()">
+                &#8634; Refresh Email Logs
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp (IST)</th>
+                    <th>Recipient</th>
+                    <th>Subject</th>
+                    <th>Email Purpose &amp; Ticket/Member ID</th>
+                    <th>Delivery Sync Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-emails-tbody">
+                  <!-- Loaded via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           </div>
         </div>
 
@@ -1127,19 +1510,101 @@
             </div>
 
             <div
-              style="background:var(--blue-soft); padding:1rem; border-radius:var(--radius-sm); margin-bottom:1.5rem; display:flex; justify-content:space-between; align-items:center;">
+              style="background:var(--blue-soft); padding:1rem; border-radius:var(--radius-sm); margin-bottom:1.25rem; display:flex; justify-content:space-between; align-items:center;">
               <div>
                 <span
-                  style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Event Entry</span>
-                <div style="font-size:0.8rem; color:var(--blue-primary); font-weight:600;">Complimentary digital entry pass</div>
+                  style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Registration Fee</span>
+                <div style="font-size:0.8rem; color:var(--blue-primary); font-weight:600;" id="reg-price-subtext">Pass Entry Fee</div>
               </div>
               <div
                 style="font-family:var(--font-heading); font-size:1.6rem; font-weight:700; color:var(--emerald, #10B981);"
                 id="reg-total-price">FREE</div>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width:100%;">
-              Confirm & Generate Pass &rarr;
+            <!-- Official UPI Payment QR & Screenshot Upload Section -->
+            <div id="reg-payment-section" class="upi-payment-card">
+              <div class="upi-payment-header">
+                <div>
+                  <div style="font-size:0.72rem; font-weight:700; color:var(--blue-primary); text-transform:uppercase; letter-spacing:0.06em;">Official UPI Gateway</div>
+                  <div style="font-weight:700; color:var(--navy-dark); font-size:0.95rem;">Scan QR &amp; Upload Payment Proof</div>
+                </div>
+                <div id="reg-upi-status-badge" style="background:#ECFDF5; color:#065F46; font-size:0.72rem; font-weight:700; padding:0.25rem 0.6rem; border-radius:20px; border:1px solid #A7F3D0;">
+                  UPI / GPay / PhonePe / Paytm
+                </div>
+              </div>
+
+              <!-- UPI QR Code Display & Apps -->
+              <div class="upi-payment-grid">
+                <div class="upi-qr-image-wrapper">
+                  <img src="/images/sae-upi-qr.jpg" alt="Official UPI QR Code — Riyas Rahman" id="reg-qr-img" style="border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1);" />
+                  <div style="font-size:0.65rem; font-weight:700; color:var(--text-muted); margin-top:0.35rem; text-align:center;">SCAN TO PAY VIA UPI</div>
+                </div>
+
+                <div>
+                  <div style="font-size:0.85rem; color:var(--navy-dark); font-weight:700;">
+                    Payee: Riyas Rahman
+                  </div>
+                  <div style="font-size:0.82rem; color:var(--text-muted); line-height:1.45; margin-top:0.2rem;">
+                    Scan the official QR code using <strong>Google Pay, PhonePe, Paytm, or BHIM</strong> to complete payment for your pass.
+                  </div>
+
+                  <div style="margin-top:0.6rem;">
+                    <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Official UPI VPA:</div>
+                    <div class="upi-id-pill">
+                      <span>riyasrahman77@okicici</span>
+                      <button type="button" class="upi-id-copy-btn" onclick="copyUpiId('riyasrahman77@okicici')">📋 Copy</button>
+                    </div>
+                  </div>
+
+                  <div style="margin-top:0.6rem; display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+                    <span style="font-size:0.7rem; color:var(--text-muted);">Accepted:</span>
+                    <span style="font-size:0.7rem; background:#fff; border:1px solid #CBD5E1; padding:0.15rem 0.4rem; border-radius:4px; font-weight:600; color:#0284C7;">GPay</span>
+                    <span style="font-size:0.7rem; background:#fff; border:1px solid #CBD5E1; padding:0.15rem 0.4rem; border-radius:4px; font-weight:600; color:#5F259F;">PhonePe</span>
+                    <span style="font-size:0.7rem; background:#fff; border:1px solid #CBD5E1; padding:0.15rem 0.4rem; border-radius:4px; font-weight:600; color:#00B9F1;">Paytm</span>
+                    <span style="font-size:0.7rem; background:#fff; border:1px solid #CBD5E1; padding:0.15rem 0.4rem; border-radius:4px; font-weight:600; color:#0062FF;">BHIM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transaction ID / UTR Input -->
+              <div class="form-group" style="margin-top:1.1rem; margin-bottom:0.85rem;">
+                <label class="form-label" style="display:flex; justify-content:space-between;">
+                  <span>UPI Reference / UTR Number / Transaction ID *</span>
+                  <span style="font-weight:400; font-size:0.75rem; color:var(--text-muted);" id="reg-utr-hint">(From your UPI app)</span>
+                </label>
+                <input type="text" id="reg-transaction-id" class="form-control" placeholder="12-digit UTR No (e.g. 428172918291)" />
+              </div>
+
+              <!-- Payment Screenshot Upload Zone -->
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" style="display:flex; justify-content:space-between;">
+                  <span>Upload Payment Screenshot / Transfer Receipt *</span>
+                  <span style="font-weight:400; font-size:0.75rem; color:var(--text-muted);">JPG / PNG / WEBP (Max 15MB)</span>
+                </label>
+                <div class="file-upload-box" id="reg-screenshot-dropzone" onclick="document.getElementById('reg-payment-screenshot').click()">
+                  <input type="file" id="reg-payment-screenshot" accept="image/*" style="display:none;" onchange="handlePaymentScreenshotUpload(this, 'reg')" />
+                  
+                  <div id="reg-placeholder-wrap">
+                    <div style="font-size:1.8rem; margin-bottom:0.25rem;">📸</div>
+                    <div style="font-weight:700; font-size:0.88rem; color:var(--navy-dark);">Click to select or drag &amp; drop payment screenshot</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.2rem;">Receipt screenshot will be verified by the SAE Event Marshal</div>
+                  </div>
+
+                  <div id="reg-preview-wrap" style="display:none;">
+                    <div style="display:inline-block; position:relative;">
+                      <img id="reg-screenshot-preview" src="" alt="Payment Screenshot Preview" style="max-height:140px; max-width:100%; border-radius:8px; border:1px solid #CBD5E1; display:block; margin:0 auto;" />
+                    </div>
+                    <div style="margin-top:0.5rem; display:flex; align-items:center; justify-content:center; gap:0.6rem;">
+                      <span id="reg-filename-text" style="font-size:0.75rem; font-weight:600; color:var(--navy-dark);"></span>
+                      <button type="button" class="btn btn-sm" style="background:#FEE2E2; color:#DC2626; border:none; padding:0.2rem 0.5rem; font-size:0.72rem; cursor:pointer;" onclick="removePaymentScreenshot(event, 'reg')">✕ Change</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem; font-size:1rem; margin-top:0.5rem;">
+              Confirm &amp; Generate Pass &rarr;
             </button>
           </form>
         </div>
@@ -1270,7 +1735,6 @@
             <li><a href="javascript:void(0)" onclick="switchView('teams')">Competition Teams</a></li>
             <li><a href="javascript:void(0)" onclick="switchView('membership')">Join Membership</a></li>
             <li><a href="javascript:void(0)" onclick="switchView('schedule')">Track Schedule</a></li>
-            <li><a href="javascript:void(0)" onclick="switchView('lookup')">Verify Ticket</a></li>
           </ul>
         </div>
 
@@ -1285,7 +1749,7 @@
             <li><a href="javascript:void(0)" onclick="switchView('teams')">FRC Stellar (Autonomous Drone)</a></li>
             <li><a href="javascript:void(0)" onclick="switchView('teams')">FRC Falcon (Fixed-Wing UAV)</a></li>
             <li><a href="javascript:void(0)" onclick="switchView('teams')">FRC Ionix (Electric Kart)</a></li>
-            <li><a href="javascript:void(0)" onclick="switchView('teams')">FRC Velox (Monocoque Bicycle)</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('teams')">FRC Vortex (Monocoque Bicycle)</a></li>
           </ul>
         </div>
 
@@ -1294,8 +1758,8 @@
           <p style="font-size:0.85rem; color:#94A3B8; margin-bottom:0.75rem;">
             FISAT Campus, Hormis Nagar, Mookkannoor P.O., Angamaly, Kerala &bull; 683577
           </p>
-          <p style="font-size:0.85rem; color:#60A5FA; margin-bottom:0.35rem;">sae@fisat.ac.in</p>
-          <p style="font-size:0.85rem; color:#94A3B8;">+91 484 267 5400</p>
+          <p style="font-size:0.85rem; color:#60A5FA; margin-bottom:0.35rem;"><a href="mailto:saefisat@gmail.com" style="color:#60A5FA; text-decoration:none;">saefisat@gmail.com</a></p>
+          <p style="font-size:0.85rem; color:#94A3B8;"><a href="tel:+917306274473" style="color:#94A3B8; text-decoration:none;">+91 73062 74473</a></p>
         </div>
       </div>
 
@@ -1315,10 +1779,173 @@
 
   <!-- Scripts -->
   <script src="/js/api.js"></script>
+  <script src="/js/aerodynamics.js"></script>
   <script src="/js/registration.js"></script>
   <script src="/js/membership.js"></script>
   <script src="/js/admin.js"></script>
   <script src="/js/app.js"></script>
+
+  <!-- EDIT TEAM MODAL -->
+  <div id="modal-edit-team" class="modal-overlay">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="et-modal-title">Edit Division Lead & Details</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-edit-team')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-team-form" onsubmit="handleSaveTeam(event)">
+          <input type="hidden" id="et-team-id" />
+          <div class="form-group">
+            <label class="form-label">Team Name *</label>
+            <input type="text" id="et-team-name" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Team Lead Name *</label>
+            <input type="text" id="et-lead-name" class="form-control" placeholder="e.g. Beno Shinu Baby" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lead Contact Email *</label>
+            <input type="email" id="et-lead-contact" class="form-control" placeholder="lead@fisat.ac.in" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Active Student Engineers Count *</label>
+            <input type="number" id="et-members-count" class="form-control" min="0" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            Save Changes & Update Portal &rarr;
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT EVENT CAPACITY MODAL -->
+  <div id="modal-edit-event" class="modal-overlay">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="ee-modal-title">Update Event Participant Capacity</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-edit-event')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-event-form" onsubmit="handleSaveEvent(event)">
+          <input type="hidden" id="ee-event-id" />
+          <div class="form-group">
+            <label class="form-label">Event Title</label>
+            <input type="text" id="ee-event-title" class="form-control" readonly />
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label">Registered Participants *</label>
+              <input type="number" id="ee-current-capacity" class="form-control" min="0" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Maximum Spot Limit *</label>
+              <input type="number" id="ee-max-capacity" class="form-control" min="1" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Registration Status *</label>
+            <select id="ee-status" class="form-control">
+              <option value="Registration Open">Registration Open</option>
+              <option value="Filling Fast">Filling Fast</option>
+              <option value="Few Spots Left">Few Spots Left</option>
+              <option value="Fully Booked">Fully Booked / Sold Out</option>
+              <option value="Registration Closed">Registration Closed</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            Save Capacity & Update Portal &rarr;
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTER / ASSIGN OFFICIAL SAE 9-DIGIT ID MODAL (CHAIRMAN PORTAL) -->
+  <div id="modal-assign-sae-id" class="modal-overlay">
+    <div class="modal-box" style="max-width:580px;">
+      <div class="modal-header">
+        <div>
+          <span style="font-size:0.72rem; text-transform:uppercase; font-weight:800; letter-spacing:0.08em; color:var(--blue-primary); display:block;">Chapter Chairman Executive Control</span>
+          <h3 class="modal-title" id="msae-modal-title" style="margin-top:0.2rem;">Enter Official SAE 9-Digit Member ID</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('modal-assign-sae-id')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background:var(--blue-soft); border:1px solid rgba(0,98,255,0.25); border-radius:8px; padding:0.9rem 1.1rem; margin-bottom:1.25rem;">
+          <div style="font-weight:700; color:var(--navy-dark); font-size:0.88rem; display:flex; align-items:center; gap:0.4rem;">
+            <span>🛡️</span> Official SAEINDIA Portal Synchronization
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-muted); margin:0.35rem 0 0 0; line-height:1.45;">
+            Official 9-digit member IDs are generated via <strong>saeindia.org</strong>. Enter the verified ID below to assign it to this participant. This unlocks their eligibility to register for competition events.
+          </p>
+        </div>
+
+        <!-- Participant Summary Card -->
+        <div id="msae-member-summary" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.85rem 1rem; margin-bottom:1.25rem; font-size:0.82rem;">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <form id="assign-sae-id-form" onsubmit="handleSaveMemberSaeId(event)">
+          <input type="hidden" id="msae-member-id" />
+
+          <div class="form-group">
+            <label class="form-label" style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:700; color:var(--navy-dark);">Official 9-Digit SAE Member ID *</span>
+              <span style="font-size:0.72rem; color:var(--blue-primary); font-weight:600;">(from saeindia.org)</span>
+            </label>
+            <input type="text" id="msae-input-id" class="form-control" placeholder="e.g. 724050123" required 
+                   maxlength="12"
+                   style="font-family:var(--font-mono); font-size:1.15rem; font-weight:800; letter-spacing:0.06em; color:var(--blue-primary); padding:0.65rem 0.85rem;" />
+            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.3rem;">
+              Enter the official collegiate numeric ID from saeindia.org (e.g. 724018291).
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" style="font-weight:700; color:var(--navy-dark);">Membership Status *</label>
+            <select id="msae-status" class="form-control" style="font-weight:600;">
+              <option value="Active / Verified" selected>✓ Active / Verified (Recommended)</option>
+              <option value="Verified Chapter Member">✓ Verified Chapter Member</option>
+              <option value="Pending Verification">⌛ Pending Verification</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom:1.25rem;">
+            <label style="display:flex; align-items:flex-start; gap:0.6rem; cursor:pointer; font-size:0.82rem; color:var(--navy-dark); user-select:none;">
+              <input type="checkbox" id="msae-send-email" checked style="margin-top:0.2rem; width:16px; height:16px; accent-color:var(--blue-primary);" />
+              <span>
+                <strong>Send automated email notification to student</strong><br>
+                <span style="color:var(--text-muted); font-size:0.76rem;">Dispatches confirmation email informing the student their official 9-digit SAE ID is issued and event registrations are unlocked.</span>
+              </span>
+            </label>
+          </div>
+
+          <div style="display:flex; gap:0.75rem; justify-content:flex-end;">
+            <button type="button" class="btn btn-outline" onclick="closeModal('modal-assign-sae-id')">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" id="btn-save-sae-id" style="font-weight:700; padding:0.65rem 1.4rem;">
+              💾 Save &amp; Enter SAE ID &rarr;
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT PROOF VIEWER MODAL -->
+  <div id="modal-payment-proof" class="modal-overlay">
+    <div class="modal-box" style="max-width:680px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="proof-modal-title">Payment Verification &amp; Proof Receipt</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-payment-proof')">&times;</button>
+      </div>
+      <div class="modal-body" id="proof-modal-body">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </div>
 </body>
 
 </html>

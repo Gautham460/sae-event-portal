@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="100%" height="100%">
+  <defs>
+    <linearGradient id="qrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0062FF"/>
+      <stop offset="100%" stop-color="#0040B0"/>
+    </linearGradient>
+    <filter id="qrShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0062FF" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background Card -->
+  <rect x="10" y="10" width="380" height="460" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" filter="url(#qrShadow)"/>
+  
+  <!-- Header Bar -->
+  <path d="M12 26 A14 14 0 0 1 26 12 L374 12 A14 14 0 0 1 388 26 L388 70 L12 70 Z" fill="url(#qrGrad)"/>
+  <text x="200" y="38" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" letter-spacing="1">SAEINDIA COLLEGIATE CHAPTER</text>
+  <text x="200" y="58" text-anchor="middle" fill="#93C5FD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600">OFFICIAL UPI SCAN &amp; PAY</text>
+
+  <!-- UPI Apps Logos Ribbon -->
+  <g transform="translate(45, 80)">
+    <rect width="70" height="24" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="35" y="16" text-anchor="middle" fill="#0284C7" font-family="sans-serif" font-size="10" font-weight="800">G Pay</text>
+
+    <rect x="80" width="70" height="24" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="115" y="16" text-anchor="middle" fill="#5F259F" font-family="sans-serif" font-size="10" font-weight="800">PhonePe</text>
+
+    <rect x="160" width="70" height="24" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="195" y="16" text-anchor="middle" fill="#00B9F1" font-family="sans-serif" font-size="10" font-weight="800">Paytm</text>
+
+    <rect x="240" width="70" height="24" rx="4" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="275" y="16" text-anchor="middle" fill="#0062FF" font-family="sans-serif" font-size="10" font-weight="800">BHIM UPI</text>
+  </g>
+
+  <!-- QR Outer Frame -->
+  <rect x="80" y="118" width="240" height="240" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- High-Precision QR Code Pattern -->
+  <g fill="#0F172A" transform="translate(100, 138)">
+    <!-- Top-Left Finder -->
+    <rect x="0" y="0" width="56" height="56" rx="4"/>
+    <rect x="8" y="8" width="40" height="40" rx="2" fill="#FFFFFF"/>
+    <rect x="16" y="16" width="24" height="24" rx="2" fill="#0062FF"/>
+
+    <!-- Top-Right Finder -->
+    <rect x="144" y="0" width="56" height="56" rx="4"/>
+    <rect x="152" y="8" width="40" height="40" rx="2" fill="#FFFFFF"/>
+    <rect x="160" y="16" width="24" height="24" rx="2" fill="#0062FF"/>
+
+    <!-- Bottom-Left Finder -->
+    <rect x="0" y="144" width="56" height="56" rx="4"/>
+    <rect x="8" y="152" width="40" height="40" rx="2" fill="#FFFFFF"/>
+    <rect x="16" y="160" width="24" height="24" rx="2" fill="#0062FF"/>
+
+    <!-- Timing Patterns -->
+    <rect x="64" y="24" width="8" height="8"/>
+    <rect x="80" y="24" width="8" height="8"/>
+    <rect x="96" y="24" width="8" height="8"/>
+    <rect x="112" y="24" width="8" height="8"/>
+    <rect x="128" y="24" width="8" height="8"/>
+
+    <rect x="24" y="64" width="8" height="8"/>
+    <rect x="24" y="80" width="8" height="8"/>
+    <rect x="24" y="96" width="8" height="8"/>
+    <rect x="24" y="112" width="8" height="8"/>
+    <rect x="24" y="128" width="8" height="8"/>
+
+    <!-- QR Data Matrix Squares -->
+    <rect x="64" y="0" width="8" height="8"/>
+    <rect x="80" y="8" width="8" height="8"/>
+    <rect x="96" y="0" width="8" height="8"/>
+    <rect x="112" y="8" width="8" height="8"/>
+    <rect x="128" y="0" width="8" height="8"/>
+
+    <rect x="64" y="48" width="8" height="8"/>
+    <rect x="88" y="48" width="8" height="8"/>
+    <rect x="112" y="48" width="8" height="8"/>
+
+    <rect x="0" y="64" width="8" height="8"/>
+    <rect x="16" y="80" width="8" height="8"/>
+    <rect x="32" y="72" width="8" height="8"/>
+    <rect x="48" y="64" width="8" height="8"/>
+    
+    <rect x="48" y="96" width="8" height="8"/>
+    <rect x="48" y="120" width="8" height="8"/>
+    <rect x="8" y="128" width="8" height="8"/>
+
+    <rect x="64" y="64" width="16" height="16"/>
+    <rect x="88" y="72" width="8" height="8"/>
+    <rect x="104" y="64" width="16" height="8"/>
+    <rect x="128" y="72" width="16" height="8"/>
+
+    <rect x="64" y="88" width="8" height="8"/>
+    <rect x="80" y="96" width="16" height="8"/>
+    <rect x="104" y="88" width="8" height="16"/>
+    <rect x="120" y="96" width="16" height="8"/>
+
+    <rect x="64" y="112" width="16" height="8"/>
+    <rect x="88" y="120" width="8" height="16"/>
+    <rect x="104" y="112" width="16" height="8"/>
+    <rect x="128" y="120" width="8" height="8"/>
+
+    <rect x="144" y="64" width="8" height="8"/>
+    <rect x="160" y="72" width="16" height="8"/>
+    <rect x="184" y="64" width="8" height="16"/>
+
+    <rect x="152" y="88" width="8" height="8"/>
+    <rect x="168" y="96" width="8" height="16"/>
+    <rect x="184" y="96" width="16" height="8"/>
+
+    <rect x="144" y="120" width="16" height="8"/>
+    <rect x="168" y="128" width="8" height="8"/>
+    <rect x="184" y="120" width="16" height="16"/>
+
+    <!-- Center Badge Icon -->
+    <rect x="82" y="82" width="36" height="36" rx="6" fill="#0062FF" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="100" y="104" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="900">SAE</text>
+
+    <!-- Bottom Data Area -->
+    <rect x="64" y="144" width="8" height="8"/>
+    <rect x="80" y="152" width="16" height="8"/>
+    <rect x="104" y="144" width="8" height="8"/>
+    <rect x="120" y="152" width="16" height="16"/>
+    <rect x="144" y="144" width="8" height="16"/>
+    <rect x="160" y="152" width="16" height="8"/>
+    <rect x="184" y="144" width="16" height="8"/>
+
+    <rect x="64" y="168" width="16" height="16"/>
+    <rect x="88" y="176" width="8" height="16"/>
+    <rect x="104" y="168" width="16" height="8"/>
+    <rect x="128" y="176" width="8" height="16"/>
+    <rect x="144" y="168" width="16" height="16"/>
+    <rect x="168" y="176" width="16" height="8"/>
+    <rect x="192" y="168" width="8" height="16"/>
+
+    <rect x="64" y="192" width="8" height="8"/>
+    <rect x="80" y="184" width="16" height="8"/>
+    <rect x="104" y="192" width="8" height="8"/>
+    <rect x="120" y="184" width="8" height="8"/>
+    <rect x="136" y="192" width="16" height="8"/>
+    <rect x="160" y="184" width="8" height="8"/>
+    <rect x="176" y="192" width="16" height="8"/>
+  </g>
+
+  <!-- Footer Information -->
+  <text x="200" y="385" text-anchor="middle" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700">UPI ID: saefisat@okhdfcbank</text>
+  <text x="200" y="405" text-anchor="middle" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500">Payee: Federal Institute of Science &amp; Tech SAE Chapter</text>
+  <text x="200" y="425" text-anchor="middle" fill="#0284C7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600">Accepting Google Pay, PhonePe, Paytm &amp; all UPI Apps</text>
+  
+  <rect x="50" y="440" width="300" height="22" rx="4" fill="#F1F5F9"/>
+  <text x="200" y="455" text-anchor="middle" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600">Scan QR &bull; Pay Exact Amount &bull; Upload Screenshot Below</text>
+</svg>

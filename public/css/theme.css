@@ -1652,223 +1652,116 @@ button, input, select, textarea {
   line-height: 1.3;
 }
 
-/* DIGITAL MEMBER ID CARD - HOLOGRAPHIC BLUE & WHITE */
-.member-id-card {
-  max-width: 620px;
+/* ==========================================================================
+   OFFICIAL MEMBERSHIP CONFIRMATION RECEIPT & CERTIFICATE
+   ========================================================================== */
+.membership-confirmation-receipt {
+  max-width: 680px;
   margin: 0 auto;
-  background: linear-gradient(135deg, #FFFFFF 0%, #F0F6FF 100%);
-  border: 2px solid #0062FF;
+  background: #ffffff;
+  border: 1.5px solid #CBD5E1;
   border-radius: var(--radius-md);
-  box-shadow: 0 20px 45px rgba(0, 70, 180, 0.18), inset 0 0 15px rgba(0, 98, 255, 0.05);
-  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 50, 150, 0.08);
   overflow: hidden;
-}
-
-.member-id-card::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, rgba(0, 98, 255, 0.05) 0%, transparent 60%);
-  pointer-events: none;
-}
-
-.card-chip {
-  position: absolute;
-  top: 65px;
-  right: 25px;
-  width: 36px;
-  height: 28px;
-  background: linear-gradient(135deg, #E2E8F0, #CBD5E1);
-  border: 1px solid #94A3B8;
-  border-radius: 4px;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.card-chip::after {
-  content: '';
-  width: 24px;
-  height: 18px;
-  border: 1px solid rgba(0,0,0,0.25);
-  border-radius: 2px;
-}
-
-.card-top-strip {
-  background: linear-gradient(90deg, #071326 0%, #0044B3 100%);
-  color: #fff;
-  padding: 1rem 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 2px solid rgba(0, 98, 255, 0.4);
-}
-
-.card-brand-badge {
-  width: 32px;
-  height: 32px;
-  background: #0062FF;
-  border: 2px solid #fff;
-  color: #fff;
-  font-family: var(--font-heading);
-  font-weight: 900;
-  font-size: 1.1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-sm);
-  box-shadow: var(--glow-primary);
-}
-
-.card-org-title {
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  letter-spacing: 0.1em;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.card-org-sub {
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: #93C5FD;
-}
-
-.card-status-badge {
-  background: rgba(16, 185, 129, 0.2);
-  border: 1px solid #10B981;
-  color: #10B981;
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.25rem 0.6rem;
-  border-radius: var(--radius-full);
-}
-
-.card-main-grid {
-  padding: 1.5rem;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 1.5rem;
-  align-items: center;
-}
-
-.card-photo-avatar {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.avatar-initials {
-  width: 72px;
-  height: 72px;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, var(--blue-primary), #00378A);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-heading);
-  font-size: 2.2rem;
-  font-weight: 700;
-  border: 3px solid #fff;
-  box-shadow: 0 4px 12px rgba(0, 98, 255, 0.35);
-}
-
-.card-badge-pill {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: var(--blue-primary);
-  background: var(--blue-light);
-  padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-full);
-  text-align: center;
-  max-width: 100px;
-}
-
-.card-details {
   text-align: left;
 }
 
-.card-member-name {
-  font-family: var(--font-heading);
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--navy-dark);
-  line-height: 1.1;
-  margin-bottom: 0.25rem;
-}
-
-.card-member-id {
-  font-size: 0.85rem;
-  color: var(--blue-primary);
-  font-weight: 700;
-  margin-bottom: 0.85rem;
-}
-
-.card-member-id code {
-  font-family: var(--font-mono);
-  background: rgba(0, 98, 255, 0.08);
-  padding: 0.15rem 0.45rem;
-  border-radius: 3px;
-}
-
-.card-meta-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.65rem 1rem;
-}
-
-.card-lbl {
-  display: block;
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-.card-val {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--navy-dark);
-}
-
-.card-val.highlight {
-  color: var(--blue-primary);
-}
-
-.card-qr-section {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.card-validity {
-  font-size: 0.65rem;
-  font-family: var(--font-mono);
-  color: var(--text-muted);
-}
-
-.card-bottom-strip {
-  background: #071326;
-  color: #94A3B8;
-  padding: 0.5rem 1.5rem;
+.receipt-header {
+  background: linear-gradient(135deg, #071326 0%, #0A2540 100%);
+  color: #fff;
+  padding: 1.15rem 1.5rem;
   display: flex;
   justify-content: space-between;
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
+  align-items: center;
+  border-bottom: 3px solid var(--blue-primary);
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.receipt-org-title {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.receipt-org-sub {
+  font-size: 0.7rem;
+  color: #93C5FD;
+  letter-spacing: 0.02em;
+}
+
+.receipt-status-pill {
+  background: #10B981;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.receipt-hero-banner {
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 1.25rem 1.5rem;
+}
+
+.receipt-details-table {
+  padding: 0.5rem 1.5rem;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #F1F5F9;
+  font-size: 0.85rem;
+}
+
+.receipt-row:last-child {
+  border-bottom: none;
+}
+
+.receipt-label {
+  color: var(--text-muted);
   font-weight: 600;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.8rem;
+}
+
+.receipt-val {
+  color: var(--navy-dark);
+  font-weight: 700;
+  text-align: right;
+}
+
+.receipt-val.highlight {
+  color: var(--blue-primary);
+}
+
+.receipt-privilege-callout {
+  margin: 0.5rem 1.5rem 1.25rem;
+  background: rgba(0, 98, 255, 0.04);
+  border: 1px solid rgba(0, 98, 255, 0.15);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+}
+
+.receipt-footer {
+  background: #071326;
+  color: #94A3B8;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 /* ==========================================================================
@@ -2057,4 +1950,517 @@ button, input, select, textarea {
   gap: 0.5rem;
   box-shadow: var(--shadow-sm);
 }
+
+/* ==========================================================================
+   UPI Payment QR & Screenshot Upload Components
+   ========================================================================== */
+.upi-payment-card {
+  background: linear-gradient(135deg, #F0F6FF 0%, #FFFFFF 100%);
+  border: 1.5px solid rgba(0, 98, 255, 0.25);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+  box-shadow: 0 4px 18px rgba(0, 98, 255, 0.08);
+}
+
+.upi-payment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed rgba(0, 98, 255, 0.2);
+}
+
+.upi-payment-grid {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+@media (max-width: 600px) {
+  .upi-payment-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+.upi-qr-image-wrapper {
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  box-shadow: 0 6px 16px rgba(0, 40, 100, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.upi-qr-image-wrapper img {
+  width: 100%;
+  max-width: 144px;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+.upi-id-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blue-primary);
+  margin-top: 0.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.upi-id-copy-btn {
+  background: var(--blue-soft);
+  border: 1px solid rgba(0, 98, 255, 0.2);
+  color: var(--blue-primary);
+  border-radius: 4px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.upi-id-copy-btn:hover {
+  background: var(--blue-primary);
+  color: #FFFFFF;
+}
+
+.file-upload-box {
+  border: 2px dashed #93C5FD;
+  background: #F8FAFC;
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+
+.file-upload-box:hover, .file-upload-box.dragover {
+  border-color: var(--blue-primary);
+  background: #EFF6FF;
+}
+
+.proof-view-btn {
+  background: var(--blue-soft);
+  color: var(--blue-primary);
+  border: 1px solid rgba(0, 98, 255, 0.3);
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.proof-view-btn:hover {
+  background: var(--blue-primary);
+  color: #FFFFFF;
+  border-color: var(--blue-primary);
+}
+
+.proof-modal-image-wrap {
+  background: #0B1930;
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+  max-height: 480px;
+  overflow: auto;
+  border: 1px solid rgba(0, 98, 255, 0.25);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.proof-modal-image-wrap img {
+  max-width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   HERO AERODYNAMICS & LAMINAR STREAMLINES CANVAS
+   ========================================================================== */
+.hero-bg-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  z-index: 1;
+  opacity: 0.95;
+}
+
+.hero-section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   TELEMETRY & DIGITAL WIND TUNNEL SHOWCASE (HOME VIEW)
+   ========================================================================== */
+.telemetry-showcase-section {
+  padding: 4.5rem 0;
+  background: radial-gradient(circle at 15% 50%, rgba(0, 98, 255, 0.04) 0%, transparent 60%),
+              radial-gradient(circle at 85% 30%, rgba(0, 210, 255, 0.04) 0%, transparent 60%),
+              #FFFFFF;
+  border-bottom: 1px solid var(--border-light);
+  position: relative;
+}
+
+.telemetry-dashboard-card {
+  background: #0B1424;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 163, 255, 0.25);
+  box-shadow: 0 16px 40px rgba(11, 25, 48, 0.2), 0 0 30px rgba(0, 98, 255, 0.12);
+  overflow: hidden;
+  position: relative;
+  color: #FFFFFF;
+}
+
+.telemetry-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.75rem;
+  background: rgba(14, 27, 51, 0.9);
+  border-bottom: 1px solid rgba(0, 163, 255, 0.18);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.telemetry-header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+}
+
+.telemetry-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.65rem;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34D399;
+  border-radius: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.telemetry-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 8px #34D399;
+  animation: pulse-glow 1.5s infinite;
+}
+
+.telemetry-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.telemetry-tab-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94A3B8;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.telemetry-tab-btn:hover {
+  background: rgba(0, 98, 255, 0.2);
+  color: #FFFFFF;
+  border-color: rgba(0, 98, 255, 0.4);
+}
+
+.telemetry-tab-btn.active {
+  background: linear-gradient(135deg, #0062FF 0%, #0099FF 100%);
+  color: #FFFFFF;
+  border-color: #00A3FF;
+  box-shadow: 0 2px 10px rgba(0, 98, 255, 0.5);
+  font-weight: 700;
+}
+
+.telemetry-body-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 0;
+}
+
+@media (max-width: 992px) {
+  .telemetry-body-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.telemetry-canvas-container {
+  position: relative;
+  background: #060B14;
+  border-right: 1px solid rgba(0, 163, 255, 0.15);
+  min-height: 440px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#home-telemetry-canvas {
+  width: 100%;
+  height: 440px;
+  display: block;
+}
+
+.telemetry-canvas-overlay-watermark {
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(0, 163, 255, 0.6);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.telemetry-hud-sidebar {
+  padding: 1.5rem;
+  background: #0B1424;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.telemetry-hud-block {
+  background: rgba(18, 33, 58, 0.65);
+  border: 1px solid rgba(0, 163, 255, 0.18);
+  border-radius: 12px;
+  padding: 0.95rem 1.15rem;
+}
+
+.telemetry-hud-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.telemetry-hud-val {
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #00D2FF;
+  line-height: 1.1;
+}
+
+.telemetry-hud-unit {
+  font-size: 0.82rem;
+  color: #94A3B8;
+  font-weight: 400;
+  margin-left: 0.25rem;
+}
+
+.telemetry-hud-gauge-bar {
+  margin-top: 0.6rem;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.telemetry-hud-gauge-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0062FF, #00D2FF);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.telemetry-speed-slider-wrap {
+  margin-top: 0.5rem;
+}
+
+.telemetry-slider {
+  width: 100%;
+  accent-color: #0062FF;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   EXECUTIVE CHAPTER LEADERSHIP (2 FACULTY ADVISORS & 1 STUDENT CHAIRMAN)
+   ========================================================================== */
+.leadership-executive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 960px) {
+  .leadership-executive-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.executive-leader-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(11, 25, 48, 0.07);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.executive-leader-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 98, 255, 0.16);
+  border-color: rgba(0, 98, 255, 0.35);
+}
+
+.leader-photo-frame {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  background: linear-gradient(135deg, #0B1930 0%, #152A4A 100%);
+  overflow: hidden;
+}
+
+.leader-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s ease;
+}
+
+.executive-leader-card:hover .leader-photo-frame img {
+  transform: scale(1.03);
+}
+
+.leader-photo-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 25, 48, 0) 55%, rgba(11, 25, 48, 0.75) 100%);
+  pointer-events: none;
+}
+
+.leader-role-badge {
+  position: absolute;
+  bottom: 1.15rem;
+  left: 1.15rem;
+  background: rgba(11, 25, 48, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #00D2FF;
+  border: 1px solid rgba(0, 210, 255, 0.35);
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.leader-role-badge.badge-advisor {
+  color: #38BDF8;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.leader-role-badge.badge-chairman {
+  color: #FBBF24;
+  border-color: rgba(251, 191, 36, 0.5);
+  background: rgba(26, 20, 10, 0.9);
+}
+
+.leader-content {
+  padding: 1.75rem 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.leader-name {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  margin-bottom: 0.25rem;
+  line-height: 1.2;
+}
+
+.leader-designation {
+  font-size: 0.82rem;
+  color: var(--blue-primary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.85rem;
+}
+
+.leader-bio {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.leader-footer {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+
 

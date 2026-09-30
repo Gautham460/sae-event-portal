@@ -64,50 +64,142 @@ document.addEventListener('click', (e) => {
 });
 
 async function openRegistrationModal(eventId) {
-  try {
-    const res = await API.getEventById(eventId);
-    currentSelectedEvent = res.data;
+  // Delegate directly to the separate dedicated event registration form view
+  return openEventRegistration(eventId);
+}
 
-    document.getElementById('reg-form-step').style.display = 'block';
-    document.getElementById('reg-success-step').style.display = 'none';
+// Payment Upload and UPI State
+const uploadedScreenshots = {
+  reg: null,
+  mem: null,
+  deg: null
+};
 
-    document.getElementById('reg-modal-title').textContent = `Register: ${currentSelectedEvent.title}`;
-    document.getElementById('reg-modal-desc').textContent = `${currentSelectedEvent.venue} • ${currentSelectedEvent.date}`;
-    document.getElementById('reg-event-id').value = currentSelectedEvent.id;
-
-    // Populate tiers
-    const tierSelect = document.getElementById('reg-tier');
-    tierSelect.innerHTML = '';
-
-    const tiers = currentSelectedEvent.tiers && currentSelectedEvent.tiers.length 
-      ? currentSelectedEvent.tiers 
-      : [{ name: 'Standard Delegate Pass', price: currentSelectedEvent.fee, description: 'Full event entry' }];
-
-    tiers.forEach((tier, index) => {
-      const opt = document.createElement('option');
-      opt.value = tier.name;
-      opt.dataset.price = tier.price || 0;
-      opt.textContent = (tier.price && tier.price > 0)
-        ? `${tier.name} — ₹ ${tier.price.toLocaleString('en-IN')}`
-        : `${tier.name} (Free Pass)`;
-      if (index === 0) opt.selected = true;
-      tierSelect.appendChild(opt);
+function copyUpiId(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(`UPI VPA copied: ${text}`, 'success');
+    }).catch(() => {
+      prompt('Copy UPI ID:', text);
     });
-
-    updateTierPrice();
-    openModal('modal-registration');
-  } catch (err) {
-    showToast('Failed to load event details for registration.', 'error');
+  } else {
+    prompt('Copy UPI ID:', text);
   }
+}
+
+function handlePaymentScreenshotUpload(input, type = 'reg') {
+  const file = input.files && input.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    showToast('Please select a valid image file (JPG, PNG, WEBP)', 'error');
+    input.value = '';
+    return;
+  }
+
+  if (file.size > 15 * 1024 * 1024) {
+    showToast('Screenshot file exceeds 15MB limit. Please upload a smaller image.', 'error');
+    input.value = '';
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const rawDataUrl = e.target.result;
+    
+    // Auto-compress large images client-side for ultra-fast, snappy transfers
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 1200;
+      let width = img.width;
+      let height = img.height;
+
+      if (width > maxDim || height > maxDim) {
+        if (width > height) {
+          height = Math.round((height * maxDim) / width);
+          width = maxDim;
+        } else {
+          width = Math.round((width * maxDim) / height);
+          height = maxDim;
+        }
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, width, height);
+
+      const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      uploadedScreenshots[type] = compressedDataUrl;
+
+      // Update UI Preview
+      const previewImg = document.getElementById(`${type}-screenshot-preview`);
+      const previewWrap = document.getElementById(`${type}-preview-wrap`);
+      const placeholderWrap = document.getElementById(`${type}-placeholder-wrap`);
+      const filenameText = document.getElementById(`${type}-filename-text`);
+
+      if (previewImg) previewImg.src = compressedDataUrl;
+      if (previewWrap) previewWrap.style.display = 'block';
+      if (placeholderWrap) placeholderWrap.style.display = 'none';
+      if (filenameText) filenameText.textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
+      
+      showToast('Payment screenshot attached successfully!', 'success');
+    };
+    img.onerror = () => {
+      uploadedScreenshots[type] = rawDataUrl;
+      const previewImg = document.getElementById(`${type}-screenshot-preview`);
+      const previewWrap = document.getElementById(`${type}-preview-wrap`);
+      const placeholderWrap = document.getElementById(`${type}-placeholder-wrap`);
+      if (previewImg) previewImg.src = rawDataUrl;
+      if (previewWrap) previewWrap.style.display = 'block';
+      if (placeholderWrap) placeholderWrap.style.display = 'none';
+      showToast('Payment screenshot attached!', 'success');
+    };
+    img.src = rawDataUrl;
+  };
+  reader.readAsDataURL(file);
+}
+
+function removePaymentScreenshot(event, type = 'reg') {
+  if (event) {
+    event.stopPropagation();
+    event.preventDefault();
+  }
+  uploadedScreenshots[type] = null;
+  const input = document.getElementById(`${type}-payment-screenshot`);
+  if (input) input.value = '';
+
+  const previewWrap = document.getElementById(`${type}-preview-wrap`);
+  const placeholderWrap = document.getElementById(`${type}-placeholder-wrap`);
+  if (previewWrap) previewWrap.style.display = 'none';
+  if (placeholderWrap) placeholderWrap.style.display = 'block';
 }
 
 function updateTierPrice() {
   const tierSelect = document.getElementById('reg-tier');
+  if (!tierSelect) return;
   const selectedOption = tierSelect.options[tierSelect.selectedIndex];
   const price = selectedOption ? Number(selectedOption.dataset.price || 0) : 0;
   const priceEl = document.getElementById('reg-total-price');
+  const badgeEl = document.getElementById('reg-upi-status-badge');
+  const subtextEl = document.getElementById('reg-price-subtext');
+  const utrHint = document.getElementById('reg-utr-hint');
+
   if (priceEl) {
     priceEl.innerHTML = price > 0 ? `&#8377; ${price.toLocaleString('en-IN')}` : '<span style="color:#10B981;">FREE</span>';
+  }
+  if (subtextEl) {
+    subtextEl.textContent = price > 0 ? 'Pass Entry Fee' : 'Complimentary digital pass';
+  }
+  if (badgeEl) {
+    badgeEl.textContent = price > 0 ? `Pay ₹ ${price.toLocaleString('en-IN')} via UPI` : 'Free Pass — Proof Optional';
+    badgeEl.style.background = price > 0 ? '#EFF6FF' : '#ECFDF5';
+    badgeEl.style.color = price > 0 ? 'var(--blue-primary)' : '#065F46';
+  }
+  if (utrHint) {
+    utrHint.textContent = price > 0 ? '(Required for paid entry verification)' : '(Optional for Free Pass)';
+    utrHint.style.color = price > 0 ? 'var(--blue-primary)' : 'var(--text-muted)';
   }
 }
 
@@ -126,6 +218,21 @@ async function submitRegistration(event) {
   const tierName = selectedOption.value;
   const price = Number(selectedOption.dataset.price);
 
+  const transactionId = document.getElementById('reg-transaction-id')?.value.trim() || '';
+  const screenshot = uploadedScreenshots['reg'];
+
+  // Validation: If ticket has a fee, ensure participant provided UTR or screenshot
+  if (price > 0 && !screenshot && !transactionId) {
+    showToast('Please upload your payment screenshot or provide your UPI UTR Number to confirm registration.', 'error');
+    const dropzone = document.getElementById('reg-screenshot-dropzone');
+    if (dropzone) {
+      dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      dropzone.style.borderColor = '#EF4444';
+      setTimeout(() => { dropzone.style.borderColor = '#93C5FD'; }, 2500);
+    }
+    return;
+  }
+
   const submitBtn = event.target.querySelector('button[type="submit"]');
   const originalText = submitBtn.innerHTML;
   submitBtn.disabled = true;
@@ -140,7 +247,9 @@ async function submitRegistration(event) {
       college: college,
       team_name: teamName || 'Individual Delegate',
       ticket_tier: tierName,
-      amount_paid: price
+      amount_paid: price,
+      payment_screenshot: screenshot || null,
+      transaction_id: transactionId || null
     };
 
     const res = await API.createRegistration(payload);
@@ -165,17 +274,23 @@ function renderRegistrationSuccess(reg, eventData) {
   const successStep = document.getElementById('reg-success-step');
   successStep.style.display = 'block';
 
+  const passId = reg.id || `pass-${Date.now()}`;
+
   successStep.innerHTML = `
     <div style="text-align:center; margin-bottom:1rem;">
       <div style="width:48px; height:48px; background:#DCFCE7; color:#15803D; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:700;">✓</div>
       <h3 style="font-family:var(--font-heading); font-size:1.6rem; color:var(--navy-dark); margin-top:0.5rem;">Registration Confirmed!</h3>
-      <p style="font-size:0.85rem; color:var(--text-muted);">Your official entry pass has been issued. Save your ticket code below.</p>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.6rem;">Your official event pass is confirmed. Entry is verified under your registered name &amp; institution at the pit gate.</p>
+      <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; padding:0.55rem 0.85rem; font-size:0.78rem; color:#1E40AF; display:inline-flex; align-items:center; gap:0.4rem; text-align:left; max-width:480px;">
+        <span style="font-size:1.1rem;">✉️</span>
+        <span>A congratulatory confirmation with this digital pass has been emailed to <strong>${reg.email}</strong>, and synced with headquarters at <strong>saefisat@gmail.com</strong>.</span>
+      </div>
     </div>
 
-    ${generateTicketHTML(reg, eventData)}
+    ${generateTicketHTML(reg, eventData, passId)}
 
     <div style="display:flex; gap:0.75rem; margin-top:1.5rem;">
-      <button class="btn btn-outline" style="flex:1;" onclick="printTicket('${reg.ticket_code}')">
+      <button class="btn btn-outline" style="flex:1;" onclick="printTicket('${passId}')">
         🖨️ Print Pass
       </button>
       <button class="btn btn-primary" style="flex:1;" onclick="closeModal('modal-registration')">
@@ -186,22 +301,23 @@ function renderRegistrationSuccess(reg, eventData) {
 
   // Draw procedural QR Canvas
   setTimeout(() => {
-    drawQrCanvas(`qr-canvas-${reg.ticket_code}`, reg.ticket_code);
+    drawQrCanvas(`qr-canvas-${passId}`, `${reg.full_name} | ${reg.email} | ${eventData.title || reg.event_title || ''}`);
   }, 50);
 }
 
-function generateTicketHTML(reg, eventData) {
+function generateTicketHTML(reg, eventData, passId) {
+  const pId = passId || reg.id || `pass-${Date.now()}`;
   const dateFormatted = eventData.date || 'TBA';
   const venueFormatted = eventData.venue || 'FISAT Campus';
 
   return `
-    <div class="e-ticket" id="printable-ticket-${reg.ticket_code}">
+    <div class="e-ticket" id="printable-ticket-${pId}">
       <div class="ticket-header-strip">
         <div style="display:flex; align-items:center; gap:0.6rem;">
           <img src="/images/sae-fisat-logo.png" alt="SAE FISAT" style="height:26px; width:auto; display:block;" />
           <span class="ticket-brand">OFFICIAL PASS &bull; SAE FISAT</span>
         </div>
-        <div class="ticket-code-pill">${reg.ticket_code}</div>
+        <div class="ticket-code-pill">VERIFIED PASS</div>
       </div>
 
       <div class="ticket-notch-left"></div>
@@ -217,6 +333,10 @@ function generateTicketHTML(reg, eventData) {
             <div class="ticket-field">
               <div class="ticket-field-label">Delegate Name</div>
               <div class="ticket-field-value">${reg.full_name}</div>
+            </div>
+            <div class="ticket-field">
+              <div class="ticket-field-label">Official SAE 9-Digit ID</div>
+              <div class="ticket-field-value" style="font-family:var(--font-mono); color:var(--blue-primary); font-weight:800;">${reg.sae_id || 'SAE Chapter Member'}</div>
             </div>
             <div class="ticket-field">
               <div class="ticket-field-label">Tier / Pass Type</div>
@@ -235,10 +355,10 @@ function generateTicketHTML(reg, eventData) {
               <div class="ticket-field-value" style="font-size:0.82rem; font-weight:600;">${dateFormatted} &bull; ${venueFormatted}</div>
             </div>
             <div class="ticket-field">
-              <div class="ticket-field-label">Verification Status</div>
+              <div class="ticket-field-label">Membership Status</div>
               <div class="ticket-field-value">
-                <span class="checkin-badge ${reg.checked_in ? 'checked' : 'pending'}">
-                  ${reg.checked_in ? 'Checked In' : 'Confirmed / Ready'}
+                <span class="checkin-badge checked">
+                  ✓ Verified SAE Member
                 </span>
               </div>
             </div>
@@ -246,7 +366,7 @@ function generateTicketHTML(reg, eventData) {
         </div>
 
         <div class="ticket-qr-wrap">
-          <canvas id="qr-canvas-${reg.ticket_code}" class="qr-canvas" width="110" height="110"></canvas>
+          <canvas id="qr-canvas-${pId}" class="qr-canvas" width="110" height="110"></canvas>
           <div style="font-size:0.65rem; font-family:var(--font-mono); color:var(--text-muted); margin-top:0.4rem;">SCAN AT PIT GATE</div>
         </div>
       </div>
@@ -321,8 +441,8 @@ function drawQrCanvas(canvasId, text) {
   }
 }
 
-function printTicket(ticketCode) {
-  const ticketElem = document.getElementById(`printable-ticket-${ticketCode}`);
+function printTicket(passId) {
+  const ticketElem = document.getElementById(`printable-ticket-${passId}`);
   if (!ticketElem) return;
 
   const printWindow = window.open('', '_blank');
@@ -330,10 +450,10 @@ function printTicket(ticketCode) {
     <!DOCTYPE html>
     <html>
     <head>
-      <title>E-Ticket Pass - ${ticketCode}</title>
+      <title>Official Event Entry Pass</title>
       <link rel="stylesheet" href="/css/theme.css">
       <style>
-        body { background: #fff; padding: 2rem; display:flex; justify-content:center; }
+        body { background: #fff; padding: 2rem; display:flex; justify-content:center; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         .e-ticket { max-width: 650px; width: 100%; box-shadow: none; border: 2px solid #0062FF; }
         @media print {
           body { padding: 0; }
@@ -345,12 +465,11 @@ function printTicket(ticketCode) {
       ${ticketElem.outerHTML}
       <script>
         setTimeout(() => {
-          // redraw canvas in new window
           const canvas = document.querySelector('canvas');
-          if (canvas) {
-            const ctx = canvas.getContext('2d');
-            const parentCanvas = window.opener.document.getElementById('qr-canvas-${ticketCode}');
+          if (canvas && window.opener) {
+            const parentCanvas = window.opener.document.getElementById('qr-canvas-${passId}');
             if (parentCanvas) {
+              ctx = canvas.getContext('2d');
               ctx.drawImage(parentCanvas, 0, 0);
             }
           }
@@ -363,43 +482,355 @@ function printTicket(ticketCode) {
   printWindow.document.close();
 }
 
-// Attendee Ticket Lookup
-async function handleTicketLookup() {
-  const input = document.getElementById('lookup-ticket-input');
-  const query = input.value.trim();
-  const resultWrap = document.getElementById('lookup-result-wrap');
+/**
+ * =========================================================================
+ * Dedicated Separate Event Registration Workflow & Team Lead Notifications
+ * =========================================================================
+ */
 
-  if (!query) {
-    showToast('Please enter a ticket code.', 'info');
+let currentDedicatedEvent = null;
+let currentDedicatedTeam = null;
+let verifiedMemberData = null;
+
+function handleSaeIdInputChange(val) {
+  verifiedMemberData = null;
+  const feedback = document.getElementById('deg-sae-feedback');
+  if (feedback) {
+    feedback.style.display = 'none';
+    feedback.innerHTML = '';
+  }
+}
+
+async function verifySaeMemberId() {
+  const saeInput = document.getElementById('deg-sae-id');
+  const feedback = document.getElementById('deg-sae-feedback');
+  const verifyBtn = document.getElementById('deg-verify-sae-btn');
+  if (!saeInput) return null;
+
+  const saeId = saeInput.value.trim();
+  if (!saeId) {
+    showToast('Please enter your 9-digit SAE Member ID (generated via saeindia.org)', 'error');
+    saeInput.focus();
+    return null;
+  }
+
+  const originalBtnText = verifyBtn ? verifyBtn.innerHTML : '🔍 Verify Member';
+  if (verifyBtn) {
+    verifyBtn.disabled = true;
+    verifyBtn.innerHTML = 'Verifying...';
+  }
+
+  try {
+    const res = await API.verifyMember(saeId);
+    const member = res.data;
+    verifiedMemberData = member;
+
+    if (feedback) {
+      feedback.style.display = 'block';
+      feedback.innerHTML = `
+        <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:6px; padding:0.75rem 1rem; color:#065F46; font-size:0.85rem; display:flex; align-items:center; gap:0.6rem;">
+          <span style="font-size:1.35rem; color:#10B981; font-weight:800;">✓</span>
+          <div>
+            <strong style="color:#065F46; font-size:0.92rem;">Verified Active SAE Collegiate Member: ${member.full_name}</strong>
+            <div style="font-size:0.76rem; color:#047857; margin-top:0.15rem;">
+              9-Digit SAE ID: <code style="font-family:var(--font-mono); font-weight:700; background:#D1FAE5; padding:0.1rem 0.35rem; border-radius:3px;">${member.sae_id}</code> &bull; 
+              ${member.college} &bull; ${member.department || 'Engineering'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Auto-populate form fields from member profile if empty
+    const nameInput = document.getElementById('deg-name');
+    const emailInput = document.getElementById('deg-email');
+    const phoneInput = document.getElementById('deg-phone');
+    const collegeInput = document.getElementById('deg-college');
+
+    if (nameInput) nameInput.value = member.full_name || nameInput.value;
+    if (emailInput) emailInput.value = member.email || emailInput.value;
+    if (phoneInput && member.phone) phoneInput.value = member.phone;
+    if (collegeInput && member.college) collegeInput.value = member.college;
+
+    showToast(`✓ Welcome ${member.full_name}! SAE Member ID verified.`, 'success');
+    return member;
+  } catch (err) {
+    verifiedMemberData = null;
+    if (feedback) {
+      feedback.style.display = 'block';
+      feedback.innerHTML = `
+        <div style="background:#FEF2F2; border:1px solid #FECACA; border-radius:6px; padding:0.85rem 1rem; color:#991B1B; font-size:0.84rem;">
+          <div style="font-weight:700; display:flex; align-items:center; gap:0.4rem; margin-bottom:0.25rem;">
+            <span>⚠️</span> SAE Member ID Not Found in Database
+          </div>
+          <div style="line-height:1.45;">The 9-digit Member ID <strong>${saeId}</strong> is not registered in the SAE Chapter Database. Only active SAE collegiate members can register for competition events.</div>
+          <div style="margin-top:0.6rem; display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="switchView('membership')" style="padding:0.25rem 0.75rem; font-size:0.75rem;">
+              Join SAE Membership &rarr;
+            </button>
+            <span style="font-size:0.72rem; color:#7F1D1D;">(Annual membership pass ₹ 650)</span>
+          </div>
+        </div>
+      `;
+    }
+    showToast('Member ID not found. Only registered SAE members can register for events.', 'error');
+    return null;
+  } finally {
+    if (verifyBtn) {
+      verifyBtn.disabled = false;
+      verifyBtn.innerHTML = originalBtnText;
+    }
+  }
+}
+
+async function openEventRegistration(eventId) {
+  try {
+    const res = await API.getEventById(eventId);
+    currentDedicatedEvent = res.data;
+
+    // Fetch team lead information for the hosting division
+    let team = null;
+    try {
+      const teamsRes = await API.getTeams();
+      const teams = teamsRes.data || [];
+      const eventTeamName = (currentDedicatedEvent.team || '').toLowerCase();
+      team = teams.find(t => 
+        t.name.toLowerCase() === eventTeamName || 
+        t.id.toLowerCase() === eventTeamName ||
+        eventTeamName.includes(t.name.toLowerCase()) ||
+        t.name.toLowerCase().includes(eventTeamName)
+      );
+    } catch (e) {
+      console.warn('Could not load team lead details', e);
+    }
+    currentDedicatedTeam = team;
+
+    // Reset view states
+    const formWrap = document.getElementById('event-reg-page-form-wrap');
+    const successContainer = document.getElementById('event-reg-page-success');
+    if (formWrap) formWrap.style.display = 'block';
+    if (successContainer) successContainer.style.display = 'none';
+
+    // Reset member validation state
+    verifiedMemberData = null;
+    const saeInput = document.getElementById('deg-sae-id');
+    if (saeInput) saeInput.value = '';
+    const feedback = document.getElementById('deg-sae-feedback');
+    if (feedback) {
+      feedback.style.display = 'none';
+      feedback.innerHTML = '';
+    }
+
+    // Populate header info
+    const eventIdInput = document.getElementById('deg-event-id');
+    if (eventIdInput) eventIdInput.value = currentDedicatedEvent.id;
+
+    const bannerImg = document.getElementById('event-reg-banner-img');
+    if (bannerImg) bannerImg.src = currentDedicatedEvent.banner_url || '/images/events/event-corsa.jpeg';
+
+    const badgeEl = document.getElementById('event-reg-badge');
+    if (badgeEl) badgeEl.textContent = currentDedicatedEvent.badge || currentDedicatedEvent.category || 'Championship';
+
+    const titleEl = document.getElementById('event-reg-title');
+    if (titleEl) titleEl.textContent = currentDedicatedEvent.title;
+
+    const metaEl = document.getElementById('event-reg-meta');
+    if (metaEl) metaEl.innerHTML = `${currentDedicatedEvent.venue} &bull; ${currentDedicatedEvent.date} (${currentDedicatedEvent.time || 'All Day'})`;
+
+    const prizeEl = document.getElementById('event-reg-prize');
+    if (prizeEl) prizeEl.textContent = `Prize Pool: ${currentDedicatedEvent.prize_pool || '₹ 1,50,000'}`;
+
+    // Populate Team Lead Callout
+    const leadInfoEl = document.getElementById('event-reg-lead-info');
+    if (leadInfoEl) {
+      if (team) {
+        leadInfoEl.innerHTML = `
+          <span style="color:#1D4ED8; font-weight:800;">${team.name}</span> (${team.vehicle_type || team.category_badge || 'Racing Division'}) &bull; 
+          Team Lead: <strong>${team.lead_name}</strong> 
+          (<a href="mailto:${team.lead_contact}" style="color:#2563EB; text-decoration:none; font-weight:700;">${team.lead_contact}</a>)
+        `;
+      } else {
+        leadInfoEl.innerHTML = `
+          <strong>${currentDedicatedEvent.team || 'SAE FISAT Motorsports'}</strong> &bull; Chapter Operations (<a href="mailto:saefisat@gmail.com" style="color:#2563EB;">saefisat@gmail.com</a>)
+        `;
+      }
+    }
+
+    // Populate Tiers in #deg-tier
+    const tierSelect = document.getElementById('deg-tier');
+    if (tierSelect) {
+      tierSelect.innerHTML = '';
+      const tiers = currentDedicatedEvent.tiers && currentDedicatedEvent.tiers.length 
+        ? currentDedicatedEvent.tiers 
+        : [{ name: 'SAE Member Delegate Pass', description: 'Full event entry' }];
+
+      tiers.forEach((tier, index) => {
+        const opt = document.createElement('option');
+        opt.value = tier.name;
+        opt.textContent = `${tier.name} (Free Pass - SAE Member)`;
+        if (index === 0) opt.selected = true;
+        tierSelect.appendChild(opt);
+      });
+    }
+
+    // Switch to dedicated registration view
+    switchView('event-register');
+  } catch (err) {
+    showToast('Failed to load event registration details: ' + err.message, 'error');
+  }
+}
+
+async function submitDedicatedRegistration(event) {
+  event.preventDefault();
+
+  const eventId = document.getElementById('deg-event-id').value;
+  const saeInput = document.getElementById('deg-sae-id');
+  const saeId = saeInput ? saeInput.value.trim() : '';
+
+  if (!saeId) {
+    showToast('Please enter your official 9-digit SAE Member ID.', 'error');
+    if (saeInput) {
+      saeInput.focus();
+      saeInput.style.borderColor = '#EF4444';
+      setTimeout(() => { saeInput.style.borderColor = '#CBD5E1'; }, 2500);
+    }
     return;
   }
 
-  resultWrap.innerHTML = '<div style="padding:1.5rem; color:var(--text-muted);">Searching ticket database...</div>';
+  // Ensure member is verified before submitting
+  let member = verifiedMemberData;
+  if (!member || (member.sae_id !== saeId && member.membership_id !== saeId)) {
+    member = await verifySaeMemberId();
+    if (!member) {
+      return; // Stop submission if member verification failed
+    }
+  }
+
+  const fullName = document.getElementById('deg-name').value.trim() || member.full_name;
+  const email = document.getElementById('deg-email').value.trim() || member.email;
+  const phone = document.getElementById('deg-phone').value.trim() || member.phone;
+  const college = document.getElementById('deg-college').value.trim() || member.college;
+  const teamName = document.getElementById('deg-team').value.trim();
+  const delegationSize = Number(document.getElementById('deg-delegation-size').value) || 1;
+
+  const tierSelect = document.getElementById('deg-tier');
+  const selectedOption = tierSelect ? tierSelect.options[tierSelect.selectedIndex] : null;
+  const tierName = selectedOption ? selectedOption.value : 'SAE Member Pass';
+
+  const submitBtn = event.target.querySelector('button[type="submit"]');
+  const originalText = submitBtn.innerHTML;
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = 'Verifying SAE Status & Emailing Team Lead...';
 
   try {
-    const res = await API.lookupTicket(query);
-    const reg = res.data;
-    const event = reg.event || {};
+    const payload = {
+      event_id: eventId,
+      sae_id: saeId,
+      full_name: fullName,
+      email: email,
+      phone: phone,
+      college: college,
+      team_name: teamName || 'Individual Delegate',
+      delegation_size: delegationSize,
+      ticket_tier: tierName,
+      amount_paid: 0 // Free for verified SAE members
+    };
 
-    resultWrap.innerHTML = `
-      <div style="text-align:left; margin-bottom:1rem;">
-        <span style="font-size:0.8rem; font-weight:700; color:var(--badge-success);">✓ TICKET LOCATED IN OFFICIAL REGISTRY</span>
-      </div>
-      ${generateTicketHTML(reg, event)}
-      <div style="margin-top:1.25rem; display:flex; gap:0.75rem;">
-        <button class="btn btn-outline" style="flex:1;" onclick="printTicket('${reg.ticket_code}')">
-          🖨️ Print Pass
-        </button>
-      </div>
-    `;
+    const res = await API.createRegistration(payload);
+    showToast('Registration Confirmed! Details emailed to Team Lead.', 'success');
 
-    drawQrCanvas(`qr-canvas-${reg.ticket_code}`, reg.ticket_code);
+    // Render Dedicated Page Success View
+    renderDedicatedRegistrationSuccess(res.data, res.event || currentDedicatedEvent, currentDedicatedTeam);
+
+    if (typeof loadAllEvents === 'function') loadAllEvents();
+    if (typeof loadStats === 'function') loadStats();
   } catch (err) {
-    resultWrap.innerHTML = `
-      <div style="background:#FEE2E2; border:1px solid #F87171; border-radius:var(--radius-sm); padding:1.25rem; color:#991B1B;">
-        <strong style="display:block; margin-bottom:0.25rem;">Ticket Not Found</strong>
-        No confirmed booking matches code <strong>${query}</strong>. Please verify the code or check with event organizers.
-      </div>
-    `;
+    showToast(err.message || 'Registration failed. Please check your SAE Member ID.', 'error');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalText;
   }
 }
+
+function renderDedicatedRegistrationSuccess(reg, eventData, team) {
+  document.getElementById('event-reg-page-form-wrap').style.display = 'none';
+  const successContainer = document.getElementById('event-reg-page-success');
+  successContainer.style.display = 'block';
+
+  const passId = reg.id || `pass-${Date.now()}`;
+  const leadName = (team && team.lead_name) ? team.lead_name : (reg.team_lead_name || 'Designated Lead');
+  const leadEmail = (team && team.lead_contact) ? team.lead_contact : (reg.team_lead_email || 'Division Lead');
+  const divisionName = (team && team.name) ? team.name : (reg.team_name_division || eventData.team || 'Competition Division');
+
+  successContainer.innerHTML = `
+    <div class="registration-form-card" style="background:#fff; border:1px solid var(--border-light); border-radius:var(--radius-md); box-shadow:var(--shadow-card); padding:2.5rem; text-align:center;">
+      <div style="width:56px; height:56px; background:#DCFCE7; color:#15803D; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:1.8rem; font-weight:700; margin-bottom:1rem;">✓</div>
+      
+      <div class="badge" style="background:#ECFDF5; color:#065F46; font-size:0.75rem; padding:0.3rem 0.8rem; border-radius:20px; font-weight:700; border:1px solid #A7F3D0; margin-bottom:0.75rem; display:inline-block;">
+        Official SAE Member Registration Verified
+      </div>
+
+      <h2 style="font-family:var(--font-heading); font-size:2rem; color:var(--navy-dark); margin:0 0 0.5rem 0;">
+        Registration Successfully Confirmed!
+      </h2>
+      <p style="font-size:0.95rem; color:var(--text-muted); max-width:600px; margin:0 auto 1.75rem; line-height:1.6;">
+        Thank you <strong>${reg.full_name}</strong>. Your entry pass for <strong>${eventData.title || reg.event_title}</strong> has been issued under your verified 9-Digit SAE Member ID (<strong>${reg.sae_id}</strong>). Details have been dispatched to the event leads.
+      </p>
+
+      <!-- Email Dispatch Notice Cards -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; text-align:left; margin-bottom:2rem;">
+        <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; padding:1.1rem; display:flex; align-items:flex-start; gap:0.75rem;">
+          <div style="font-size:1.4rem;">🚨</div>
+          <div>
+            <div style="font-size:0.72rem; text-transform:uppercase; font-weight:800; color:#1D4ED8;">Team Lead Notified</div>
+            <div style="font-size:0.88rem; font-weight:700; color:var(--navy-dark); margin-top:0.2rem;">${leadName}</div>
+            <div style="font-size:0.75rem; color:#475569; margin-top:0.15rem;">✉️ ${leadEmail}</div>
+            <div style="font-size:0.72rem; color:#2563EB; margin-top:0.35rem; font-weight:600;">Division: ${divisionName}</div>
+          </div>
+        </div>
+
+        <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:8px; padding:1.1rem; display:flex; align-items:flex-start; gap:0.75rem;">
+          <div style="font-size:1.4rem;">✉️</div>
+          <div>
+            <div style="font-size:0.72rem; text-transform:uppercase; font-weight:800; color:#15803D;">Delegate Confirmation</div>
+            <div style="font-size:0.88rem; font-weight:700; color:var(--navy-dark); margin-top:0.2rem;">Sent to Your Inbox</div>
+            <div style="font-size:0.75rem; color:#475569; margin-top:0.15rem;">${reg.email}</div>
+            <div style="font-size:0.72rem; color:#16A34A; margin-top:0.35rem; font-weight:600;">Digital pass attached</div>
+          </div>
+        </div>
+
+        <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:1.1rem; display:flex; align-items:flex-start; gap:0.75rem;">
+          <div style="font-size:1.4rem;">📋</div>
+          <div>
+            <div style="font-size:0.72rem; text-transform:uppercase; font-weight:800; color:#475569;">Chapter Headquarters</div>
+            <div style="font-size:0.88rem; font-weight:700; color:var(--navy-dark); margin-top:0.2rem;">Database &amp; Email Sync</div>
+            <div style="font-size:0.75rem; color:#475569; margin-top:0.15rem;">saefisat@gmail.com</div>
+            <div style="font-size:0.72rem; color:#64748B; margin-top:0.35rem; font-weight:600;">SAE-9ID: ${reg.sae_id}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Pass -->
+      <div style="text-align:left; max-width:680px; margin:0 auto 2rem;">
+        ${generateTicketHTML(reg, eventData, passId)}
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="printTicket('${passId}')">
+          🖨️ Print Digital Pass
+        </button>
+        <button class="btn btn-primary" onclick="switchView('events')">
+          Browse More Events &rarr;
+        </button>
+      </div>
+    </div>
+  `;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Draw procedural QR Canvas
+  setTimeout(() => {
+    drawQrCanvas(`qr-canvas-${passId}`, `${reg.full_name} | ${reg.sae_id} | ${reg.email} | ${eventData.title || reg.event_title || ''}`);
+  }, 50);
+}
+
