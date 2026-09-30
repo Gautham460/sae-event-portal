@@ -21,6 +21,9 @@ class HeroAerodynamicsEngine {
   init() {
     this.resize();
     window.addEventListener('resize', () => this.resize());
+    if (window.ResizeObserver && this.canvas && this.canvas.parentElement) {
+      new ResizeObserver(() => this.resize()).observe(this.canvas.parentElement);
+    }
 
     // Mouse interactivity
     const heroSec = document.querySelector('.hero-section');
@@ -46,14 +49,14 @@ class HeroAerodynamicsEngine {
   resize() {
     if (!this.canvas) return;
     const parent = this.canvas.parentElement;
-    this.width = parent.clientWidth || window.innerWidth;
-    this.height = parent.clientHeight || 520;
+    this.width = parent ? Math.max(parent.offsetWidth, window.innerWidth) : window.innerWidth;
+    this.height = parent ? Math.max(parent.offsetHeight, 480) : 540;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.canvas.width = this.width * dpr;
     this.canvas.height = this.height * dpr;
-    this.canvas.style.width = this.width + 'px';
-    this.canvas.style.height = this.height + 'px';
+    this.canvas.style.width = '100%';
+    this.canvas.style.height = '100%';
     this.ctx.scale(dpr, dpr);
 
     this.setupStreamlines();
@@ -63,30 +66,30 @@ class HeroAerodynamicsEngine {
     this.streamlines = [];
     this.particles = [];
 
-    // Horizontal baseline stream heights
-    const lineCount = Math.floor(this.height / 30);
+    // Horizontal baseline stream heights (dense laminar CFD flow across entire screen)
+    const lineCount = Math.floor(this.height / 22);
     for (let i = 0; i < lineCount; i++) {
       const baseY = (i + 0.5) * (this.height / lineCount);
       this.streamlines.push({
         baseY,
-        frequency: 0.003 + Math.random() * 0.003,
-        amplitude: 14 + Math.random() * 20,
-        speed: 0.002 + Math.random() * 0.002,
+        frequency: 0.0028 + Math.random() * 0.0035,
+        amplitude: 15 + Math.random() * 22,
+        speed: 0.0022 + Math.random() * 0.0025,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.24 + (Math.sin((i / lineCount) * Math.PI) * 0.42)
+        alpha: 0.28 + (Math.sin((i / lineCount) * Math.PI) * 0.45)
       });
     }
 
-    // High velocity aerodynamic tracer particles
-    const particleCount = Math.min(55, Math.floor(this.width / 24));
+    // High velocity aerodynamic tracer particles across 100% width
+    const particleCount = Math.min(85, Math.max(35, Math.floor(this.width / 16)));
     for (let i = 0; i < particleCount; i++) {
       this.particles.push({
-        x: Math.random() * this.width,
+        x: Math.random() * (this.width + 100) - 50,
         y: Math.random() * this.height,
-        length: 32 + Math.random() * 55,
-        speed: 2.8 + Math.random() * 4.2,
+        length: 36 + Math.random() * 65,
+        speed: 3.2 + Math.random() * 4.6,
         size: 2.2 + Math.random() * 2.0,
-        alpha: 0.55 + Math.random() * 0.45
+        alpha: 0.65 + Math.random() * 0.35
       });
     }
   }
@@ -103,7 +106,7 @@ class HeroAerodynamicsEngine {
       this.ctx.clearRect(0, 0, this.width, this.height);
 
       // Draw subtle grid matrix lines in background (Engineering CAD feel)
-      this.ctx.strokeStyle = 'rgba(0, 98, 255, 0.08)';
+      this.ctx.strokeStyle = 'rgba(0, 98, 255, 0.07)';
       this.ctx.lineWidth = 1;
       const step = 64;
       for (let x = 0; x < this.width; x += step) {
@@ -119,12 +122,12 @@ class HeroAerodynamicsEngine {
         this.ctx.stroke();
       }
 
-      // Draw aerodynamic streamlines
-      this.streamlines.forEach(line => {
+      // Draw aerodynamic streamlines across full width (no cutoff on right side)
+      this.streamlines.forEach((line, lineIdx) => {
         this.ctx.beginPath();
         let started = false;
 
-        for (let x = 0; x <= this.width; x += 16) {
+        for (let x = -20; x <= this.width + 20; x += 14) {
           let y = line.baseY + Math.sin(x * line.frequency + time * 3 + line.phase) * line.amplitude;
 
           // Organic deflection around mouse cursor (Fluid boundary layer)
@@ -134,7 +137,7 @@ class HeroAerodynamicsEngine {
             const dist = Math.sqrt(dx * dx + dy * dy);
             if (dist < this.mouse.radius) {
               const force = (1 - dist / this.mouse.radius);
-              const pushY = (dy < 0 ? -1 : 1) * force * 50;
+              const pushY = (dy < 0 ? -1 : 1) * force * 52;
               y += pushY;
             }
           }
@@ -147,22 +150,24 @@ class HeroAerodynamicsEngine {
           }
         }
 
+        // Full-width gradient: vibrant from 0% left edge to 100% right edge
         const gradient = this.ctx.createLinearGradient(0, 0, this.width, 0);
-        gradient.addColorStop(0, `rgba(0, 98, 255, 0)`);
-        gradient.addColorStop(0.25, `rgba(0, 98, 255, ${line.alpha * 0.9})`);
-        gradient.addColorStop(0.65, `rgba(0, 210, 255, ${line.alpha * 1.4})`);
-        gradient.addColorStop(1, `rgba(0, 98, 255, 0)`);
+        gradient.addColorStop(0, `rgba(0, 98, 255, 0.15)`);
+        gradient.addColorStop(0.18, `rgba(0, 98, 255, ${line.alpha * 0.95})`);
+        gradient.addColorStop(0.50, `rgba(0, 210, 255, ${line.alpha * 1.35})`);
+        gradient.addColorStop(0.80, `rgba(0, 160, 255, ${line.alpha * 1.20})`);
+        gradient.addColorStop(1.0, `rgba(0, 210, 255, ${line.alpha * 0.90})`);
 
         this.ctx.strokeStyle = gradient;
-        this.ctx.lineWidth = 1.75;
+        this.ctx.lineWidth = lineIdx % 3 === 0 ? 2.2 : 1.6;
         this.ctx.stroke();
       });
 
-      // Update & render velocity tracer streaks
+      // Update & render velocity tracer streaks across 100% width
       this.particles.forEach(p => {
         p.x += p.speed;
-        if (p.x - p.length > this.width) {
-          p.x = -p.length;
+        if (p.x - p.length > this.width + 60) {
+          p.x = -p.length - 20;
           p.y = Math.random() * this.height;
         }
 
@@ -174,13 +179,13 @@ class HeroAerodynamicsEngine {
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < this.mouse.radius) {
             const force = (1 - dist / this.mouse.radius);
-            currentY += (dy < 0 ? -1 : 1) * force * 35;
+            currentY += (dy < 0 ? -1 : 1) * force * 38;
           }
         }
 
         const streakGrad = this.ctx.createLinearGradient(p.x - p.length, currentY, p.x, currentY);
         streakGrad.addColorStop(0, `rgba(0, 98, 255, 0)`);
-        streakGrad.addColorStop(0.5, `rgba(0, 140, 255, ${p.alpha * 0.8})`);
+        streakGrad.addColorStop(0.45, `rgba(0, 140, 255, ${p.alpha * 0.85})`);
         streakGrad.addColorStop(0.85, `rgba(0, 220, 255, ${p.alpha})`);
         streakGrad.addColorStop(1, `#FFFFFF`);
 
@@ -195,12 +200,12 @@ class HeroAerodynamicsEngine {
         // Glowing particle head with cyan aura
         this.ctx.fillStyle = '#00F0FF';
         this.ctx.beginPath();
-        this.ctx.arc(p.x, currentY, p.size * 1.25, 0, Math.PI * 2);
+        this.ctx.arc(p.x, currentY, p.size * 1.35, 0, Math.PI * 2);
         this.ctx.fill();
 
         this.ctx.fillStyle = '#FFFFFF';
         this.ctx.beginPath();
-        this.ctx.arc(p.x, currentY, p.size * 0.7, 0, Math.PI * 2);
+        this.ctx.arc(p.x, currentY, p.size * 0.75, 0, Math.PI * 2);
         this.ctx.fill();
       });
 
@@ -253,6 +258,9 @@ class TelemetryVisualizerEngine {
   init() {
     this.resize();
     window.addEventListener('resize', () => this.resize());
+    if (window.ResizeObserver && this.canvas && this.canvas.parentElement) {
+      new ResizeObserver(() => this.resize()).observe(this.canvas.parentElement);
+    }
     this.createStreamlines();
     this.start();
   }
@@ -260,14 +268,14 @@ class TelemetryVisualizerEngine {
   resize() {
     if (!this.canvas) return;
     const parent = this.canvas.parentElement;
-    this.width = parent.clientWidth || 800;
-    this.height = Math.max(380, Math.min(480, window.innerHeight * 0.45));
+    this.width = parent ? parent.offsetWidth : 800;
+    this.height = parent ? Math.max(parent.offsetHeight, 340) : 440;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.canvas.width = this.width * dpr;
     this.canvas.height = this.height * dpr;
-    this.canvas.style.width = this.width + 'px';
-    this.canvas.style.height = this.height + 'px';
+    this.canvas.style.width = '100%';
+    this.canvas.style.height = '100%';
     this.ctx.scale(dpr, dpr);
 
     this.createStreamlines();

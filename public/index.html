@@ -90,6 +90,11 @@
                 SAE FISAT is a student-driven engineering community where innovation meets motorsport, mobility, and
                 technology. From designing race machines to developing autonomous systems, we turn engineering concepts
                 into real-world performance. </p>
+              <div class="hero-tech-badges">
+                <span class="hero-tech-badge"><span class="badge-pulse-cyan"></span> LAMINAR CFD AIRFLOW</span>
+                <span class="hero-tech-badge"><span class="badge-pulse-blue"></span> 9 RACING DIVISIONS</span>
+                <span class="hero-tech-badge"><span class="badge-pulse-green"></span> 24+ PODIUMS</span>
+              </div>
               <div class="hero-cta-row">
                 <button class="btn btn-primary" onclick="switchView('events')">
                   Register for Events &rarr;
@@ -135,6 +140,12 @@
                   </div>
                 </div>
 
+                <div class="countdown-progress-wrap">
+                  <div class="countdown-progress-bar">
+                    <div class="countdown-progress-fill" id="cd-spot-fill" style="width: 85%;"></div>
+                  </div>
+                </div>
+
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.25rem;">
                   <span style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">
                     Spot Limit: <strong style="color:var(--blue-primary)" id="cd-spot-limit">30 / 35 Filled</strong>
@@ -174,18 +185,18 @@
       </section>
 
       <!-- Featured Events Preview -->
-      <section style="padding: 4.5rem 0;">
+      <section class="home-events-section">
         <div class="container">
           <div class="section-head"
-            style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+            style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.25rem;">
             <div>
+              <div class="telemetry-micro-tag"><span class="badge-pulse-cyan"></span> NATIONAL CHAMPIONSHIP CALENDAR</div>
               <span class="section-tag">/ Upcoming Events</span>
-              <h2 class="section-title">National Competitions</h2>
-              <p class="section-subtitle">Register for track competitions, technical workshops, and hackathons hosted by
-                SAE FISAT.</p>
+              <h2 class="section-title">National Track Competitions &amp; Hackathons</h2>
+              <p class="section-subtitle">Register for track championships, technical design workshops, and EV hackathons hosted by SAE FISAT.</p>
             </div>
             <button class="btn btn-outline" onclick="switchView('events')">
-              View All Events &rarr;
+              View All 9 Events &rarr;
             </button>
           </div>
 
@@ -292,9 +303,10 @@
       </section>
 
       <!-- Chapter Executive Leadership Highlight on Home -->
-      <section style="padding: 4.5rem 0; background: #FFFFFF; border-bottom: 1px solid var(--border-light);">
+      <section class="home-leadership-section">
         <div class="container">
           <div class="section-head" style="text-align:center; max-width:760px; margin:0 auto 2.5rem;">
+            <div class="telemetry-micro-tag" style="margin: 0 auto 0.5rem;"><span class="badge-pulse-blue"></span> GOVERNANCE &amp; STRATEGY</div>
             <span class="section-tag">/ Executive Leadership</span>
             <h2 class="section-title">Faculty Advisors &amp; Student Chairman</h2>
             <p class="section-subtitle">
@@ -367,22 +379,29 @@
       </section>
 
       <!-- Quick Teams Teaser Banner -->
-      <section
-        style="background: var(--blue-soft); padding: 4rem 0; border-top:1px solid var(--border-light); border-bottom:1px solid var(--border-light);">
+      <section class="teams-teaser-banner">
         <div class="container">
-          <div style="display:grid; grid-template-columns: 1fr auto; gap: 2rem; align-items:center;">
+          <div class="teams-teaser-grid">
             <div>
+              <div class="telemetry-micro-tag"><span class="badge-pulse-cyan"></span> MOTORSPORT WORKS CREW</div>
               <span class="section-tag">/ Competition Division</span>
-              <h2 class="section-title" style="margin-top:0.25rem;">Nine Student-Built Machines. One Engineering
-                Mission.</h2>
+              <h2 class="section-title" style="margin-top:0.25rem;">Nine Student-Built Machines. One Engineering Mission.</h2>
               <p class="section-subtitle">
-                Explore the nine competition teams of SAE FISAT: FRC Corsa, FRC Forza, FRC Redline, FRC Zeon, FRC
-                Kaizen, FRC Stellar, FRC Falcon, FRC Ionix, and more.
+                Explore the nine competition teams of SAE FISAT: FRC Corsa, FRC Forza, FRC Redline, FRC Zeon, FRC Kaizen, FRC Stellar, FRC Falcon, FRC Ionix, and more.
               </p>
+              <div class="teaser-tags-row">
+                <span class="teaser-tag">🏁 FRC Corsa (Kart)</span>
+                <span class="teaser-tag">🏎️ FRC Kaizen (Formula)</span>
+                <span class="teaser-tag">🚙 FRC Forza (BAJA)</span>
+                <span class="teaser-tag">🛸 FRC Stellar (Aero)</span>
+                <span class="teaser-tag">⚡ + 5 Racing Squads</span>
+              </div>
             </div>
-            <button class="btn btn-primary" onclick="switchView('teams')">
-              Explore All 9 Teams &rarr;
-            </button>
+            <div class="teams-teaser-action">
+              <button class="btn btn-primary" onclick="switchView('teams')">
+                Explore All 9 Teams &rarr;
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -1457,10 +1476,7 @@
               </table>
             </div>
           </div>
-
-          </div>
         </div>
-
       </div>
     </section>
 
