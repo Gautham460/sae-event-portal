@@ -2309,8 +2309,113 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   EXECUTIVE CHAPTER LEADERSHIP (2 FACULTY ADVISORS & 1 STUDENT CHAIRMAN)
+   EXECUTIVE CHAPTER LEADERSHIP (SEPARATED FACULTY & STUDENT CHAIRMAN COLUMNS)
    ========================================================================== */
+.leadership-dual-columns {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+  margin-top: 2rem;
+}
+
+@media (max-width: 1080px) {
+  .leadership-dual-columns {
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+  }
+}
+
+.leadership-column-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.leadership-column-header {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.faculty-group .leadership-column-header {
+  border-bottom-color: rgba(0, 98, 255, 0.3);
+}
+
+.chairman-group .leadership-column-header {
+  border-bottom-color: rgba(245, 158, 11, 0.4);
+}
+
+.leadership-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  margin-bottom: 0.5rem;
+}
+
+.faculty-badge {
+  background: rgba(0, 98, 255, 0.1);
+  color: var(--blue-primary);
+  border: 1px solid rgba(0, 98, 255, 0.25);
+}
+
+.chairman-badge {
+  background: rgba(245, 158, 11, 0.12);
+  color: #D97706;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.leadership-group-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--navy-dark);
+  margin-bottom: 0.25rem;
+  line-height: 1.2;
+}
+
+.leadership-group-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.faculty-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+@media (max-width: 680px) {
+  .faculty-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chairman-card-wrap {
+  flex: 1;
+  display: flex;
+}
+
+.chairman-card-wrap .executive-leader-card {
+  width: 100%;
+  border-color: rgba(245, 158, 11, 0.35);
+  box-shadow: 0 12px 35px rgba(245, 158, 11, 0.08), 0 4px 12px rgba(11, 25, 48, 0.06);
+}
+
+.chairman-card-wrap .executive-leader-card:hover {
+  border-color: rgba(245, 158, 11, 0.65);
+  box-shadow: 0 24px 48px rgba(245, 158, 11, 0.16), 0 0 24px rgba(251, 191, 36, 0.2);
+}
+
 .leadership-executive-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
