@@ -64,29 +64,29 @@ class HeroAerodynamicsEngine {
     this.particles = [];
 
     // Horizontal baseline stream heights
-    const lineCount = Math.floor(this.height / 32);
+    const lineCount = Math.floor(this.height / 30);
     for (let i = 0; i < lineCount; i++) {
       const baseY = (i + 0.5) * (this.height / lineCount);
       this.streamlines.push({
         baseY,
         frequency: 0.003 + Math.random() * 0.003,
-        amplitude: 12 + Math.random() * 16,
+        amplitude: 14 + Math.random() * 20,
         speed: 0.002 + Math.random() * 0.002,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.08 + (Math.sin((i / lineCount) * Math.PI) * 0.16)
+        alpha: 0.24 + (Math.sin((i / lineCount) * Math.PI) * 0.42)
       });
     }
 
     // High velocity aerodynamic tracer particles
-    const particleCount = Math.min(45, Math.floor(this.width / 28));
+    const particleCount = Math.min(55, Math.floor(this.width / 24));
     for (let i = 0; i < particleCount; i++) {
       this.particles.push({
         x: Math.random() * this.width,
         y: Math.random() * this.height,
-        length: 24 + Math.random() * 45,
-        speed: 2.2 + Math.random() * 3.4,
-        size: 1.5 + Math.random() * 1.5,
-        alpha: 0.25 + Math.random() * 0.55
+        length: 32 + Math.random() * 55,
+        speed: 2.8 + Math.random() * 4.2,
+        size: 2.2 + Math.random() * 2.0,
+        alpha: 0.55 + Math.random() * 0.45
       });
     }
   }
@@ -103,7 +103,7 @@ class HeroAerodynamicsEngine {
       this.ctx.clearRect(0, 0, this.width, this.height);
 
       // Draw subtle grid matrix lines in background (Engineering CAD feel)
-      this.ctx.strokeStyle = 'rgba(0, 98, 255, 0.035)';
+      this.ctx.strokeStyle = 'rgba(0, 98, 255, 0.08)';
       this.ctx.lineWidth = 1;
       const step = 64;
       for (let x = 0; x < this.width; x += step) {
@@ -124,7 +124,7 @@ class HeroAerodynamicsEngine {
         this.ctx.beginPath();
         let started = false;
 
-        for (let x = 0; x <= this.width; x += 18) {
+        for (let x = 0; x <= this.width; x += 16) {
           let y = line.baseY + Math.sin(x * line.frequency + time * 3 + line.phase) * line.amplitude;
 
           // Organic deflection around mouse cursor (Fluid boundary layer)
@@ -134,7 +134,7 @@ class HeroAerodynamicsEngine {
             const dist = Math.sqrt(dx * dx + dy * dy);
             if (dist < this.mouse.radius) {
               const force = (1 - dist / this.mouse.radius);
-              const pushY = (dy < 0 ? -1 : 1) * force * 38;
+              const pushY = (dy < 0 ? -1 : 1) * force * 50;
               y += pushY;
             }
           }
@@ -149,12 +149,12 @@ class HeroAerodynamicsEngine {
 
         const gradient = this.ctx.createLinearGradient(0, 0, this.width, 0);
         gradient.addColorStop(0, `rgba(0, 98, 255, 0)`);
-        gradient.addColorStop(0.3, `rgba(0, 98, 255, ${line.alpha})`);
-        gradient.addColorStop(0.7, `rgba(0, 210, 255, ${line.alpha * 1.3})`);
+        gradient.addColorStop(0.25, `rgba(0, 98, 255, ${line.alpha * 0.9})`);
+        gradient.addColorStop(0.65, `rgba(0, 210, 255, ${line.alpha * 1.4})`);
         gradient.addColorStop(1, `rgba(0, 98, 255, 0)`);
 
         this.ctx.strokeStyle = gradient;
-        this.ctx.lineWidth = 1.25;
+        this.ctx.lineWidth = 1.75;
         this.ctx.stroke();
       });
 
@@ -180,8 +180,9 @@ class HeroAerodynamicsEngine {
 
         const streakGrad = this.ctx.createLinearGradient(p.x - p.length, currentY, p.x, currentY);
         streakGrad.addColorStop(0, `rgba(0, 98, 255, 0)`);
-        streakGrad.addColorStop(0.7, `rgba(0, 160, 255, ${p.alpha * 0.7})`);
-        streakGrad.addColorStop(1, `rgba(0, 220, 255, ${p.alpha})`);
+        streakGrad.addColorStop(0.5, `rgba(0, 140, 255, ${p.alpha * 0.8})`);
+        streakGrad.addColorStop(0.85, `rgba(0, 220, 255, ${p.alpha})`);
+        streakGrad.addColorStop(1, `#FFFFFF`);
 
         this.ctx.strokeStyle = streakGrad;
         this.ctx.lineWidth = p.size;
@@ -191,18 +192,23 @@ class HeroAerodynamicsEngine {
         this.ctx.lineTo(p.x, currentY);
         this.ctx.stroke();
 
-        // Glowing particle head
-        this.ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha * 0.9})`;
+        // Glowing particle head with cyan aura
+        this.ctx.fillStyle = '#00F0FF';
         this.ctx.beginPath();
-        this.ctx.arc(p.x, currentY, p.size * 0.85, 0, Math.PI * 2);
+        this.ctx.arc(p.x, currentY, p.size * 1.25, 0, Math.PI * 2);
+        this.ctx.fill();
+
+        this.ctx.fillStyle = '#FFFFFF';
+        this.ctx.beginPath();
+        this.ctx.arc(p.x, currentY, p.size * 0.7, 0, Math.PI * 2);
         this.ctx.fill();
       });
 
       // Draw subtle telemetry crosshair near mouse if active
       if (this.mouse.active && this.mouse.x > 0 && this.mouse.x < this.width) {
-        this.ctx.strokeStyle = 'rgba(0, 98, 255, 0.45)';
-        this.ctx.lineWidth = 1;
-        const size = 10;
+        this.ctx.strokeStyle = 'rgba(0, 140, 255, 0.75)';
+        this.ctx.lineWidth = 1.25;
+        const size = 12;
         this.ctx.beginPath();
         this.ctx.moveTo(this.mouse.x - size, this.mouse.y);
         this.ctx.lineTo(this.mouse.x + size, this.mouse.y);
@@ -210,9 +216,9 @@ class HeroAerodynamicsEngine {
         this.ctx.lineTo(this.mouse.x, this.mouse.y + size);
         this.ctx.stroke();
 
-        this.ctx.font = '10px "Courier New", monospace';
-        this.ctx.fillStyle = 'rgba(0, 98, 255, 0.7)';
-        this.ctx.fillText(`AIRFLOW: 32.5 m/s | P: 101.3 kPa`, this.mouse.x + 14, this.mouse.y - 10);
+        this.ctx.font = '10px "JetBrains Mono", monospace';
+        this.ctx.fillStyle = '#0062FF';
+        this.ctx.fillText(`AIRFLOW: 34.2 m/s | P: 101.4 kPa [OPTIMAL]`, this.mouse.x + 16, this.mouse.y - 12);
       }
 
       this.animId = requestAnimationFrame(loop);
@@ -805,17 +811,19 @@ class GlobalAmbientEngineeringEngine {
 
   createNodes() {
     this.nodes = [];
-    const count = Math.min(50, Math.max(24, Math.floor((this.width * this.height) / 36000)));
+    const count = Math.min(65, Math.max(35, Math.floor((this.width * this.height) / 24000)));
+    const channels = ['ECU-01', 'AERO-F', 'G-LAT', 'RPM-HI', 'CAN-BUS', 'THROTTLE', 'POT-R', 'DIFF-LK', 'VOLTS'];
 
     for (let i = 0; i < count; i++) {
       this.nodes.push({
         x: Math.random() * this.width,
         y: Math.random() * this.height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        baseRadius: 1.5 + Math.random() * 1.5,
-        alpha: 0.25 + Math.random() * 0.35,
-        pulseOffset: Math.random() * Math.PI * 2
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        baseRadius: 2.8 + Math.random() * 2.2,
+        alpha: 0.45 + Math.random() * 0.45,
+        pulseOffset: Math.random() * Math.PI * 2,
+        channel: channels[i % channels.length]
       });
     }
 
@@ -826,12 +834,11 @@ class GlobalAmbientEngineeringEngine {
     if (this.animId) cancelAnimationFrame(this.animId);
 
     const render = () => {
-      this.time += 0.015;
+      this.time += 0.016;
       this.ctx.clearRect(0, 0, this.width, this.height);
 
-      // --- LAYER 1: Subtle CAD Blueprint Dot & Calibration Crosshairs ---
+      // --- LAYER 1: CAD Blueprint Dot Matrix & Calibration Crosshairs ---
       const gridSize = 64;
-      this.ctx.fillStyle = 'rgba(0, 98, 255, 0.04)';
       for (let x = 0; x < this.width; x += gridSize) {
         for (let y = 0; y < this.height; y += gridSize) {
           const dx = this.mouse.x - x;
@@ -839,23 +846,23 @@ class GlobalAmbientEngineeringEngine {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (this.mouse.active && dist < this.mouse.radius) {
-            const intensity = (1 - dist / this.mouse.radius) * 0.16;
-            this.ctx.fillStyle = `rgba(0, 98, 255, ${0.04 + intensity})`;
-            this.ctx.fillRect(x - 1, y - 1, 2.5, 2.5);
+            const intensity = (1 - dist / this.mouse.radius);
+            this.ctx.fillStyle = `rgba(0, 140, 255, ${0.14 + intensity * 0.45})`;
+            this.ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
           } else {
-            this.ctx.fillStyle = 'rgba(0, 98, 255, 0.04)';
-            this.ctx.fillRect(x - 0.5, y - 0.5, 1.5, 1.5);
+            this.ctx.fillStyle = 'rgba(0, 98, 255, 0.12)';
+            this.ctx.fillRect(x - 1, y - 1, 2, 2);
           }
         }
       }
 
-      // Major CAD calibration crosshairs every 256px
-      const majorGrid = 256;
-      this.ctx.strokeStyle = 'rgba(0, 98, 255, 0.06)';
-      this.ctx.lineWidth = 0.75;
-      for (let x = 64; x < this.width; x += majorGrid) {
-        for (let y = 64; y < this.height; y += majorGrid) {
-          const crossSize = 5;
+      // Major CAD calibration crosshairs every 192px
+      const majorGrid = 192;
+      this.ctx.strokeStyle = 'rgba(0, 98, 255, 0.22)';
+      this.ctx.lineWidth = 1.2;
+      for (let x = 48; x < this.width; x += majorGrid) {
+        for (let y = 48; y < this.height; y += majorGrid) {
+          const crossSize = 7;
           this.ctx.beginPath();
           this.ctx.moveTo(x - crossSize, y);
           this.ctx.lineTo(x + crossSize, y);
@@ -868,29 +875,48 @@ class GlobalAmbientEngineeringEngine {
       // Interactive mouse aura & telemetry coordinates
       if (this.mouse.active && this.mouse.x > 0 && this.mouse.y > 0) {
         const auraGrad = this.ctx.createRadialGradient(
-          this.mouse.x, this.mouse.y, 10,
+          this.mouse.x, this.mouse.y, 8,
           this.mouse.x, this.mouse.y, this.mouse.radius
         );
-        auraGrad.addColorStop(0, 'rgba(0, 163, 255, 0.08)');
+        auraGrad.addColorStop(0, 'rgba(0, 163, 255, 0.20)');
+        auraGrad.addColorStop(0.5, 'rgba(0, 98, 255, 0.08)');
         auraGrad.addColorStop(1, 'rgba(0, 98, 255, 0)');
         this.ctx.fillStyle = auraGrad;
         this.ctx.beginPath();
         this.ctx.arc(this.mouse.x, this.mouse.y, this.mouse.radius, 0, Math.PI * 2);
         this.ctx.fill();
 
-        this.ctx.strokeStyle = 'rgba(0, 98, 255, 0.22)';
-        this.ctx.lineWidth = 1;
+        // High-tech reticle around cursor
+        this.ctx.strokeStyle = 'rgba(0, 140, 255, 0.65)';
+        this.ctx.lineWidth = 1.25;
         this.ctx.beginPath();
-        this.ctx.arc(this.mouse.x, this.mouse.y, 8, 0, Math.PI * 2);
+        this.ctx.arc(this.mouse.x, this.mouse.y, 12, 0, Math.PI * 2);
         this.ctx.stroke();
 
-        this.ctx.font = '9px "JetBrains Mono", monospace';
-        this.ctx.fillStyle = 'rgba(0, 98, 255, 0.35)';
-        this.ctx.fillText(
-          `X:${Math.round(this.mouse.x)} Y:${Math.round(this.mouse.y)} // SAE FISAT TELEMETRY BUS`,
-          this.mouse.x + 14,
-          this.mouse.y - 10
-        );
+        this.ctx.beginPath();
+        this.ctx.arc(this.mouse.x, this.mouse.y, 2.5, 0, Math.PI * 2);
+        this.ctx.fillStyle = '#00D2FF';
+        this.ctx.fill();
+
+        // Sleek telemetry chip badge
+        const badgeText = `TELEMETRY // X:${Math.round(this.mouse.x)} Y:${Math.round(this.mouse.y)} [100Hz LIVE]`;
+        this.ctx.font = '10px "JetBrains Mono", monospace';
+        const txtWidth = this.ctx.measureText(badgeText).width;
+        
+        this.ctx.fillStyle = 'rgba(11, 25, 48, 0.88)';
+        this.ctx.strokeStyle = 'rgba(0, 210, 255, 0.55)';
+        this.ctx.lineWidth = 1;
+        this.ctx.beginPath();
+        if (this.ctx.roundRect) {
+          this.ctx.roundRect(this.mouse.x + 16, this.mouse.y - 18, txtWidth + 14, 22, 4);
+        } else {
+          this.ctx.rect(this.mouse.x + 16, this.mouse.y - 18, txtWidth + 14, 22);
+        }
+        this.ctx.fill();
+        this.ctx.stroke();
+
+        this.ctx.fillStyle = '#00D2FF';
+        this.ctx.fillText(badgeText, this.mouse.x + 23, this.mouse.y - 3);
       }
 
       // --- LAYER 2: Digital Twin Telemetry Node Network ---
@@ -899,58 +925,92 @@ class GlobalAmbientEngineeringEngine {
         n.x += n.vx;
         n.y += n.vy;
 
-        if (n.x < -10) n.x = this.width + 10;
-        if (n.x > this.width + 10) n.x = -10;
-        if (n.y < -10) n.y = this.height + 10;
-        if (n.y > this.height + 10) n.y = -10;
+        if (n.x < -15) n.x = this.width + 15;
+        if (n.x > this.width + 15) n.x = -15;
+        if (n.y < -15) n.y = this.height + 15;
+        if (n.y > this.height + 15) n.y = -15;
 
         if (this.mouse.active) {
           const mdx = n.x - this.mouse.x;
           const mdy = n.y - this.mouse.y;
           const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-          if (mdist < 140 && mdist > 1) {
-            const push = (1 - mdist / 140) * 0.8;
+          if (mdist < 160 && mdist > 1) {
+            const push = (1 - mdist / 160) * 1.2;
             n.x += (mdx / mdist) * push;
             n.y += (mdy / mdist) * push;
           }
         }
 
-        const pulse = Math.sin(this.time * 2 + n.pulseOffset) * 0.5 + 0.5;
-        const currentAlpha = n.alpha + pulse * 0.2;
+        const pulse = Math.sin(this.time * 2.5 + n.pulseOffset) * 0.5 + 0.5;
+        const currentAlpha = n.alpha * (0.8 + pulse * 0.4);
 
-        this.ctx.fillStyle = `rgba(0, 163, 255, ${currentAlpha})`;
+        // Outer soft halo
+        this.ctx.fillStyle = `rgba(0, 98, 255, ${currentAlpha * 0.28})`;
+        this.ctx.beginPath();
+        this.ctx.arc(n.x, n.y, n.baseRadius + 4, 0, Math.PI * 2);
+        this.ctx.fill();
+
+        // Node core
+        this.ctx.fillStyle = `rgba(0, 180, 255, ${currentAlpha})`;
         this.ctx.beginPath();
         this.ctx.arc(n.x, n.y, n.baseRadius, 0, Math.PI * 2);
         this.ctx.fill();
 
+        // Pinpoint highlight
+        this.ctx.fillStyle = '#FFFFFF';
+        this.ctx.beginPath();
+        this.ctx.arc(n.x, n.y, 1.2, 0, Math.PI * 2);
+        this.ctx.fill();
+
+        // Telemetry channel label on every 2nd node
+        if (i % 2 === 0) {
+          this.ctx.font = '8px "JetBrains Mono", monospace';
+          this.ctx.fillStyle = `rgba(0, 98, 255, ${0.45 + pulse * 0.25})`;
+          this.ctx.fillText(n.channel, n.x + n.baseRadius + 4, n.y + 3);
+        }
+
+        // Connect nearby nodes
         for (let j = i + 1; j < this.nodes.length; j++) {
           const n2 = this.nodes[j];
           const dx = n.x - n2.x;
           const dy = n.y - n2.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          const maxDist = 120;
+          const maxDist = 145;
 
           if (dist < maxDist) {
-            const lineAlpha = (1 - dist / maxDist) * 0.12;
-            this.ctx.strokeStyle = `rgba(0, 98, 255, ${lineAlpha})`;
-            this.ctx.lineWidth = 0.75;
+            let lineAlpha = (1 - dist / maxDist) * 0.28;
+
+            // Brighten links near cursor
+            if (this.mouse.active) {
+              const midX = (n.x + n2.x) / 2;
+              const midY = (n.y + n2.y) / 2;
+              const cdist = Math.sqrt(Math.pow(midX - this.mouse.x, 2) + Math.pow(midY - this.mouse.y, 2));
+              if (cdist < 130) {
+                lineAlpha = Math.min(0.85, lineAlpha + (1 - cdist / 130) * 0.45);
+              }
+            }
+
+            this.ctx.strokeStyle = `rgba(0, 110, 255, ${lineAlpha})`;
+            this.ctx.lineWidth = 1.25;
             this.ctx.beginPath();
             this.ctx.moveTo(n.x, n.y);
             this.ctx.lineTo(n2.x, n2.y);
             this.ctx.stroke();
 
-            if (Math.random() < 0.0004 && this.pulses.length < 8) {
+            // Spawn active CAN-bus data packets
+            if (Math.random() < 0.0025 && this.pulses.length < 14) {
               this.pulses.push({
                 x1: n.x, y1: n.y,
                 x2: n2.x, y2: n2.y,
                 progress: 0,
-                speed: 0.03 + Math.random() * 0.02
+                speed: 0.035 + Math.random() * 0.03
               });
             }
           }
         }
       }
 
+      // Draw active packet pulses
       for (let pIdx = this.pulses.length - 1; pIdx >= 0; pIdx--) {
         const p = this.pulses[pIdx];
         p.progress += p.speed;
@@ -962,27 +1022,51 @@ class GlobalAmbientEngineeringEngine {
         const px = p.x1 + (p.x2 - p.x1) * p.progress;
         const py = p.y1 + (p.y2 - p.y1) * p.progress;
 
-        this.ctx.fillStyle = 'rgba(0, 210, 255, 0.7)';
+        this.ctx.fillStyle = '#00F0FF';
         this.ctx.beginPath();
-        this.ctx.arc(px, py, 2, 0, Math.PI * 2);
+        this.ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+        this.ctx.fill();
+
+        this.ctx.fillStyle = '#FFFFFF';
+        this.ctx.beginPath();
+        this.ctx.arc(px, py, 1.5, 0, Math.PI * 2);
         this.ctx.fill();
       }
 
-      // --- LAYER 3: Minimalist Race Telemetry Waveform Ribbon (Bottom Viewport) ---
-      const ribbonY = this.height - 14;
-      this.ctx.strokeStyle = 'rgba(0, 98, 255, 0.12)';
-      this.ctx.lineWidth = 1;
+      // --- LAYER 3: Dual-Channel Race Telemetry Waveform (Bottom Viewport) ---
+      const ribbonY = this.height - 20;
+
+      // Channel 1: Cyan Throttle Waveform
+      this.ctx.strokeStyle = 'rgba(0, 210, 255, 0.70)';
+      this.ctx.lineWidth = 1.75;
       this.ctx.beginPath();
 
-      const step = 20;
+      const step = 16;
       for (let x = 0; x < this.width; x += step) {
-        const wave = Math.sin((x * 0.01) + (this.time * 2.5)) * 6;
-        const wave2 = Math.cos((x * 0.02) - (this.time * 1.5)) * 3;
+        const wave = Math.sin((x * 0.012) + (this.time * 3.2)) * 7;
+        const wave2 = Math.cos((x * 0.024) - (this.time * 2.0)) * 4;
         const y = ribbonY + wave + wave2;
         if (x === 0) this.ctx.moveTo(x, y);
         else this.ctx.lineTo(x, y);
       }
       this.ctx.stroke();
+
+      // Channel 2: Royal Blue Lateral-G Waveform
+      this.ctx.strokeStyle = 'rgba(0, 98, 255, 0.45)';
+      this.ctx.lineWidth = 1.25;
+      this.ctx.beginPath();
+      for (let x = 0; x < this.width; x += step) {
+        const wave = Math.sin((x * 0.008) - (this.time * 2.2)) * 5;
+        const y = (ribbonY + 4) + wave;
+        if (x === 0) this.ctx.moveTo(x, y);
+        else this.ctx.lineTo(x, y);
+      }
+      this.ctx.stroke();
+
+      // Telemetry Channel Watermark
+      this.ctx.font = '8px "JetBrains Mono", monospace';
+      this.ctx.fillStyle = 'rgba(0, 98, 255, 0.55)';
+      this.ctx.fillText('▲ CHASSIS TELEMETRY BUS // 120Hz MoTeC DATA STREAM', 18, this.height - 6);
 
       this.animId = requestAnimationFrame(render);
     };

@@ -2473,7 +2473,7 @@ button, input, select, textarea {
   height: 100vh;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.85;
+  opacity: 1;
   transition: opacity 0.4s ease;
 }
 
