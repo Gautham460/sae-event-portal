@@ -751,11 +751,266 @@ class TelemetryVisualizerEngine {
   }
 }
 
+// 3. GLOBAL AMBIENT CAD BLUEPRINT & TELEMETRY SENSOR NETWORK (Blends across ALL pages)
+class GlobalAmbientEngineeringEngine {
+  constructor(canvasId) {
+    this.canvas = document.getElementById(canvasId);
+    if (!this.canvas) return;
+    this.ctx = this.canvas.getContext('2d');
+    this.width = window.innerWidth;
+    this.height = window.innerHeight;
+    this.mouse = { x: -1000, y: -1000, active: false, radius: 180 };
+    this.nodes = [];
+    this.pulses = [];
+    this.animId = null;
+    this.time = 0;
+
+    this.init();
+  }
+
+  init() {
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+
+    window.addEventListener('mousemove', (e) => {
+      this.mouse.x = e.clientX;
+      this.mouse.y = e.clientY;
+      this.mouse.active = true;
+    });
+
+    window.addEventListener('mouseleave', () => {
+      this.mouse.active = false;
+      this.mouse.x = -1000;
+      this.mouse.y = -1000;
+    });
+
+    this.createNodes();
+    this.start();
+  }
+
+  resize() {
+    if (!this.canvas) return;
+    this.width = window.innerWidth;
+    this.height = window.innerHeight;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.canvas.width = this.width * dpr;
+    this.canvas.height = this.height * dpr;
+    this.canvas.style.width = this.width + 'px';
+    this.canvas.style.height = this.height + 'px';
+    this.ctx.scale(dpr, dpr);
+
+    this.createNodes();
+  }
+
+  createNodes() {
+    this.nodes = [];
+    const count = Math.min(50, Math.max(24, Math.floor((this.width * this.height) / 36000)));
+
+    for (let i = 0; i < count; i++) {
+      this.nodes.push({
+        x: Math.random() * this.width,
+        y: Math.random() * this.height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        baseRadius: 1.5 + Math.random() * 1.5,
+        alpha: 0.25 + Math.random() * 0.35,
+        pulseOffset: Math.random() * Math.PI * 2
+      });
+    }
+
+    this.pulses = [];
+  }
+
+  start() {
+    if (this.animId) cancelAnimationFrame(this.animId);
+
+    const render = () => {
+      this.time += 0.015;
+      this.ctx.clearRect(0, 0, this.width, this.height);
+
+      // --- LAYER 1: Subtle CAD Blueprint Dot & Calibration Crosshairs ---
+      const gridSize = 64;
+      this.ctx.fillStyle = 'rgba(0, 98, 255, 0.04)';
+      for (let x = 0; x < this.width; x += gridSize) {
+        for (let y = 0; y < this.height; y += gridSize) {
+          const dx = this.mouse.x - x;
+          const dy = this.mouse.y - y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (this.mouse.active && dist < this.mouse.radius) {
+            const intensity = (1 - dist / this.mouse.radius) * 0.16;
+            this.ctx.fillStyle = `rgba(0, 98, 255, ${0.04 + intensity})`;
+            this.ctx.fillRect(x - 1, y - 1, 2.5, 2.5);
+          } else {
+            this.ctx.fillStyle = 'rgba(0, 98, 255, 0.04)';
+            this.ctx.fillRect(x - 0.5, y - 0.5, 1.5, 1.5);
+          }
+        }
+      }
+
+      // Major CAD calibration crosshairs every 256px
+      const majorGrid = 256;
+      this.ctx.strokeStyle = 'rgba(0, 98, 255, 0.06)';
+      this.ctx.lineWidth = 0.75;
+      for (let x = 64; x < this.width; x += majorGrid) {
+        for (let y = 64; y < this.height; y += majorGrid) {
+          const crossSize = 5;
+          this.ctx.beginPath();
+          this.ctx.moveTo(x - crossSize, y);
+          this.ctx.lineTo(x + crossSize, y);
+          this.ctx.moveTo(x, y - crossSize);
+          this.ctx.lineTo(x, y + crossSize);
+          this.ctx.stroke();
+        }
+      }
+
+      // Interactive mouse aura & telemetry coordinates
+      if (this.mouse.active && this.mouse.x > 0 && this.mouse.y > 0) {
+        const auraGrad = this.ctx.createRadialGradient(
+          this.mouse.x, this.mouse.y, 10,
+          this.mouse.x, this.mouse.y, this.mouse.radius
+        );
+        auraGrad.addColorStop(0, 'rgba(0, 163, 255, 0.08)');
+        auraGrad.addColorStop(1, 'rgba(0, 98, 255, 0)');
+        this.ctx.fillStyle = auraGrad;
+        this.ctx.beginPath();
+        this.ctx.arc(this.mouse.x, this.mouse.y, this.mouse.radius, 0, Math.PI * 2);
+        this.ctx.fill();
+
+        this.ctx.strokeStyle = 'rgba(0, 98, 255, 0.22)';
+        this.ctx.lineWidth = 1;
+        this.ctx.beginPath();
+        this.ctx.arc(this.mouse.x, this.mouse.y, 8, 0, Math.PI * 2);
+        this.ctx.stroke();
+
+        this.ctx.font = '9px "JetBrains Mono", monospace';
+        this.ctx.fillStyle = 'rgba(0, 98, 255, 0.35)';
+        this.ctx.fillText(
+          `X:${Math.round(this.mouse.x)} Y:${Math.round(this.mouse.y)} // SAE FISAT TELEMETRY BUS`,
+          this.mouse.x + 14,
+          this.mouse.y - 10
+        );
+      }
+
+      // --- LAYER 2: Digital Twin Telemetry Node Network ---
+      for (let i = 0; i < this.nodes.length; i++) {
+        const n = this.nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+
+        if (n.x < -10) n.x = this.width + 10;
+        if (n.x > this.width + 10) n.x = -10;
+        if (n.y < -10) n.y = this.height + 10;
+        if (n.y > this.height + 10) n.y = -10;
+
+        if (this.mouse.active) {
+          const mdx = n.x - this.mouse.x;
+          const mdy = n.y - this.mouse.y;
+          const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+          if (mdist < 140 && mdist > 1) {
+            const push = (1 - mdist / 140) * 0.8;
+            n.x += (mdx / mdist) * push;
+            n.y += (mdy / mdist) * push;
+          }
+        }
+
+        const pulse = Math.sin(this.time * 2 + n.pulseOffset) * 0.5 + 0.5;
+        const currentAlpha = n.alpha + pulse * 0.2;
+
+        this.ctx.fillStyle = `rgba(0, 163, 255, ${currentAlpha})`;
+        this.ctx.beginPath();
+        this.ctx.arc(n.x, n.y, n.baseRadius, 0, Math.PI * 2);
+        this.ctx.fill();
+
+        for (let j = i + 1; j < this.nodes.length; j++) {
+          const n2 = this.nodes[j];
+          const dx = n.x - n2.x;
+          const dy = n.y - n2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const maxDist = 120;
+
+          if (dist < maxDist) {
+            const lineAlpha = (1 - dist / maxDist) * 0.12;
+            this.ctx.strokeStyle = `rgba(0, 98, 255, ${lineAlpha})`;
+            this.ctx.lineWidth = 0.75;
+            this.ctx.beginPath();
+            this.ctx.moveTo(n.x, n.y);
+            this.ctx.lineTo(n2.x, n2.y);
+            this.ctx.stroke();
+
+            if (Math.random() < 0.0004 && this.pulses.length < 8) {
+              this.pulses.push({
+                x1: n.x, y1: n.y,
+                x2: n2.x, y2: n2.y,
+                progress: 0,
+                speed: 0.03 + Math.random() * 0.02
+              });
+            }
+          }
+        }
+      }
+
+      for (let pIdx = this.pulses.length - 1; pIdx >= 0; pIdx--) {
+        const p = this.pulses[pIdx];
+        p.progress += p.speed;
+        if (p.progress >= 1) {
+          this.pulses.splice(pIdx, 1);
+          continue;
+        }
+
+        const px = p.x1 + (p.x2 - p.x1) * p.progress;
+        const py = p.y1 + (p.y2 - p.y1) * p.progress;
+
+        this.ctx.fillStyle = 'rgba(0, 210, 255, 0.7)';
+        this.ctx.beginPath();
+        this.ctx.arc(px, py, 2, 0, Math.PI * 2);
+        this.ctx.fill();
+      }
+
+      // --- LAYER 3: Minimalist Race Telemetry Waveform Ribbon (Bottom Viewport) ---
+      const ribbonY = this.height - 14;
+      this.ctx.strokeStyle = 'rgba(0, 98, 255, 0.12)';
+      this.ctx.lineWidth = 1;
+      this.ctx.beginPath();
+
+      const step = 20;
+      for (let x = 0; x < this.width; x += step) {
+        const wave = Math.sin((x * 0.01) + (this.time * 2.5)) * 6;
+        const wave2 = Math.cos((x * 0.02) - (this.time * 1.5)) * 3;
+        const y = ribbonY + wave + wave2;
+        if (x === 0) this.ctx.moveTo(x, y);
+        else this.ctx.lineTo(x, y);
+      }
+      this.ctx.stroke();
+
+      this.animId = requestAnimationFrame(render);
+    };
+
+    render();
+  }
+
+  stop() {
+    if (this.animId) cancelAnimationFrame(this.animId);
+  }
+}
+
 // Global visualizer instances
 let heroAerodynamics = null;
 let telemetryVisualizer = null;
+let globalAmbientVisualizer = null;
 
 function initAerodynamicsVisualizer() {
+  // Global ambient engineering canvas (active across ALL views)
+  if (document.getElementById('global-ambient-canvas')) {
+    if (!globalAmbientVisualizer) {
+      globalAmbientVisualizer = new GlobalAmbientEngineeringEngine('global-ambient-canvas');
+      window.globalAmbientVisualizer = globalAmbientVisualizer;
+    } else {
+      globalAmbientVisualizer.resize();
+    }
+  }
+
   if (document.getElementById('hero-aerodynamics-canvas')) {
     if (!heroAerodynamics) {
       heroAerodynamics = new HeroAerodynamicsEngine('hero-aerodynamics-canvas');

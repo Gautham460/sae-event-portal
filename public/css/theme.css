@@ -2462,5 +2462,33 @@ button, input, select, textarea {
   color: var(--text-muted);
 }
 
+/* ==========================================================================
+   GLOBAL AMBIENT CAD BLUEPRINT & TELEMETRY CANVAS (BLENDS ACROSS ALL PAGES)
+   ========================================================================== */
+.global-ambient-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+  transition: opacity 0.4s ease;
+}
+
+/* Ensure containers, views, and header sit above the ambient canvas */
+.site-header,
+#app-container,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.modal-overlay {
+  z-index: 1000;
+}
+
+
 
 
