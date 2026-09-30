@@ -374,37 +374,52 @@ async function loadTeams() {
             <div class="team-specs-table">
               <div class="spec-row">
                 <span class="spec-key">Vehicle</span>
-                <span class="spec-val">${t.vehicle_type}</span>
+                <span class="spec-val" style="font-weight:700; color:var(--navy-dark);">${t.vehicle_type}</span>
               </div>
               <div class="spec-row">
                 <span class="spec-key">Competition</span>
-                <span class="spec-val">${t.competition}</span>
+                <span class="spec-val" style="font-weight:700;">${t.competition}</span>
               </div>
               <div class="spec-row">
                 <span class="spec-key">Competition Dates</span>
-                <span class="spec-val highlight">${t.month}</span>
+                <span class="spec-val highlight" style="font-weight:800; text-transform:uppercase;">${t.month}</span>
               </div>
               <div class="spec-row">
                 <span class="spec-key">Team Lead</span>
-                <span class="spec-val" style="font-family:var(--font-main); font-size:0.8rem;">${t.lead_name} (${t.lead_contact})</span>
+                <span class="spec-val" style="font-family:var(--font-main); font-size:0.85rem;">
+                  <strong style="color:var(--navy-dark); display:block; font-size:0.95rem;">${t.lead_name}</strong>
+                  <a href="mailto:${t.lead_contact}" style="color:var(--blue-primary); text-decoration:none; font-weight:600; display:inline-flex; align-items:center; gap:0.35rem; margin-top:0.25rem;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                    ${t.lead_contact}
+                  </a>
+                </span>
               </div>
             </div>
 
             <div class="team-footer-actions">
               <div class="social-links">
-                <a href="${t.socials?.instagram || '#'}" target="_blank" class="social-btn" title="Instagram">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <a href="${t.socials?.instagram || 'https://www.instagram.com'}" target="_blank" rel="noopener noreferrer" class="social-btn instagram-btn" title="Open Instagram Profile: @${t.socials?.insta_handle || t.name}">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                     <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
                   </svg>
+                  <span>@${t.socials?.insta_handle || 'Instagram'}</span>
                 </a>
-                <a href="${t.socials?.linkedin || '#'}" target="_blank" class="social-btn" title="LinkedIn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <a href="${t.socials?.linkedin || 'https://www.linkedin.com'}" target="_blank" rel="noopener noreferrer" class="social-btn linkedin-btn" title="Open LinkedIn Profile: ${t.socials?.linkedin_name || t.name}">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                     <rect width="4" height="12" x="2" y="9"></rect>
                     <circle cx="4" cy="4" r="2"></circle>
                   </svg>
+                  <span>LinkedIn</span>
+                </a>
+                <a href="mailto:${t.lead_contact}" class="social-btn email-btn" title="Email Team Lead: ${t.lead_contact}">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                  <span>Email</span>
                 </a>
               </div>
 
@@ -424,32 +439,14 @@ async function loadTeams() {
 // Load Schedule Timeline
 async function loadSchedule() {
   const container = document.getElementById('schedule-timeline');
-  if (!container) return;
-
-  container.innerHTML = '<div style="text-align:center; padding:3rem; color:var(--text-muted);">Loading track agenda...</div>';
+  if (!container) return; // Schedule view displays static Competition Timeline table
 
   try {
     const res = await API.getSchedule();
     const items = res.data;
-
-    container.innerHTML = items.map(item => `
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-header">
-            <span class="timeline-day">${item.day}</span>
-            <span class="timeline-time">${item.time_slot}</span>
-          </div>
-          <h4 class="timeline-title">${item.activity_title}</h4>
-          <div class="timeline-meta">
-            <span>📍 ${item.location}</span>
-            <span>👤 Lead: <strong>${item.speaker_host}</strong></span>
-          </div>
-        </div>
-      </div>
-    `).join('');
+    if (!items || !items.length) return;
   } catch (err) {
-    container.innerHTML = `<div style="text-align:center; padding:3rem; color:#EF4444;">Error loading schedule: ${err.message}</div>`;
+    console.warn('Schedule sync notice:', err.message);
   }
 }
 

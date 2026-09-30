@@ -12,294 +12,321 @@ if (!fs.existsSync(DATA_DIR)) {
 const SEED_DATA = {
   "teams": [
     {
-      "id": "corsa",
-      "name": "FRC Corsa",
-      "vehicle_type": "Go-Kart",
-      "category_badge": "Go-Kart",
-      "competition": "FMAE & MMS (Mega Motorsports Series)",
-      "month": "October 4-7 & Oct 31 - Nov 4",
-      "color_accent": "#0062FF",
-      "tagline": "Precision-tuned karts engineered for maximum apex speed.",
-      "description": "FRC Corsa is FISAT's dedicated sprint go-kart division. Focused on lightweight chassis dynamics, high-RPM gearing, and laser-accurate telemetry for national tarmac circuits.",
-      "banner_url": "/images/events/event-corsa.jpeg",
-      "image_url": "/images/teams/team-corsa.jpeg",
-      "specs": {
-        "engine": "125cc 2-Stroke Tuned",
-        "top_speed": "115 km/h",
-        "chassis": "Chromoly 4130 Spaceframe",
-        "weight": "84 kg (dry)",
-        "tires": "Vega Slick Competition Compounds"
-      },
-      "lead_name": "Beno Shinu Baby",
-      "lead_contact": "benoshinubaby19@gmail.com",
-      "members_count": 30,
-      "achievements": [
-        "Best Acceleration Award - MMS 2025",
-        "Top 5 Overall - National Karting Championship",
-        "Best Engineering Design Trophy"
-      ],
-      "socials": {
-        "instagram": "https://instagram.com",
-        "linkedin": "https://linkedin.com"
-      }
+        "id": "corsa",
+        "name": "FRC Corsa",
+        "vehicle_type": "GOKART",
+        "category_badge": "Go-Kart",
+        "competition": "FMAE & MMS",
+        "month": "OCTOBER",
+        "color_accent": "#DC2626",
+        "timeline_color": "#DC2626",
+        "tagline": "Precision-tuned sprint go-kart division engineered for maximum apex speed.",
+        "description": "FRC Corsa is FISAT's dedicated sprint go-kart division. Focused on lightweight chassis dynamics, high-RPM gearing, and laser-accurate telemetry for national tarmac circuits.",
+        "banner_url": "/images/events/event-corsa.jpeg",
+        "image_url": "/images/teams/team-corsa.jpeg",
+        "specs": {
+            "engine": "125cc 2-Stroke Tuned",
+            "top_speed": "115 km/h",
+            "chassis": "Chromoly 4130 Spaceframe",
+            "weight": "84 kg (dry)",
+            "tires": "Vega Slick Competition Compounds"
+        },
+        "lead_name": "Beno Shinu Baby",
+        "lead_contact": "benoshinubaby19@gmail.com",
+        "members_count": 30,
+        "achievements": [
+            "Best Acceleration Award - MMS 2025",
+            "Top 5 Overall - National Karting Championship",
+            "Best Engineering Design Trophy"
+        ],
+        "socials": {
+            "instagram": "https://www.instagram.com/frc_corsa/",
+            "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20CORSA",
+            "insta_handle": "frc_corsa",
+            "linkedin_name": "FRC CORSA"
+        }
     },
     {
-      "id": "forza",
-      "name": "FRC Forza",
-      "vehicle_type": "BAJA SAE",
-      "category_badge": "BAJA SAE",
-      "competition": "SAE BAJA INDIA & International BAJA",
-      "month": "Jan 5-10",
-      "color_accent": "#0284C7",
-      "tagline": "Purpose-built all-terrain beast that conquers rock crawls, dunes, and 4-hour endurance tracks.",
-      "description": "FRC Forza designs, fabricates, and races rugged single-seat ATVs engineered to survive extreme off-road punishment. Features custom locked diffs, high-travel double wishbones, and hardened roll-cages.",
-      "banner_url": "/images/events/event-forza.jpeg",
-      "image_url": "/images/teams/team-forza.jpeg",
-      "specs": {
-        "engine": "Briggs & Stratton 10HP Vanguard",
-        "suspension": "Custom Fox Podium Double Wishbone (10\" travel)",
-        "chassis": "Continuous Seamless Tubing FIA-Spec",
-        "transmission": "Custom CVT with Gaged Tuned Flyweights",
-        "curb_weight": "162 kg"
-      },
-      "lead_name": "Edwin Babu",
-      "lead_contact": "edwinbabu2205@gmail.com",
-      "members_count": 30,
-      "achievements": [
-        "Rank 4 Endurance Race - BAJA SAE India 2025",
-        "1st Place Rock Crawl & Hill Climb Challenge",
-        "Safest Vehicle Award - Pithampur Proving Grounds"
-      ],
-      "socials": {
-        "instagram": "https://instagram.com",
-        "linkedin": "https://linkedin.com"
-      }
+        "id": "forza",
+        "name": "FRC Forza",
+        "vehicle_type": "BAJA",
+        "category_badge": "BAJA SAE",
+        "competition": "SAE BAJA",
+        "month": "FEBRUARY",
+        "color_accent": "#1D4ED8",
+        "timeline_color": "#1D4ED8",
+        "tagline": "Purpose-built all-terrain beast that conquers rock crawls, dunes, and 4-hour endurance tracks.",
+        "description": "FRC Forza designs, fabricates, and races rugged single-seat ATVs engineered to survive extreme off-road punishment. Features custom locked diffs, high-travel double wishbones, and hardened roll-cages.",
+        "banner_url": "/images/events/event-forza.jpeg",
+        "image_url": "/images/teams/team-forza.jpeg",
+        "specs": {
+            "engine": "Briggs & Stratton 10HP Vanguard",
+            "suspension": "Custom Fox Podium Double Wishbone (10-inch travel)",
+            "chassis": "Continuous Seamless Tubing FIA-Spec",
+            "transmission": "Custom CVT with Gaged Tuned Flyweights",
+            "curb_weight": "162 kg"
+        },
+        "lead_name": "Edwin Babu",
+        "lead_contact": "edwinbabu2205@gmail.com",
+        "members_count": 30,
+        "achievements": [
+            "Rank 4 Endurance Race - BAJA SAE India 2025",
+            "1st Place Rock Crawl & Hill Climb Challenge",
+            "Safest Vehicle Award - Pithampur Proving Grounds"
+        ],
+        "socials": {
+            "instagram": "https://www.instagram.com/frc_forza/",
+            "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20FORZA",
+            "insta_handle": "frc_forza",
+            "linkedin_name": "FRC FORZA"
+        }
     },
     {
-      "id": "redline",
-      "name": "FRC Redline",
-      "vehicle_type": "MotoGP Prototype",
-      "category_badge": "MotoGP",
-      "competition": "FMAE National Moto Student Championship",
-      "month": "Oct 31 - Nov 4",
-      "color_accent": "#0284C7",
-      "tagline": "Two-wheeled supersport prototype engineered from the ground up for high-angle lean angles.",
-      "description": "Redline pioneers university-level motorcycle engineering. Complete aerodynamic fairings, custom trellis chassis, and rider telemetry dialled in from computer telemetry.",
-      "banner_url": "/images/events/event-redline.jpeg",
-      "image_url": "/images/teams/team-redline.jpeg",
-      "specs": {
-        "powertrain": "250cc DOHC Liquid Cooled",
-        "chassis": "Trellis Chromium Molybdenum",
-        "lean_angle": "58 degrees capability",
-        "electronics": "Custom CAN-bus with Quickshifter",
-        "weight": "102 kg"
-      },
-      "lead_name": "Toms Pattara",
-      "lead_contact": "pattaratoms@gmail.com",
-      "members_count": 33,
-      "achievements": [
-        "Pole Position - FMAE Moto Qualifying 2025",
-        "Best Aerodynamic Package Innovation",
-        "Fastest Lap Award - Kari Motor Speedway"
-      ],
-      "socials": {
-        "instagram": "https://instagram.com",
-        "linkedin": "https://linkedin.com"
-      }
+        "id": "redline",
+        "name": "FRC Redline",
+        "vehicle_type": "MOTOGP",
+        "category_badge": "MotoGP",
+        "competition": "FMAE",
+        "month": "OCTOBER",
+        "color_accent": "#B91C1C",
+        "timeline_color": "#B91C1C",
+        "tagline": "Two-wheeled supersport prototype engineered from the ground up for high-angle lean angles.",
+        "description": "Redline pioneers university-level motorcycle engineering. Complete aerodynamic fairings, custom trellis chassis, and rider telemetry dialled in from computer telemetry.",
+        "banner_url": "/images/events/event-redline.jpeg",
+        "image_url": "/images/teams/team-redline.jpeg",
+        "specs": {
+            "powertrain": "250cc DOHC Liquid Cooled",
+            "chassis": "Trellis Chromium Molybdenum",
+            "lean_angle": "58 degrees capability",
+            "electronics": "Custom CAN-bus with Quickshifter",
+            "weight": "102 kg"
+        },
+        "lead_name": "Toms Pattara",
+        "lead_contact": "pattaratoms@gmail.com",
+        "members_count": 33,
+        "achievements": [
+            "Pole Position - FMAE Moto Qualifying 2025",
+            "Best Aerodynamic Package Innovation",
+            "Fastest Lap Award - Kari Motor Speedway"
+        ],
+        "socials": {
+            "instagram": "https://www.instagram.com/frc.redline/",
+            "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20REDLINE",
+            "insta_handle": "frc.redline",
+            "linkedin_name": "FRC REDLINE"
+        }
     },
     {
-      "id": "zeon",
-      "name": "FRC Zeon",
-      "vehicle_type": "E-Scooter",
-      "category_badge": "E-Scooter",
-      "competition": "ETWDC (Electric Two-Wheeler Design Competition)",
-      "month": "Jan",
-      "color_accent": "#0EA5E9",
-      "tagline": "Clean electric mobility engineered for next-generation urban transit.",
-      "description": "FRC Zeon focuses on electrified micro-mobility. The team crafts custom modular lithium battery packs, in-house CAN Battery Management Systems (BMS), and regenerative braking controllers.",
-      "banner_url": "/images/events/event-zeon.jpeg",
-      "image_url": "/images/teams/team-zeon.jpeg",
-      "specs": {
-        "motor": "4.5 kW Mid-Drive PMSM",
-        "battery_pack": "72V 45Ah NMC Smart Thermal Pack",
-        "range": "120 km per charge",
-        "acceleration": "0-50 km/h in 3.4 seconds",
-        "bms": "Custom IoT-enabled Telemetry Controller"
-      },
-      "lead_name": "Nihal Kp",
-      "lead_contact": "nihalkp005@gmail.com",
-      "members_count": 10,
-      "achievements": [
-        "1st Place Overall - ETWDC National 2025",
-        "Best Battery Thermal Management Innovation",
-        "Clean Tech Student Patent Award"
-      ],
-      "socials": {
-        "instagram": "https://instagram.com",
-        "linkedin": "https://linkedin.com"
-      }
+        "id": "zeon",
+        "name": "FRC Zeon",
+        "vehicle_type": "E SCOOTER",
+        "category_badge": "E-Scooter",
+        "competition": "ETWDC",
+        "month": "JANUARY",
+        "color_accent": "#0D9488",
+        "timeline_color": "#0D9488",
+        "tagline": "Clean electric mobility engineered for next-generation urban transit.",
+        "description": "FRC Zeon focuses on electrified micro-mobility. The team crafts custom modular lithium battery packs, in-house CAN Battery Management Systems (BMS), and regenerative braking controllers.",
+        "banner_url": "/images/events/event-zeon.jpeg",
+        "image_url": "/images/teams/team-zeon.jpeg",
+        "specs": {
+            "motor": "4.5 kW Mid-Drive PMSM",
+            "battery_pack": "72V 45Ah NMC Smart Thermal Pack",
+            "range": "120 km per charge",
+            "acceleration": "0-50 km/h in 3.4 seconds",
+            "bms": "Custom IoT-enabled Telemetry Controller"
+        },
+        "lead_name": "Nihal Kp",
+        "lead_contact": "nihalkp005@gmail.com",
+        "members_count": 10,
+        "achievements": [
+            "1st Place Overall - ETWDC National 2025",
+            "Best Battery Thermal Management Innovation",
+            "Clean Tech Student Patent Award"
+        ],
+        "socials": {
+            "instagram": "https://www.instagram.com/frc.zeon/",
+            "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20ZEON",
+            "insta_handle": "frc.zeon",
+            "linkedin_name": "FRC ZEON"
+        }
     },
     {
-      "id": "kaizen",
-      "name": "FRC Kaizen",
-      "vehicle_type": "Formula Student (F1)",
-      "category_badge": "Formula Student",
-      "competition": "Imperial & Formula Bharat",
-      "month": "Jan 19-24",
-      "color_accent": "#38BDF8",
-      "tagline": "Formula-style open-wheel single seater engineered for peak aerodynamic downforce.",
-      "description": "Kaizen represents the pinnacle of collegiate motorsport engineering at FISAT. Incorporating carbon-fiber aerofoils, undertray venturis, pushrod suspensions, and real-time motec engine management.",
-      "banner_url": "/images/events/event-kaizen.jpeg",
-      "image_url": "/images/teams/team-kaizen.jpeg",
-      "specs": {
-        "engine": "KTM Duke 390 Balanced & Ported",
-        "aero_package": "Carbon Fiber Front & Rear Multi-element Wings",
-        "downforce": "85 kg @ 80 km/h",
-        "acceleration_0_100": "3.8 seconds",
-        "suspension": "Double Wishbone with Push-rod Dampers"
-      },
-      "lead_name": "Pradhamesh Prasad Pillai",
-      "lead_contact": "pradhameshprasad@gmail.com",
-      "members_count": 35,
-      "achievements": [
-        "Best Cost & Manufacturing Report - Formula Bharat",
-        "3rd Place Skidpad & Dynamic Autocross",
-        "Spirit of Formula Student Trophy"
-      ],
-      "socials": {
-        "instagram": "https://instagram.com",
-        "linkedin": "https://linkedin.com"
-      }
+        "id": "kaizen",
+        "name": "FRC Kaizen",
+        "vehicle_type": "F1",
+        "category_badge": "Formula Student",
+        "competition": "IMPERIAL & FORMULA BHARATH",
+        "month": "NOVEMBER & JANUARY",
+        "color_accent": "#D97706",
+        "timeline_color": "#D97706",
+        "tagline": "Formula-style open-wheel single seater engineered for peak aerodynamic downforce.",
+        "description": "Kaizen represents the pinnacle of collegiate motorsport engineering at FISAT. Incorporating carbon-fiber aerofoils, undertray venturis, pushrod suspensions, and real-time motec engine management.",
+        "banner_url": "/images/events/event-kaizen.jpeg",
+        "image_url": "/images/teams/team-kaizen.jpeg",
+        "specs": {
+            "engine": "KTM Duke 390 Balanced & Ported",
+            "aero_package": "Carbon Fiber Front & Rear Multi-element Wings",
+            "downforce": "85 kg @ 80 km/h",
+            "acceleration_0_100": "3.8 seconds",
+            "suspension": "Double Wishbone with Push-rod Dampers"
+        },
+        "lead_name": "Pradhamesh Prasad Pillai",
+        "lead_contact": "pradhameshprasad@gmail.com",
+        "members_count": 35,
+        "achievements": [
+            "Best Cost & Manufacturing Report - Formula Bharat",
+            "3rd Place Skidpad & Dynamic Autocross",
+            "Spirit of Formula Student Trophy"
+        ],
+        "socials": {
+            "instagram": "https://www.instagram.com/frc_kaizen/",
+            "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20KAIZEN",
+            "insta_handle": "frc_kaizen",
+            "linkedin_name": "FRC KAIZEN"
+        }
     },
     {
-      "id": "stellar",
-      "name": "FRC Stellar",
-      "vehicle_type": "Autonomous Drone",
-      "category_badge": "Drone / UAV",
-      "competition": "ADDC (Autonomous Drone Development Challenge)",
-      "month": "Oct 16-17",
-      "color_accent": "#2563EB",
-      "tagline": "Autonomous aerial platform equipped with AI perception, obstacle avoidance, and precision navigation.",
-      "description": "FRC Stellar designs multi-rotor and VTOL aerial platforms. Harnessing ROS2, Jetson edge AI computing, stereo vision depth mapping, and precision payload dropping systems.",
-      "banner_url": "/images/events/event-stellar.jpeg",
-      "image_url": "/images/teams/team-stellar.jpeg",
-      "specs": {
-        "airframe": "Toray T700 Carbon Fiber Hexacopter",
-        "compute": "NVIDIA Jetson Orin Nano + Pixhawk 6X",
-        "perception": "Stereolabs ZED 2i Stereo Vision + LiDAR",
-        "endurance": "38 minutes hover",
-        "payload_capacity": "3.5 kg payload release"
-      },
-      "lead_name": "Aaliya M A",
-      "lead_contact": "aaliyakabeer05@gmail.com",
-      "members_count": 10,
-      "achievements": [
-        "1st Place Autonomous Navigation - ADDC 2025",
-        "Best Computer Vision Algorithm Implementation",
-        "Fastest Target Recognition Award"
-      ],
-      "socials": {
-        "instagram": "https://instagram.com",
-        "linkedin": "https://linkedin.com"
-      }
+        "id": "stellar",
+        "name": "FRC Stellar",
+        "vehicle_type": "DRONE",
+        "category_badge": "Drone / UAV",
+        "competition": "ADDC (AUTONOMOUS DRONE DEVELOPMENT CHALLENGE)",
+        "month": "SEPTEMBER",
+        "color_accent": "#7C3AED",
+        "timeline_color": "#7C3AED",
+        "tagline": "Autonomous aerial platform equipped with AI perception, obstacle avoidance, and precision navigation.",
+        "description": "FRC Stellar designs multi-rotor and VTOL aerial platforms. Harnessing ROS2, Jetson edge AI computing, stereo vision depth mapping, and precision payload dropping systems.",
+        "banner_url": "/images/events/event-stellar.jpeg",
+        "image_url": "/images/teams/team-stellar.jpeg",
+        "specs": {
+            "airframe": "Toray T700 Carbon Fiber Hexacopter",
+            "compute": "NVIDIA Jetson Orin Nano + Pixhawk 6X",
+            "perception": "Stereolabs ZED 2i Stereo Vision + LiDAR",
+            "endurance": "38 minutes hover",
+            "payload_capacity": "3.5 kg payload release"
+        },
+        "lead_name": "Aaliya M A",
+        "lead_contact": "aaliyakabeer05@gmail.com",
+        "members_count": 10,
+        "achievements": [
+            "1st Place Autonomous Navigation - ADDC 2025",
+            "Best Computer Vision Algorithm Implementation",
+            "Fastest Target Recognition Award"
+        ],
+        "socials": {
+            "instagram": "https://www.instagram.com/frc_stellar/",
+            "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20STELLAR",
+            "insta_handle": "frc_stellar",
+            "linkedin_name": "STELLAR"
+        }
     },
     {
-      "id": "falcon",
-      "name": "FRC Falcon",
-      "vehicle_type": "Fixed-Wing Flight Platform",
-      "category_badge": "Aerospace",
-      "competition": "DDC (Drone Development Challenge - Long Range)",
-      "month": "February",
-      "color_accent": "#1D4ED8",
-      "tagline": "Fixed-wing long-endurance aircraft tailored for aero-modelling and heavy payload air-drops.",
-      "description": "Falcon develops high-aspect ratio fixed-wing UAVs. With balsa-carbon hybrid spars, laminar flow airfoils, long-range telemetry links, and aerodynamic wind-tunnel validation.",
-      "banner_url": "/images/events/event-falcon.jpeg",
-      "image_url": "/images/teams/team-falcon.jpeg",
-      "specs": {
-        "wingspan": "2.4 meters",
-        "mtow": "6.5 kg Max Takeoff Weight",
-        "glide_ratio": "14:1",
-        "range": "25 km operational radius",
-        "propulsion": "High Torque Sunnysky Brushless Motor"
-      },
-      "lead_name": "Division Lead (To Be Decided)",
-      "lead_contact": "saefisat@gmail.com",
-      "members_count": 8,
-      "achievements": [
-        "Payload Fraction Champion - DDC 2025",
-        "Aero Design Excellence First Runner-Up",
-        "Longest Sustained Flight Record"
-      ],
-      "socials": {
-        "instagram": "https://instagram.com",
-        "linkedin": "https://linkedin.com"
-      }
+        "id": "falcon",
+        "name": "FRC Falcon",
+        "vehicle_type": "FLIGHT",
+        "category_badge": "Aerospace",
+        "competition": "DDC (DRONE DEVELOPMENT CHALLENGE)",
+        "month": "OCTOBER",
+        "color_accent": "#EA580C",
+        "timeline_color": "#EA580C",
+        "tagline": "Fixed-wing long-endurance aircraft tailored for aero-modelling and heavy payload air-drops.",
+        "description": "Falcon develops high-aspect ratio fixed-wing UAVs. With balsa-carbon hybrid spars, laminar flow airfoils, long-range telemetry links, and aerodynamic wind-tunnel validation.",
+        "banner_url": "/images/events/event-falcon.jpeg",
+        "image_url": "/images/teams/team-falcon.jpeg",
+        "specs": {
+            "wingspan": "2.4 meters",
+            "mtow": "6.5 kg Max Takeoff Weight",
+            "glide_ratio": "14:1",
+            "range": "25 km operational radius",
+            "propulsion": "High Torque Sunnysky Brushless Motor"
+        },
+        "lead_name": "Division Lead (To Be Decided)",
+        "lead_contact": "saefisat@gmail.com",
+        "members_count": 8,
+        "achievements": [
+            "Payload Fraction Champion - DDC 2025",
+            "Aero Design Excellence First Runner-Up",
+            "Longest Sustained Flight Record"
+        ],
+        "socials": {
+            "instagram": "https://www.instagram.com/sae_fisat/",
+            "linkedin": "https://www.linkedin.com/company/sae-fisat",
+            "insta_handle": "sae_fisat",
+            "linkedin_name": "SAE FISAT"
+        }
     },
     {
-      "id": "ionix",
-      "name": "FRC Ionix",
-      "vehicle_type": "Electric Go-Kart",
-      "category_badge": "EV Kart",
-      "competition": "GKDC (Go-Kart Design Championship - EV Category)",
-      "month": "Feb 17-21",
-      "color_accent": "#0062FF",
-      "tagline": "Instant electric torque, regenerative braking, and track-dominating power-to-weight ratio.",
-      "description": "FRC Ionix pushes university electric karting to the limit. Featuring high-discharge lithium packs, liquid-cooled BLDC motors, and custom lightweight magnesium hubs.",
-      "banner_url": "/images/events/event-ionix.jpeg",
-      "image_url": "/images/teams/team-ionix.jpeg",
-      "specs": {
-        "motor": "12 kW Liquid-Cooled Brushless Motor",
-        "torque": "78 Nm instantaneous torque",
-        "battery": "48V 60Ah High Discharge Pouch Cells",
-        "top_speed": "105 km/h",
-        "telemetry": "Live Cloud Dashboard & Lap Time Tracking"
-      },
-      "lead_name": "NIVED SUNIL N",
-      "lead_contact": "nnivedsunilp@gmail.com",
-      "members_count": 33,
-      "achievements": [
-        "National Champion GKDC Electric 2025",
-        "Best Powertrain Innovation Award",
-        "Fastest Autocross Lap Trophy"
-      ],
-      "socials": {
-        "instagram": "https://instagram.com",
-        "linkedin": "https://linkedin.com"
-      }
+        "id": "ionix",
+        "name": "FRC Ionix",
+        "vehicle_type": "GOKART",
+        "category_badge": "EV Kart",
+        "competition": "GKDC",
+        "month": "FEBRUARY",
+        "color_accent": "#1E3A8A",
+        "timeline_color": "#1E3A8A",
+        "tagline": "Instant electric torque, regenerative braking, and track-dominating power-to-weight ratio.",
+        "description": "FRC Ionix pushes university electric karting to the limit. Featuring high-discharge lithium packs, liquid-cooled BLDC motors, and custom lightweight magnesium hubs.",
+        "banner_url": "/images/events/event-ionix.jpeg",
+        "image_url": "/images/teams/team-ionix.jpeg",
+        "specs": {
+            "motor": "12 kW Liquid-Cooled Brushless Motor",
+            "torque": "78 Nm instantaneous torque",
+            "battery": "48V 60Ah High Discharge Pouch Cells",
+            "top_speed": "105 km/h",
+            "telemetry": "Live Cloud Dashboard & Lap Time Tracking"
+        },
+        "lead_name": "NIVED SUNIL N",
+        "lead_contact": "nnivedsunilp@gmail.com",
+        "members_count": 33,
+        "achievements": [
+            "National Champion GKDC Electric 2025",
+            "Best Powertrain Innovation Award",
+            "Fastest Autocross Lap Trophy"
+        ],
+        "socials": {
+            "instagram": "https://www.instagram.com/frc.ionix/",
+            "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20IONIX",
+            "insta_handle": "frc.ionix",
+            "linkedin_name": "FRC IONIX"
+        }
     },
     {
-      "id": "vortex",
-      "name": "FRC Vortex",
-      "vehicle_type": "Monocoque Bicycle",
-      "category_badge": "Innovation",
-      "competition": "Bicycle Design Challenge & ASME HPVC",
-      "month": "November",
-      "color_accent": "#0062FF",
-      "tagline": "Lightweight custom aluminum monocoque engineered for human-powered efficiency.",
-      "description": "FRC Vortex pioneers sustainable human-powered vehicles and advanced lightweight structures. Custom formed aluminum alloy monocoque frame, disc brakes, and aerodynamically optimized rider geometry.",
-      "banner_url": "/images/events/event-vortex.jpeg",
-      "image_url": "/images/teams/team-vortex.jpeg",
-      "specs": {
-        "frame": "Custom Sheet Aluminum Monocoque",
-        "drivetrain": "Single-Speed Precision Chain Drive",
-        "braking": "Dual Mechanical Disc Rotors",
-        "weight": "11.2 kg",
-        "wheels": "26-inch Double-Wall Alloy Rims"
-      },
-      "lead_name": "Nihal Kp",
-      "lead_contact": "nihalkp005@gmail.com",
-      "members_count": 0,
-      "achievements": [
-        "Best Lightweight Structural Design Award",
-        "National Innovation Challenge Finalist",
-        "Top Design Report - HPVC 2025"
-      ],
-      "socials": {
-        "instagram": "https://instagram.com",
-        "linkedin": "https://linkedin.com"
-      }
+        "id": "vortex",
+        "name": "FRC Vortex",
+        "vehicle_type": "CYCLE",
+        "category_badge": "Cycle / HPVC",
+        "competition": "DDC",
+        "month": "OCTOBER",
+        "color_accent": "#0284C7",
+        "timeline_color": "#0284C7",
+        "tagline": "Lightweight custom cycle engineered for human-powered efficiency and endurance challenge.",
+        "description": "FRC Vortex pioneers sustainable human-powered vehicles and advanced lightweight structures. Custom formed aluminum alloy frame, disc brakes, and aerodynamically optimized rider geometry.",
+        "banner_url": "/images/events/event-vortex.jpeg",
+        "image_url": "/images/teams/team-vortex.jpeg",
+        "specs": {
+            "frame": "Custom Monocoque / Alloy Chassis",
+            "drivetrain": "Precision Gear Drive with Aero Fairing",
+            "braking": "Dual Mechanical Disc Rotors",
+            "weight": "10.8 kg",
+            "wheels": "Aerodynamic Double-Wall Rims"
+        },
+        "lead_name": "Nihal Kp",
+        "lead_contact": "nihalkp005@gmail.com",
+        "members_count": 14,
+        "achievements": [
+            "Best Lightweight Structural Design Award",
+            "National Innovation Challenge Finalist",
+            "Top Design Report - DDC / HPVC"
+        ],
+        "socials": {
+            "instagram": "https://www.instagram.com/frc_vortex/",
+            "linkedin": "https://www.linkedin.com/search/results/all/?keywords=FRC%20VORTEX",
+            "insta_handle": "frc_vortex",
+            "linkedin_name": "FRC VORTEX"
+        }
     }
-  ],
+],
   "events": [
     {
       "id": "evt-01",
@@ -635,51 +662,188 @@ const SEED_DATA = {
   "registrations": [],
   "schedules": [
     {
-      "id": "sch-01",
-      "event_id": "evt-01",
-      "day": "Day 1 - Oct 15",
-      "time_slot": "08:30 AM - 12:00 PM",
-      "activity_title": "Technical Scrutineering & Safety Ingress / Egress Tests",
-      "speaker_host": "SAE Technical Inspection Board",
-      "location": "Main Pit Bay Garage"
+        "id": "tl-1",
+        "team": "FRC CORSA",
+        "vehicle": "GOKART",
+        "competition": "FMAE & MMS",
+        "month": "OCTOBER",
+        "color": "#DC2626",
+        "day": "OCTOBER",
+        "time_slot": "FMAE & MMS",
+        "activity_title": "FRC CORSA — GOKART",
+        "location": "FMAE & MMS",
+        "speaker_host": "SAE FISAT FRC CORSA"
     },
     {
-      "id": "sch-02",
-      "event_id": "evt-01",
-      "day": "Day 1 - Oct 15",
-      "time_slot": "01:30 PM - 05:00 PM",
-      "activity_title": "Design Evaluation & Cost Analysis Presentation",
-      "speaker_host": "Automotive Industry Jury Panel",
-      "location": "Seminar Hall Complex"
+        "id": "tl-2",
+        "team": "FRC FORZA",
+        "vehicle": "BAJA",
+        "competition": "SAE BAJA",
+        "month": "FEBRUARY",
+        "color": "#1D4ED8",
+        "day": "FEBRUARY",
+        "time_slot": "SAE BAJA",
+        "activity_title": "FRC FORZA — BAJA",
+        "location": "SAE BAJA",
+        "speaker_host": "SAE FISAT FRC FORZA"
     },
     {
-      "id": "sch-03",
-      "event_id": "evt-01",
-      "day": "Day 2 - Oct 16",
-      "time_slot": "09:00 AM - 01:00 PM",
-      "activity_title": "Dynamic Trials: Acceleration, Brake Test & Rock Crawl",
-      "speaker_host": "Chief Safety Marshals",
-      "location": "Off-Road Proving Course B"
+        "id": "tl-3",
+        "team": "FRC REDLINE",
+        "vehicle": "MOTOGP",
+        "competition": "FMAE",
+        "month": "OCTOBER",
+        "color": "#B91C1C",
+        "day": "OCTOBER",
+        "time_slot": "FMAE",
+        "activity_title": "FRC REDLINE — MOTOGP",
+        "location": "FMAE",
+        "speaker_host": "SAE FISAT FRC REDLINE"
     },
     {
-      "id": "sch-04",
-      "event_id": "evt-01",
-      "day": "Day 3 - Oct 17",
-      "time_slot": "10:00 AM - 02:00 PM",
-      "activity_title": "The Great 4-Hour National Endurance Race",
-      "speaker_host": "Race Control & Track Marshals",
-      "location": "Full Circuit Arena"
+        "id": "tl-4",
+        "team": "FRC ZEON",
+        "vehicle": "E SCOOTER",
+        "competition": "ETWDC",
+        "month": "JANUARY",
+        "color": "#0D9488",
+        "day": "JANUARY",
+        "time_slot": "ETWDC",
+        "activity_title": "FRC ZEON — E SCOOTER",
+        "location": "ETWDC",
+        "speaker_host": "SAE FISAT FRC ZEON"
     },
     {
-      "id": "sch-05",
-      "event_id": "evt-01",
-      "day": "Day 3 - Oct 17",
-      "time_slot": "03:30 PM - 05:30 PM",
-      "activity_title": "Podium Ceremony & Trophy Presentation",
-      "speaker_host": "SAE FISAT Governing Council",
-      "location": "Central Amphitheatre"
+        "id": "tl-5",
+        "team": "FRC KAIZEN",
+        "vehicle": "F1",
+        "competition": "IMPERIAL & FORMULA BHARATH",
+        "month": "NOVEMBER & JANUARY",
+        "color": "#D97706",
+        "day": "NOVEMBER & JANUARY",
+        "time_slot": "IMPERIAL & FORMULA BHARATH",
+        "activity_title": "FRC KAIZEN — F1",
+        "location": "IMPERIAL & FORMULA BHARATH",
+        "speaker_host": "SAE FISAT FRC KAIZEN"
+    },
+    {
+        "id": "tl-6",
+        "team": "FRC STELLAR",
+        "vehicle": "DRONE",
+        "competition": "ADDC (AUTONOMOUS DRONE DEVELOPMENT CHALLENGE)",
+        "month": "SEPTEMBER",
+        "color": "#7C3AED",
+        "day": "SEPTEMBER",
+        "time_slot": "ADDC (AUTONOMOUS DRONE DEVELOPMENT CHALLENGE)",
+        "activity_title": "FRC STELLAR — DRONE",
+        "location": "ADDC (AUTONOMOUS DRONE DEVELOPMENT CHALLENGE)",
+        "speaker_host": "SAE FISAT FRC STELLAR"
+    },
+    {
+        "id": "tl-7",
+        "team": "FRC FALCON",
+        "vehicle": "FLIGHT",
+        "competition": "DDC (DRONE DEVELOPMENT CHALLENGE)",
+        "month": "OCTOBER",
+        "color": "#EA580C",
+        "day": "OCTOBER",
+        "time_slot": "DDC (DRONE DEVELOPMENT CHALLENGE)",
+        "activity_title": "FRC FALCON — FLIGHT",
+        "location": "DDC (DRONE DEVELOPMENT CHALLENGE)",
+        "speaker_host": "SAE FISAT FRC FALCON"
+    },
+    {
+        "id": "tl-8",
+        "team": "FRC IONIX",
+        "vehicle": "GOKART",
+        "competition": "GKDC",
+        "month": "FEBRUARY",
+        "color": "#1E3A8A",
+        "day": "FEBRUARY",
+        "time_slot": "GKDC",
+        "activity_title": "FRC IONIX — GOKART",
+        "location": "GKDC",
+        "speaker_host": "SAE FISAT FRC IONIX"
+    },
+    {
+        "id": "tl-9",
+        "team": "FRC VORTEX",
+        "vehicle": "CYCLE",
+        "competition": "DDC",
+        "month": "OCTOBER",
+        "color": "#0284C7",
+        "day": "OCTOBER",
+        "time_slot": "DDC",
+        "activity_title": "FRC VORTEX — CYCLE",
+        "location": "DDC",
+        "speaker_host": "SAE FISAT FRC VORTEX"
     }
-  ],
+],
+  "timeline": [
+    {
+        "team": "FRC CORSA",
+        "vehicle": "GOKART",
+        "competition": "FMAE & MMS",
+        "month": "OCTOBER",
+        "color": "#DC2626"
+    },
+    {
+        "team": "FRC FORZA",
+        "vehicle": "BAJA",
+        "competition": "SAE BAJA",
+        "month": "FEBRUARY",
+        "color": "#1D4ED8"
+    },
+    {
+        "team": "FRC REDLINE",
+        "vehicle": "MOTOGP",
+        "competition": "FMAE",
+        "month": "OCTOBER",
+        "color": "#B91C1C"
+    },
+    {
+        "team": "FRC ZEON",
+        "vehicle": "E SCOOTER",
+        "competition": "ETWDC",
+        "month": "JANUARY",
+        "color": "#0D9488"
+    },
+    {
+        "team": "FRC KAIZEN",
+        "vehicle": "F1",
+        "competition": "IMPERIAL & FORMULA BHARATH",
+        "month": "NOVEMBER & JANUARY",
+        "color": "#D97706"
+    },
+    {
+        "team": "FRC STELLAR",
+        "vehicle": "DRONE",
+        "competition": "ADDC (AUTONOMOUS DRONE DEVELOPMENT CHALLENGE)",
+        "month": "SEPTEMBER",
+        "color": "#7C3AED"
+    },
+    {
+        "team": "FRC FALCON",
+        "vehicle": "FLIGHT",
+        "competition": "DDC (DRONE DEVELOPMENT CHALLENGE)",
+        "month": "OCTOBER",
+        "color": "#EA580C"
+    },
+    {
+        "team": "FRC IONIX",
+        "vehicle": "GOKART",
+        "competition": "GKDC",
+        "month": "FEBRUARY",
+        "color": "#1E3A8A"
+    },
+    {
+        "team": "FRC VORTEX",
+        "vehicle": "CYCLE",
+        "competition": "DDC",
+        "month": "OCTOBER",
+        "color": "#0284C7"
+    }
+],
   "announcements": [
     {
       "id": "ann-01",

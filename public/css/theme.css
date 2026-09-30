@@ -332,11 +332,8 @@ button, input, select, textarea {
 .hero-section {
   position: relative;
   padding: 5rem 0 4.5rem;
-  background: radial-gradient(circle at 15% 30%, rgba(0, 98, 255, 0.05) 0%, transparent 60%),
-              radial-gradient(circle at 85% 70%, rgba(0, 210, 255, 0.06) 0%, transparent 60%),
-              transparent;
+  background: linear-gradient(180deg, #F8FAFC 0%, #EEF4FF 100%);
   border-bottom: 1px solid var(--border-light);
-  overflow: hidden;
 }
 
 .hero-grid {
@@ -398,13 +395,6 @@ button, input, select, textarea {
   height: 8px;
   background: var(--blue-primary);
   border-radius: 50%;
-  animation: pulse-glow 1.8s infinite;
-}
-
-@keyframes pulse-glow {
-  0% { transform: scale(0.9); opacity: 0.6; }
-  50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 12px var(--blue-primary); }
-  100% { transform: scale(0.9); opacity: 0.6; }
 }
 
 .hero-title {
@@ -508,14 +498,7 @@ button, input, select, textarea {
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #0062FF 0%, #00D2FF 50%, #0062FF 100%);
-  background-size: 200% 100%;
-  animation: shimmer-bar 3s infinite linear;
-}
-
-@keyframes shimmer-bar {
-  0% { background-position: 100% 0; }
-  100% { background-position: -100% 0; }
+  background: linear-gradient(90deg, #0062FF 0%, #00D2FF 100%);
 }
 
 .countdown-header {
@@ -1113,122 +1096,182 @@ button, input, select, textarea {
 .social-links {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.55rem;
 }
 
 .social-btn {
-  width: 36px;
-  height: 36px;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
   border: 1px solid var(--border-light);
   border-radius: var(--radius-sm);
-  color: var(--text-muted);
-  transition: var(--transition);
-  background: #fff;
+  color: var(--navy-dark);
+  text-decoration: none;
+  background: #FFFFFF;
+  transition: all 0.2s ease;
+  cursor: pointer;
 }
 
-.social-btn:hover {
+.social-btn.instagram-btn:hover {
+  border-color: #E1306C;
+  color: #E1306C;
+  background: #FFF1F5;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(225, 48, 108, 0.18);
+}
+
+.social-btn.linkedin-btn:hover {
+  border-color: #0A66C2;
+  color: #0A66C2;
+  background: #F0F7FF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(10, 102, 194, 0.18);
+}
+
+.social-btn.email-btn:hover {
   border-color: var(--blue-primary);
   color: var(--blue-primary);
   background: var(--blue-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 98, 255, 0.18);
 }
 
 /* ==========================================================================
-   SCHEDULE TIMELINE
+   OFFICIAL COMPETITION TIMELINE TABLE (MATCHING GRAPHIC)
    ========================================================================== */
-.schedule-section {
-  padding: 4.5rem 0;
-  background: #fff;
-  border-top: 1px solid var(--border-light);
-  border-bottom: 1px solid var(--border-light);
-}
-
-.timeline-container {
-  max-width: 860px;
-  margin: 0 auto;
-  position: relative;
-}
-
-.timeline-container::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 20px;
-  width: 2px;
-  background: linear-gradient(180deg, var(--blue-primary), var(--cyan-bright));
-}
-
-.timeline-item {
-  position: relative;
-  padding-left: 55px;
-  margin-bottom: 2rem;
-}
-
-.timeline-dot {
-  position: absolute;
-  left: 12px;
-  top: 14px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #fff;
-  border: 4px solid var(--blue-primary);
-  box-shadow: 0 0 10px rgba(0, 98, 255, 0.4);
-}
-
-.timeline-card {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 1.25rem 1.5rem;
-  transition: var(--transition);
-}
-
-.timeline-card:hover {
-  border-color: var(--blue-primary);
-  background: #fff;
-  box-shadow: var(--shadow-card);
-}
-
-.timeline-header {
+.competition-timeline-banner {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.5rem;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+  text-align: center;
 }
 
-.timeline-day {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--blue-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+.timeline-banner-rule {
+  flex: 1;
+  max-width: 140px;
+  height: 4px;
+  background: #B91C1C;
+  border-radius: 2px;
 }
 
-.timeline-time {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-muted);
+@media (max-width: 600px) {
+  .timeline-banner-rule {
+    max-width: 40px;
+    height: 3px;
+  }
 }
 
-.timeline-title {
+.competition-timeline-title {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--navy-dark);
-  margin-bottom: 0.4rem;
+  font-size: clamp(1.8rem, 4.2vw, 3rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #0F172A;
+  text-transform: uppercase;
+  margin: 0;
+  font-style: italic;
 }
 
-.timeline-meta {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+.competition-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 2px solid #0F172A;
+  background: #FFFFFF;
+}
+
+.competition-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-family: var(--font-heading);
+  min-width: 680px;
+}
+
+.competition-table thead th {
+  background: #A30000;
+  color: #FFFFFF;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  padding: 1.15rem 1rem;
+  border: 2px solid #0F172A;
+  text-transform: uppercase;
+}
+
+.competition-table tbody td {
+  padding: 1.1rem 1rem;
+  border: 2px solid #0F172A;
+  vertical-align: middle;
+}
+
+.competition-table .team-col {
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.competition-table .vehicle-col {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  font-weight: 800;
+  color: #0F172A;
+  text-transform: uppercase;
+}
+
+.competition-table .comp-col {
+  font-family: var(--font-heading);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  font-weight: 800;
+  color: #0F172A;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+.competition-table .comp-subtext {
+  display: block;
+  font-family: var(--font-main);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.04em;
+  margin-top: 0.2rem;
+}
+
+.competition-table .month-col {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Row-specific team colors matching graphic */
+.team-corsa, .month-corsa { color: #C51111; }
+.team-forza, .month-forza { color: #1A56DB; }
+.team-redline, .month-redline { color: #B81414; }
+.team-zeon, .month-zeon { color: #0F766E; }
+.team-kaizen, .month-kaizen { color: #B45309; }
+.team-stellar, .month-stellar { color: #6D28D9; }
+.team-falcon, .month-falcon { color: #C2410C; }
+.team-ionix, .month-ionix { color: #1E3A8A; }
+.team-vortex, .month-vortex { color: #0284C7; }
+
+.competition-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.competition-table tbody tr:hover {
+  background: rgba(0, 98, 255, 0.03);
 }
 
 /* ==========================================================================
@@ -2260,238 +2303,9 @@ button, input, select, textarea {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
 }
 
-/* ==========================================================================
-   HERO AERODYNAMICS & LAMINAR STREAMLINES CANVAS
-   ========================================================================== */
-.hero-bg-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: auto;
-  z-index: 1;
-  opacity: 0.95;
-}
-
 .hero-section > .container {
   position: relative;
   z-index: 2;
-}
-
-/* ==========================================================================
-   TELEMETRY & DIGITAL WIND TUNNEL SHOWCASE (HOME VIEW)
-   ========================================================================== */
-.telemetry-showcase-section {
-  padding: 4.5rem 0;
-  background: radial-gradient(circle at 15% 50%, rgba(0, 98, 255, 0.05) 0%, transparent 60%),
-              radial-gradient(circle at 85% 30%, rgba(0, 210, 255, 0.06) 0%, transparent 60%),
-              rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-light);
-  position: relative;
-  z-index: 1;
-}
-
-.telemetry-dashboard-card {
-  background: #0B1424;
-  border-radius: 18px;
-  border: 1px solid rgba(0, 163, 255, 0.25);
-  box-shadow: 0 16px 40px rgba(11, 25, 48, 0.2), 0 0 30px rgba(0, 98, 255, 0.12);
-  overflow: hidden;
-  position: relative;
-  color: #FFFFFF;
-}
-
-.telemetry-card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.25rem 1.75rem;
-  background: rgba(14, 27, 51, 0.9);
-  border-bottom: 1px solid rgba(0, 163, 255, 0.18);
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.telemetry-header-title {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  letter-spacing: 0.05em;
-  color: #FFFFFF;
-}
-
-.telemetry-status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 0.25rem 0.65rem;
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.4);
-  color: #34D399;
-  border-radius: 20px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.telemetry-status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #34D399;
-  box-shadow: 0 0 8px #34D399;
-  animation: pulse-glow 1.5s infinite;
-}
-
-.telemetry-tabs {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.telemetry-tab-btn {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #94A3B8;
-  padding: 0.45rem 0.9rem;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.telemetry-tab-btn:hover {
-  background: rgba(0, 98, 255, 0.2);
-  color: #FFFFFF;
-  border-color: rgba(0, 98, 255, 0.4);
-}
-
-.telemetry-tab-btn.active {
-  background: linear-gradient(135deg, #0062FF 0%, #0099FF 100%);
-  color: #FFFFFF;
-  border-color: #00A3FF;
-  box-shadow: 0 2px 10px rgba(0, 98, 255, 0.5);
-  font-weight: 700;
-}
-
-.telemetry-body-grid {
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 0;
-}
-
-@media (max-width: 992px) {
-  .telemetry-body-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.telemetry-canvas-container {
-  position: relative;
-  background: #060B14;
-  border-right: 1px solid rgba(0, 163, 255, 0.15);
-  min-height: 440px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#home-telemetry-canvas {
-  width: 100%;
-  height: 440px;
-  display: block;
-}
-
-.telemetry-canvas-overlay-watermark {
-  position: absolute;
-  top: 1rem;
-  left: 1.25rem;
-  pointer-events: none;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: rgba(0, 163, 255, 0.6);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.telemetry-hud-sidebar {
-  padding: 1.5rem;
-  background: #0B1424;
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
-}
-
-.telemetry-hud-block {
-  background: rgba(18, 33, 58, 0.65);
-  border: 1px solid rgba(0, 163, 255, 0.18);
-  border-radius: 12px;
-  padding: 0.95rem 1.15rem;
-}
-
-.telemetry-hud-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: #64748B;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 0.35rem;
-  display: flex;
-  justify-content: space-between;
-}
-
-.telemetry-hud-val {
-  font-family: var(--font-mono);
-  font-size: 1.55rem;
-  font-weight: 700;
-  color: #00D2FF;
-  line-height: 1.1;
-}
-
-.telemetry-hud-unit {
-  font-size: 0.82rem;
-  color: #94A3B8;
-  font-weight: 400;
-  margin-left: 0.25rem;
-}
-
-.telemetry-hud-gauge-bar {
-  margin-top: 0.6rem;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.telemetry-hud-gauge-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #0062FF, #00D2FF);
-  border-radius: 3px;
-  transition: width 0.3s ease;
-}
-
-.telemetry-speed-slider-wrap {
-  margin-top: 0.5rem;
-}
-
-.telemetry-slider {
-  width: 100%;
-  accent-color: #0062FF;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-  cursor: pointer;
 }
 
 /* ==========================================================================
@@ -2644,20 +2458,7 @@ button, input, select, textarea {
   color: var(--text-muted);
 }
 
-/* ==========================================================================
-   GLOBAL AMBIENT CAD BLUEPRINT & TELEMETRY CANVAS (BLENDS ACROSS ALL PAGES)
-   ========================================================================== */
-.global-ambient-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 1;
-  transition: opacity 0.4s ease;
-}
+
 
 /* Ensure containers, views, and header sit above the ambient canvas */
 .site-header,
@@ -2804,57 +2605,7 @@ button, input, select, textarea {
   box-shadow: 0 20px 40px rgba(0, 98, 255, 0.14);
 }
 
-/* Responsive Digital Wind Tunnel / Telemetry Studio */
-@media (max-width: 992px) {
-  .telemetry-dashboard-card {
-    border-radius: 14px;
-  }
-  .telemetry-card-header {
-    padding: 1rem 1.25rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.85rem;
-  }
-  .telemetry-tabs {
-    width: 100%;
-    overflow-x: auto;
-    padding-bottom: 0.25rem;
-    scrollbar-width: thin;
-    display: flex;
-    flex-wrap: nowrap;
-  }
-  .telemetry-tab-btn {
-    white-space: nowrap;
-    padding: 0.4rem 0.75rem;
-    font-size: 0.75rem;
-    flex-shrink: 0;
-  }
-  #home-telemetry-canvas {
-    height: 360px;
-  }
-  .telemetry-canvas-container {
-    min-height: 360px;
-  }
-}
 
-@media (max-width: 600px) {
-  #home-telemetry-canvas {
-    height: 290px;
-  }
-  .telemetry-canvas-container {
-    min-height: 290px;
-  }
-  .telemetry-hud-sidebar {
-    padding: 1.15rem;
-    gap: 0.85rem;
-  }
-  .telemetry-hud-block {
-    padding: 0.75rem 0.95rem;
-  }
-  .telemetry-hud-val {
-    font-size: 1.4rem;
-  }
-}
 
 /* Responsive Countdown Card & Stats Ribbon for Mobile */
 @media (max-width: 480px) {

@@ -23,8 +23,7 @@
 
 <body>
 
-  <!-- Global Ambient CAD Blueprint & Digital Telemetry Canvas (Blends Across All Pages) -->
-  <canvas id="global-ambient-canvas" class="global-ambient-canvas"></canvas>
+
 
   <!-- Top Sticky Navigation Bar -->
   <header class="site-header">
@@ -73,8 +72,7 @@
     <section id="view-home" class="view-section active">
       <!-- Hero -->
       <div class="hero-section">
-        <!-- Interactive Laminar Airflow Streamlines & Velocity Particle Canvas -->
-        <canvas id="hero-aerodynamics-canvas" class="hero-bg-canvas"></canvas>
+
         <div class="container">
           <div class="hero-grid">
             <div class="hero-content">
@@ -206,101 +204,6 @@
         </div>
       </section>
 
-      <!-- Digital Wind Tunnel & Aerodynamics Telemetry Suite (Modern & Engineering-Grade Animation) -->
-      <section class="telemetry-showcase-section">
-        <div class="container">
-          <div class="section-head" style="text-align:center; max-width:780px; margin:0 auto 2.5rem;">
-            <span class="section-tag">/ Real-Time Computational Dynamics</span>
-            <h2 class="section-title">Motorsport Aerodynamics &amp; Wind Tunnel Simulation</h2>
-            <p class="section-subtitle">
-              Interactive high-precision boundary-layer airflow visualization and live telemetry across our student-engineered competition platforms.
-            </p>
-          </div>
-
-          <div class="telemetry-dashboard-card">
-            <!-- Header with Live Status & Vehicle Selector -->
-            <div class="telemetry-card-header">
-              <div class="telemetry-header-title">
-                <span style="font-size:1.3rem;">🏁</span>
-                <span>AeroDynamics Telemetry Studio <span style="font-size:0.75rem; color:#00D2FF; font-family:var(--font-mono); font-weight:400;">v2.6.4</span></span>
-                <span class="telemetry-status-badge">
-                  <span class="telemetry-status-dot"></span>
-                  Laminar Flow Active
-                </span>
-              </div>
-
-              <!-- Vehicle Switcher Tabs -->
-              <div class="telemetry-tabs">
-                <button class="telemetry-tab-btn active" onclick="switchTelemetryVehicle('kart')">
-                  🏁 FRC Corsa (Kart)
-                </button>
-                <button class="telemetry-tab-btn" onclick="switchTelemetryVehicle('formula')">
-                  🏎️ FRC Kaizen (Formula)
-                </button>
-                <button class="telemetry-tab-btn" onclick="switchTelemetryVehicle('baja')">
-                  🚙 FRC Forza (BAJA)
-                </button>
-                <button class="telemetry-tab-btn" onclick="switchTelemetryVehicle('drone')">
-                  🛸 FRC Stellar (Drone)
-                </button>
-              </div>
-            </div>
-
-            <!-- Visualizer Body Grid (Canvas + Telemetry HUD) -->
-            <div class="telemetry-body-grid">
-              <div class="telemetry-canvas-container">
-                <canvas id="home-telemetry-canvas"></canvas>
-                <div class="telemetry-canvas-overlay-watermark">
-                  // SAE FISAT AERODYNAMICS LAB &bull; BOUNDARY LAYER STREAMLINE SIMULATION
-                </div>
-              </div>
-
-              <div class="telemetry-hud-sidebar">
-                <!-- Vehicle Title & Status -->
-                <div class="telemetry-hud-block" style="background:rgba(0, 98, 255, 0.12); border-color:rgba(0, 163, 255, 0.35);">
-                  <div class="telemetry-hud-label"><span>Selected Machine</span><span id="telemetry-chassis-id">CHASSIS #01</span></div>
-                  <div style="font-family:var(--font-heading); font-size:1.15rem; color:#FFFFFF;" id="telemetry-vehicle-title">FRC CORSA &bull; Morphin Kart</div>
-                  <div style="font-size:0.75rem; color:#94A3B8; margin-top:0.25rem;" id="telemetry-vehicle-sub">125cc 2-Stroke &bull; Ground-Effect Floor</div>
-                </div>
-
-                <!-- Live Metrics -->
-                <div class="telemetry-hud-block">
-                  <div class="telemetry-hud-label"><span>Test Velocity</span><span>LIVE CONTROL</span></div>
-                  <div class="telemetry-hud-val"><span id="telemetry-speed-val">115</span><span class="telemetry-hud-unit">km/h</span></div>
-                  <div class="telemetry-speed-slider-wrap">
-                    <input type="range" min="30" max="220" value="115" class="telemetry-slider" id="telemetry-speed-slider" oninput="updateTelemetrySpeed(this.value)" />
-                  </div>
-                </div>
-
-                <div class="telemetry-hud-block">
-                  <div class="telemetry-hud-label"><span>Aerodynamic Downforce</span><span id="telemetry-downforce-pct">69%</span></div>
-                  <div class="telemetry-hud-val"><span id="telemetry-downforce-val">317</span><span class="telemetry-hud-unit">N</span></div>
-                  <div class="telemetry-hud-gauge-bar">
-                    <div class="telemetry-hud-gauge-fill" id="telemetry-downforce-fill" style="width: 69%;"></div>
-                  </div>
-                </div>
-
-                <div class="telemetry-hud-block">
-                  <div class="telemetry-hud-label"><span>Drag Coefficient (Cd)</span><span>LAMINAR</span></div>
-                  <div class="telemetry-hud-val"><span id="telemetry-drag-val">0.317</span><span class="telemetry-hud-unit">Cd</span></div>
-                  <div class="telemetry-hud-gauge-bar">
-                    <div class="telemetry-hud-gauge-fill" id="telemetry-drag-fill" style="width: 32%; background: linear-gradient(90deg, #10B981, #00D2FF);"></div>
-                  </div>
-                </div>
-
-                <div class="telemetry-hud-block">
-                  <div class="telemetry-hud-label"><span>Powertrain Telemetry</span><span>LIVE SENSORS</span></div>
-                  <div class="telemetry-hud-val"><span id="telemetry-rpm-val">12,880</span><span class="telemetry-hud-unit">RPM</span></div>
-                  <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:#94A3B8; margin-top:0.4rem; font-family:var(--font-mono);">
-                    <span>LATERAL: <strong style="color:#00D2FF;" id="telemetry-lat-g">1.44 G</strong></span>
-                    <span>FLOW: <strong style="color:#34D399;">OPTIMAL</strong></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <!-- Chapter Executive Leadership Highlight on Home -->
       <section class="home-leadership-section">
@@ -1146,15 +1049,89 @@
     <!-- VIEW 5: SCHEDULE & TIMELINE -->
     <section id="view-schedule" class="view-section" style="display:none; padding: 3.5rem 0 5rem;">
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag">/ Track & Technical Timeline</span>
-          <h2 class="section-title">Championship Schedule & Scrutineering</h2>
-          <p class="section-subtitle">Real-time schedule for scrutineering, static presentation slots, and dynamic track
-            tests.</p>
+        <!-- Authentic Competition Timeline Header Banner (Matches Graphic) -->
+        <div class="competition-timeline-banner">
+          <div class="timeline-banner-rule"></div>
+          <h1 class="competition-timeline-title">COMPETITION TIMELINE</h1>
+          <div class="timeline-banner-rule"></div>
         </div>
 
-        <div class="timeline-container" id="schedule-timeline">
-          <!-- Populated via JS -->
+        <div class="competition-table-wrap">
+          <table class="competition-table">
+            <thead>
+              <tr>
+                <th style="width: 22%;">TEAM</th>
+                <th style="width: 18%;">VEHICLE</th>
+                <th style="width: 40%;">COMPETITION</th>
+                <th style="width: 20%;">MONTH</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="team-col team-corsa">FRC CORSA</td>
+                <td class="vehicle-col">GOKART</td>
+                <td class="comp-col">FMAE &amp; MMS</td>
+                <td class="month-col month-corsa">OCTOBER</td>
+              </tr>
+              <tr>
+                <td class="team-col team-forza">FRC FORZA</td>
+                <td class="vehicle-col">BAJA</td>
+                <td class="comp-col">SAE BAJA</td>
+                <td class="month-col month-forza">FEBRUARY</td>
+              </tr>
+              <tr>
+                <td class="team-col team-redline">FRC REDLINE</td>
+                <td class="vehicle-col">MOTOGP</td>
+                <td class="comp-col">FMAE</td>
+                <td class="month-col month-redline">OCTOBER</td>
+              </tr>
+              <tr>
+                <td class="team-col team-zeon">FRC ZEON</td>
+                <td class="vehicle-col">E SCOOTER</td>
+                <td class="comp-col">ETWDC</td>
+                <td class="month-col month-zeon">JANUARY</td>
+              </tr>
+              <tr>
+                <td class="team-col team-kaizen">FRC KAIZEN</td>
+                <td class="vehicle-col">F1</td>
+                <td class="comp-col">IMPERIAL &amp; FORMULA BHARATH</td>
+                <td class="month-col month-kaizen">NOVEMBER &amp; JANUARY</td>
+              </tr>
+              <tr>
+                <td class="team-col team-stellar">FRC STELLAR</td>
+                <td class="vehicle-col">DRONE</td>
+                <td class="comp-col">ADDC<br><span class="comp-subtext">(AUTONOMOUS DRONE DEVELOPMENT CHALLENGE)</span></td>
+                <td class="month-col month-stellar">SEPTEMBER</td>
+              </tr>
+              <tr>
+                <td class="team-col team-falcon">FRC FALCON</td>
+                <td class="vehicle-col">FLIGHT</td>
+                <td class="comp-col">DDC<br><span class="comp-subtext">(DRONE DEVELOPMENT CHALLENGE)</span></td>
+                <td class="month-col month-falcon">OCTOBER</td>
+              </tr>
+              <tr>
+                <td class="team-col team-ionix">FRC IONIX</td>
+                <td class="vehicle-col">GOKART</td>
+                <td class="comp-col">GKDC</td>
+                <td class="month-col month-ionix">FEBRUARY</td>
+              </tr>
+              <tr>
+                <td class="team-col team-vortex">FRC VORTEX</td>
+                <td class="vehicle-col">CYCLE</td>
+                <td class="comp-col">DDC</td>
+                <td class="month-col month-vortex">OCTOBER</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 2.25rem; text-align: center; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="switchView('teams')">
+            Explore All 9 Competition Teams &rarr;
+          </button>
+          <button class="btn btn-outline" onclick="switchView('events')">
+            Browse Registered Events &rarr;
+          </button>
         </div>
       </div>
     </section>
@@ -1798,7 +1775,6 @@
 
   <!-- Scripts -->
   <script src="/js/api.js"></script>
-  <script src="/js/aerodynamics.js"></script>
   <script src="/js/registration.js"></script>
   <script src="/js/membership.js"></script>
   <script src="/js/admin.js"></script>
