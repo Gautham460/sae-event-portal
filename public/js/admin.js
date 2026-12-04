@@ -158,22 +158,24 @@ async function loadAdminRegistrations() {
         <td>
           <div style="font-weight:700; color:var(--navy-dark);">${reg.full_name}</div>
           <div style="font-size:0.75rem; color:var(--text-muted);">${reg.email} &bull; ${reg.phone}</div>
-          <div style="font-size:0.72rem; color:var(--blue-accent); font-weight:600;">${reg.team_name || 'Individual'}</div>
+          <div style="font-size:0.72rem; color:var(--blue-accent); font-weight:600;">${reg.team_name_division || reg.team_name || 'Individual'}</div>
+          ${reg.area_of_interest ? `<div style="margin-top:0.35rem;"><span style="background:#DBEAFE; color:#1E40AF; font-size:0.68rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:10px;">🎯 ${reg.area_of_interest}</span></div>` : ''}
+          ${reg.experience ? `<div style="font-size:0.72rem; color:#334155; margin-top:0.3rem; background:#F8FAFC; padding:0.25rem 0.45rem; border-radius:4px; border:1px solid #E2E8F0;" title="${reg.experience}"><strong>Exp:</strong> ${reg.experience}</div>` : ''}
+          ${reg.past_activities ? `<div style="font-size:0.7rem; color:#475569; margin-top:0.2rem; background:#F8FAFC; padding:0.2rem 0.45rem; border-radius:4px; border:1px solid #E2E8F0;" title="${reg.past_activities}"><strong>Past:</strong> ${reg.past_activities}</div>` : ''}
         </td>
         <td style="font-size:0.85rem;">${reg.college}</td>
         <td>
           <div style="font-weight:600; font-size:0.85rem;">${reg.event_title || 'Collegiate Event'}</div>
-          <div style="font-size:0.72rem; color:var(--text-muted);">${reg.ticket_tier}</div>
+          <div style="font-size:0.72rem; color:var(--text-muted);">${reg.pass_category || reg.ticket_tier || 'Pass'}</div>
         </td>
         <td>
           <div style="font-family:var(--font-mono); font-weight:800; color:var(--blue-primary); font-size:0.92rem; letter-spacing:0.04em; background:var(--blue-soft); padding:0.25rem 0.55rem; border-radius:5px; display:inline-block; border:1px solid rgba(0,98,255,0.2);">
-            ${reg.sae_id || 'N/A'}
+            ${reg.candidate_id || reg.unique_id || reg.pass_code || reg.ticket_code || reg.id || 'N/A'}
           </div>
-          ${reg.member_id ? `<div style="font-size:0.68rem; color:var(--text-muted); margin-top:0.2rem;">Card: ${reg.member_id}</div>` : ''}
         </td>
         <td>
           <span style="background:#ECFDF5; color:#065F46; font-size:0.72rem; padding:0.22rem 0.5rem; border-radius:4px; font-weight:700; display:inline-flex; align-items:center; gap:0.25rem;">
-            ✓ Active SAE Member
+            ✓ Registered Attendee
           </span>
           <div style="font-size:0.68rem; color:var(--text-muted); margin-top:0.2rem;">Complimentary Access (&#8377;0)</div>
         </td>
@@ -757,15 +759,143 @@ async function loadAdminTeams() {
             <span style="font-family:var(--font-mono); font-weight:700; font-size:0.95rem; color:var(--navy-dark);">${t.members_count}</span> Engineers
           </td>
           <td>
-            <button class="btn btn-sm btn-secondary" onclick="openEditTeamModal('${t.id}')">
-              ✏️ Edit Team
-            </button>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" onclick="openTeamRosterModal('${t.id}')" style="padding:0.3rem 0.65rem; font-size:0.75rem;">
+                👥 Members (${t.members_count || 0})
+              </button>
+              <button class="btn btn-sm btn-secondary" onclick="openEditTeamModal('${t.id}')" style="padding:0.3rem 0.65rem; font-size:0.75rem;">
+                ✏️ Edit
+              </button>
+            </div>
           </td>
         </tr>
       `;
     }).join('');
   } catch (err) {
     tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem; color:#EF4444;">Failed to load teams: ' + err.message + '</td></tr>';
+  }
+}
+
+// Team Member Roster Modal Handlers
+let currentRosterTeamId = null;
+
+async function openTeamRosterModal(teamId) {
+  currentRosterTeamId = teamId;
+  try {
+    const teamRes = await API.getTeamById(teamId);
+    const team = teamRes.data;
+
+    document.getElementById('trm-modal-title').textContent = `${team.name} — Member Roster`;
+    document.getElementById('trm-team-subtitle').textContent = `Division: ${team.vehicle_type} (${team.competition}) • Team Lead: ${team.lead_name} (${team.lead_contact})`;
+    document.getElementById('trm-team-id').value = team.id;
+
+    await loadTeamRosterMembers(teamId);
+    openModal('modal-team-roster');
+  } catch (err) {
+    showToast('Failed to open roster: ' + err.message, 'error');
+  }
+}
+
+async function loadTeamRosterMembers(teamId) {
+  const container = document.getElementById('trm-members-list');
+  if (!container) return;
+  container.innerHTML = '<div style="text-align:center; padding:1.5rem; color:#64748B;">Loading members...</div>';
+
+  try {
+    const res = await API.getTeamMembers(teamId);
+    const members = res.data || [];
+
+    if (members.length === 0) {
+      container.innerHTML = `
+        <div style="text-align:center; padding:1.75rem 1rem; background:#F8FAFC; border:1px dashed #CBD5E1; border-radius:8px; color:#64748B;">
+          <div style="font-size:1.6rem; margin-bottom:0.35rem;">👥</div>
+          <strong style="color:var(--navy-dark); font-size:0.9rem;">No members in this roster yet.</strong>
+          <p style="font-size:0.78rem; margin:0.25rem 0 0;">Add your first member using the form below, or have candidates apply online.</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = `
+      <div style="font-size:0.82rem; font-weight:800; color:var(--navy-dark); margin-bottom:0.6rem; display:flex; justify-content:space-between; align-items:center;">
+        <span>Official Active Roster (${members.length} Engineers)</span>
+        <span style="font-size:0.72rem; color:var(--text-muted); font-weight:400;">Each member has an assigned unique candidate ID</span>
+      </div>
+      <div style="max-height: 250px; overflow-y: auto; display:flex; flex-direction:column; gap:0.55rem; padding-right:0.3rem;">
+        ${members.map(m => `
+          <div style="background:#fff; border:1px solid #E2E8F0; border-radius:6px; padding:0.75rem 0.9rem; display:flex; justify-content:space-between; align-items:center; gap:0.75rem;">
+            <div>
+              <div style="font-weight:700; color:var(--navy-dark); font-size:0.92rem;">
+                ${m.name}
+                <span style="font-size:0.72rem; color:#1D4ED8; background:#DBEAFE; padding:0.15rem 0.5rem; border-radius:10px; font-weight:700; margin-left:0.4rem;">${m.unique_id || 'TM-ID'}</span>
+              </div>
+              <div style="font-size:0.78rem; color:#0062FF; font-weight:600; margin-top:0.15rem;">
+                🛠️ ${m.role || 'Division Engineer'}
+              </div>
+              <div style="font-size:0.74rem; color:#64748B; margin-top:0.15rem;">
+                ${m.department || ''} &bull; ${m.academic_year || ''} ${m.email ? `&bull; ✉️ ${m.email}` : ''} ${m.phone ? `&bull; 📞 ${m.phone}` : ''}
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" onclick="handleRemoveTeamMember('${teamId}', '${m.id}')" style="color:#EF4444; border-color:#FECACA; padding:0.25rem 0.6rem; font-size:0.75rem;" title="Remove from Roster">
+              🗑️
+            </button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } catch (err) {
+    container.innerHTML = `<div style="color:#EF4444; padding:1rem;">Failed to load members: ${err.message}</div>`;
+  }
+}
+
+async function handleAddTeamMember(event) {
+  event.preventDefault();
+  const teamId = document.getElementById('trm-team-id').value;
+  const name = document.getElementById('trm-input-name').value.trim();
+  const role = document.getElementById('trm-input-role').value.trim();
+  const dept = document.getElementById('trm-input-dept').value;
+  const year = document.getElementById('trm-input-year').value;
+  const email = document.getElementById('trm-input-email').value.trim();
+  const phone = document.getElementById('trm-input-phone').value.trim();
+
+  if (!name || !role) {
+    showToast('Please enter member name and subsystem role.', 'error');
+    return;
+  }
+
+  const btn = event.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+
+  try {
+    const res = await API.addTeamMember(teamId, {
+      name,
+      role,
+      department: dept,
+      academic_year: year,
+      email,
+      phone
+    });
+
+    showToast(`✓ Added ${name} to roster! Unique ID: ${res.data.unique_id}`, 'success');
+    event.target.reset();
+    await loadTeamRosterMembers(teamId);
+    if (typeof loadAdminTeams === 'function') loadAdminTeams();
+  } catch (err) {
+    showToast(err.message || 'Failed to add member', 'error');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function handleRemoveTeamMember(teamId, memberId) {
+  if (!confirm('Are you sure you want to remove this member from the team roster?')) return;
+  try {
+    await API.removeTeamMember(teamId, memberId);
+    showToast('Member removed from team roster.', 'success');
+    await loadTeamRosterMembers(teamId);
+    if (typeof loadAdminTeams === 'function') loadAdminTeams();
+  } catch (err) {
+    showToast(err.message || 'Failed to remove member', 'error');
   }
 }
 

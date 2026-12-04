@@ -2542,8 +2542,191 @@ button, input, select, textarea {
   color: var(--text-muted);
 }
 
+/* ==========================================================================
+   BHARATHAM-STYLE OPENING SCENE LOADER (SAE FISAT MOTORSPORT EDITION)
+   ========================================================================== */
+.sae-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: radial-gradient(circle at center, #0B1C38 0%, #050B14 70%, #02050A 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  transition: opacity 1.0s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.0s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1.0s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 1.0s ease;
+}
 
+.sae-loader-overlay.fade-out {
+  opacity: 0;
+  transform: scale(1.05);
+  filter: blur(10px);
+  visibility: hidden;
+  pointer-events: none;
+}
 
+/* Subtle background speed lines / grid */
+.sae-loader-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(0, 98, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 98, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 30%, transparent 80%);
+  pointer-events: none;
+}
+
+.sae-loader-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  max-width: 90vw;
+}
+
+/* Hero Emblem with Breathing & Glow Effect */
+.sae-loader-logo-wrap {
+  position: relative;
+  width: min(85vw, 380px);
+  margin-bottom: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sae-loader-logo {
+  width: 100%;
+  height: auto;
+  max-height: 140px;
+  object-fit: contain;
+  animation: saeBreathingPulse 3.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 25px rgba(0, 180, 216, 0.5));
+}
+
+@keyframes saeBreathingPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 20px rgba(0, 98, 255, 0.45));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 40px rgba(0, 180, 216, 0.85)) drop-shadow(0 0 60px rgba(0, 98, 255, 0.4));
+  }
+}
+
+/* Telemetry & Progress Block */
+.sae-loader-telemetry {
+  width: min(82vw, 320px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sae-loader-tagline {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.sae-loader-tagline span {
+  color: var(--cyan-bright, #00B4D8);
+}
+
+.sae-loader-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  color: #00B4D8;
+  margin-bottom: 0.85rem;
+  text-transform: uppercase;
+  font-weight: 500;
+  min-height: 1.2rem;
+  transition: all 0.2s ease;
+}
+
+.sae-loader-bar-wrap {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.sae-loader-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #0062FF 0%, #00B4D8 50%, #38BDF8 100%);
+  border-radius: 99px;
+  box-shadow: 0 0 14px rgba(0, 180, 216, 0.85);
+  transition: width 0.08s linear;
+}
+
+.sae-loader-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.sae-loader-badge {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(0, 98, 255, 0.25);
+  border: 1px solid rgba(0, 180, 216, 0.35);
+  color: #EBF3FF;
+}
+
+.sae-loader-percent {
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.05em;
+}
+
+/* Skip Button */
+.sae-loader-skip {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.75);
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sae-loader-skip:hover {
+  background: rgba(0, 98, 255, 0.35);
+  border-color: #00B4D8;
+  color: #FFFFFF;
+  box-shadow: 0 0 12px rgba(0, 180, 216, 0.4);
+}
 /* Ensure containers, views, and header sit above the ambient canvas */
 .site-header,
 #app-container,
@@ -2689,8 +2872,6 @@ button, input, select, textarea {
   box-shadow: 0 20px 40px rgba(0, 98, 255, 0.14);
 }
 
-
-
 /* Responsive Countdown Card & Stats Ribbon for Mobile */
 @media (max-width: 480px) {
   .hero-section {
@@ -2726,8 +2907,6 @@ button, input, select, textarea {
     font-size: 0.72rem;
   }
 }
-
-
 
 
 

@@ -128,11 +128,35 @@ const API = {
     });
   },
 
+  getTeamMembers(teamId) {
+    return this.request(`/api/teams/${teamId}/members`);
+  },
+
+  addTeamMember(teamId, memberData) {
+    return this.request(`/api/teams/${teamId}/members`, {
+      method: 'POST',
+      body: JSON.stringify(memberData)
+    });
+  },
+
+  removeTeamMember(teamId, memberId) {
+    return this.request(`/api/teams/${teamId}/members/${memberId}`, {
+      method: 'DELETE'
+    });
+  },
+
   // Registrations
   createRegistration(regData) {
     return this.request('/api/registrations', {
       method: 'POST',
       body: JSON.stringify(regData)
+    });
+  },
+
+  createTeamRegistration(teamRegData) {
+    return this.request('/api/team-registrations', {
+      method: 'POST',
+      body: JSON.stringify(teamRegData)
     });
   },
 

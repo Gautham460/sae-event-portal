@@ -180,12 +180,9 @@ function generateMembershipConfirmationHTML(member) {
 
       <div class="receipt-details-table">
         <div class="receipt-row">
-          <span class="receipt-label">Official SAE India 9-Digit ID</span>
+          <span class="receipt-label">Membership Application ID</span>
           <span class="receipt-val">
-            ${member.sae_id 
-              ? `<code style="font-family:var(--font-mono); font-weight:800; color:var(--blue-primary); font-size:0.95rem; background:var(--blue-soft); padding:0.2rem 0.55rem; border-radius:4px; border:1px solid rgba(0,98,255,0.2);">${member.sae_id}</code>` 
-              : `<span style="background:#FEF3C7; color:#92400E; font-size:0.75rem; padding:0.25rem 0.6rem; border-radius:4px; font-weight:700; border:1px dashed #F59E0B; display:inline-block;">⚠️ Pending Chairman Entry (saeindia.org)</span>`
-            }
+            <code style="font-family:var(--font-mono); font-weight:800; color:var(--blue-primary); font-size:0.95rem; background:var(--blue-soft); padding:0.2rem 0.55rem; border-radius:4px; border:1px solid rgba(0,98,255,0.2);">${member.membership_id || member.id}</code>
           </span>
         </div>
         <div class="receipt-row">
@@ -230,7 +227,6 @@ function generateMembershipConfirmationHTML(member) {
         <strong style="color:var(--navy-dark); display:block; margin-bottom:0.25rem; font-size:0.85rem;">Chapter Privileges &amp; Team Eligibility:</strong>
         <p style="margin:0; font-size:0.8rem; color:var(--text-muted); line-height:1.45;">
           This official credential certifies that <strong>${member.full_name}</strong> is an authorized member of the SAEINDIA FISAT Collegiate Chapter with unrestricted rights to participate across all 9 competition programs (BAJA, Formula Bharat, Kart, MotoGP, EV, Drones, UAV, HPVC) and access the collegiate FabLab &amp; engineering workshops.
-          ${!member.sae_id ? '<br><span style="color:#B45309; font-weight:700; display:inline-block; margin-top:0.4rem;">ℹ️ Official 9-Digit SAE ID: Your official ID will be entered by the Chapter Chairman via the Admin Portal after portal generation on saeindia.org. Once entered, you will automatically receive an email and event registration will be unlocked.</span>' : ''}
         </p>
       </div>
 

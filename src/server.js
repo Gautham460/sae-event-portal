@@ -246,6 +246,40 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { success: true, count: teams.length, data: teams });
       }
 
+      // 7.1 Team Members - Get Roster
+      if (pathname.startsWith('/api/teams/') && pathname.endsWith('/members') && method === 'GET') {
+        const teamId = pathname.replace('/api/teams/', '').replace('/members', '');
+        const members = db.getTeamMembers(teamId);
+        return sendJson(res, 200, { success: true, count: members.length, data: members });
+      }
+
+      // 7.2 Team Members - Add Member (Admin Only)
+      if (pathname.startsWith('/api/teams/') && pathname.endsWith('/members') && method === 'POST') {
+        if (!verifyAdmin(req, query)) {
+          return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin authentication required.' });
+        }
+        const teamId = pathname.replace('/api/teams/', '').replace('/members', '');
+        const body = await parseBody(req);
+        try {
+          const newMember = db.addTeamMember(teamId, body);
+          return sendJson(res, 201, { success: true, message: 'Member added to team roster!', data: newMember });
+        } catch (err) {
+          return sendJson(res, 400, { success: false, error: err.message });
+        }
+      }
+
+      // 7.3 Team Members - Remove Member (Admin Only)
+      if (pathname.startsWith('/api/teams/') && pathname.includes('/members/') && method === 'DELETE') {
+        if (!verifyAdmin(req, query)) {
+          return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin authentication required.' });
+        }
+        const parts = pathname.replace('/api/teams/', '').split('/members/');
+        const teamId = parts[0];
+        const memberId = parts[1];
+        const removed = db.removeTeamMember(teamId, memberId);
+        return sendJson(res, 200, { success: removed, message: removed ? 'Member removed from team roster' : 'Member not found' });
+      }
+
       // 8. Single Team
       if (pathname.startsWith('/api/teams/') && method === 'GET') {
         const id = pathname.replace('/api/teams/', '');
@@ -270,23 +304,25 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { success: true, message: 'Team details updated successfully', data: updated });
       }
 
-      // 9. Registrations - Create (Exclusive to verified SAE members)
+      // 9. Registrations - Create (Open to all students & delegates)
       if (pathname === '/api/registrations' && method === 'POST') {
         const body = await parseBody(req);
-        if (!body.event_id || !body.sae_id) {
-          return sendJson(res, 400, { success: false, error: 'Event ID and official 9-digit SAE Member ID are required.' });
+        if (!body.event_id || !body.full_name || !body.email) {
+          return sendJson(res, 400, { success: false, error: 'Event ID, full name, and email address are required.' });
         }
         try {
           const result = db.createRegistration(body);
 
           // Asynchronously dispatch automated emails:
-          // 1. Details to Team Lead (result.team?.lead_contact)
-          // 2. Details to Chapter Headquarters (saefisat@gmail.com)
-          // 3. Automated congratulatory confirmation to the registered user
+          // 1. Details to Chapter Chairman (benoshinubaby19@gmail.com)
+          // 2. Details to Team Lead (result.team?.lead_contact)
+          // 3. Details to Chapter Headquarters (saefisat@gmail.com)
+          // 4. Automated congratulatory confirmation to the registered user
           emailService.sendEventRegistrationEmails(result.registration, result.event, result.team)
             .then(() => {
               db.updateRegistrationEmailStatus(result.registration.id, {
                 email_sent_to_admin: 'saefisat@gmail.com',
+                email_sent_to_chairman: 'benoshinubaby19@gmail.com',
                 email_sent_to_lead: result.team ? result.team.lead_contact : null,
                 email_sent_to_user: result.registration.email,
                 email_status: 'Delivered',
@@ -300,6 +336,44 @@ const server = http.createServer(async (req, res) => {
             message: 'Registration confirmed! Digital pass generated and confirmation email sent.',
             data: result.registration,
             event: result.event
+          });
+        } catch (err) {
+          return sendJson(res, 400, { success: false, error: err.message });
+        }
+      }
+
+      // 9.1 Team Registration - Direct Application for Competition Teams
+      if (pathname === '/api/team-registrations' && method === 'POST') {
+        const body = await parseBody(req);
+        if (!body.team_id || !body.full_name || !body.email) {
+          return sendJson(res, 400, { success: false, error: 'Team ID, full name, and email address are required.' });
+        }
+        try {
+          const result = db.createTeamRegistration(body);
+
+          // Asynchronously dispatch automated emails:
+          // 1. Executive alert to Chapter Chairman (benoshinubaby19@gmail.com)
+          // 2. Technical evaluation sheet to Division Team Lead (result.team.lead_contact)
+          // 3. Central sync to Chapter Headquarters (saefisat@gmail.com)
+          // 4. Application confirmation pass to candidate (result.registration.email)
+          emailService.sendTeamRegistrationEmails(result.registration, result.team)
+            .then(() => {
+              db.updateRegistrationEmailStatus(result.registration.id, {
+                email_sent_to_admin: 'saefisat@gmail.com',
+                email_sent_to_chairman: 'benoshinubaby19@gmail.com',
+                email_sent_to_lead: result.team.lead_contact,
+                email_sent_to_user: result.registration.email,
+                email_status: 'Delivered',
+                email_sent_at: new Date().toISOString()
+              });
+            })
+            .catch(err => console.error('Error dispatching team registration emails:', err.message));
+
+          return sendJson(res, 201, {
+            success: true,
+            message: `Team application submitted for ${result.team.name}! Details emailed to Chapter Chairman and Team Lead.`,
+            data: result.registration,
+            team: result.team
           });
         } catch (err) {
           return sendJson(res, 400, { success: false, error: err.message });
@@ -366,17 +440,18 @@ const server = http.createServer(async (req, res) => {
           return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin authentication required.' });
         }
         const regs = db.getRegistrations();
-        const headers = ['Registration ID', 'Event Title', 'Attendee Name', 'Official SAE 9-Digit ID', 'Email', 'Phone', 'College', 'Team Name', 'Tier', 'Amount Paid', 'Checked In', 'Registered At'];
+        const headers = ['Registration ID', 'Event Title', 'Attendee Name', 'Pass Code / Candidate ID', 'Area of Interest', 'Email', 'Phone', 'College', 'Team Name', 'Pass Category', 'Amount Paid', 'Checked In', 'Registered At'];
         const rows = regs.map(r => [
           r.id,
           `"${(r.event_title || '').replace(/"/g, '""')}"`,
           `"${(r.full_name || '').replace(/"/g, '""')}"`,
-          `"${r.sae_id || ''}"`,
+          `"${r.unique_id || r.candidate_id || r.pass_code || r.ticket_code || ''}"`,
+          `"${(r.area_of_interest || '').replace(/"/g, '""')}"`,
           `"${r.email}"`,
           `"${r.phone}"`,
           `"${(r.college || '').replace(/"/g, '""')}"`,
           `"${(r.team_name || '').replace(/"/g, '""')}"`,
-          `"${r.ticket_tier}"`,
+          `"${r.pass_category || r.ticket_tier || 'Delegate Pass'}"`,
           r.amount_paid,
           r.checked_in ? 'YES' : 'NO',
           r.created_at
@@ -466,20 +541,24 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { success: true, data: member });
       }
 
-      // 18.1 Verify SAE 9-Digit Member ID (Public validation for event registration)
+      // 18.1 Verify Student Record (Optional lookup)
       if (pathname.startsWith('/api/members/verify/') && method === 'GET') {
-        const q = decodeURIComponent(pathname.replace('/api/members/verify/', ''));
-        const member = db.getMemberBySaeId(q);
+        const q = decodeURIComponent(pathname.replace('/api/members/verify/', '')).trim();
+        const member = (db.data.memberships || []).find(m => 
+          (m.student_id && m.student_id.toLowerCase() === q.toLowerCase()) || 
+          (m.email && m.email.toLowerCase() === q.toLowerCase()) ||
+          (m.membership_id && m.membership_id.toLowerCase() === q.toLowerCase()) ||
+          (m.full_name && m.full_name.toLowerCase().includes(q.toLowerCase()))
+        );
         if (!member) {
-          return sendJson(res, 404, {
-            success: false,
+          return sendJson(res, 200, {
+            success: true,
             verified: false,
-            error: `SAE Member ID '${q}' not found in chapter database. Only official SAE members can register for competition events.`
+            message: 'Student record not found in cache. You can proceed with registration directly.'
           });
         }
         const memberData = {
           id: member.id,
-          sae_id: member.sae_id,
           membership_id: member.membership_id,
           full_name: member.full_name,
           email: member.email,
@@ -493,7 +572,7 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, {
           success: true,
           verified: true,
-          message: 'Active SAE Member verified!',
+          message: 'Student record verified!',
           member: memberData,
           data: memberData
         });
@@ -548,9 +627,9 @@ const server = http.createServer(async (req, res) => {
           return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin authentication required.' });
         }
         const members = db.getMemberships();
-        const headers = ['Official SAE 9-Digit ID', 'Student Roll No', 'Full Name', 'Email', 'Phone', 'College', 'Department', 'Year', 'Division', 'Subsystem', 'Tier', 'Fee Paid', 'Status', 'Valid Until', 'Joined At'];
+        const headers = ['Membership ID', 'Student Roll No', 'Full Name', 'Email', 'Phone', 'College', 'Department', 'Year', 'Division', 'Subsystem', 'Tier', 'Fee Paid', 'Status', 'Valid Until', 'Joined At'];
         const rows = members.map(m => [
-          `"${m.sae_id || ''}"`,
+          `"${m.membership_id || m.id || ''}"`,
           `"${m.student_id || ''}"`,
           `"${(m.full_name || '').replace(/"/g, '""')}"`,
           `"${m.email}"`,

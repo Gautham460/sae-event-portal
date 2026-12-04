@@ -871,6 +871,46 @@ const SEED_DATA = {
       "color": "#0284C7",
       "location": "Kollam"
     }
+  ],
+  "memberships": [
+    {
+      "id": "mem-seed-1",
+      "membership_id": "SAE-MEM-2026-1001",
+      "sae_id": "724018291",
+      "full_name": "Arjun Sharma",
+      "email": "arjun.sharma@fisat.ac.in",
+      "phone": "+91 98470 12345",
+      "student_id": "FIT23ME045",
+      "college": "Federal Institute of Science and Technology",
+      "department": "Mechanical Engineering",
+      "year": "3rd Year (Sem 5-6)",
+      "preferred_division": "SAE Collegiate Member (Full Chapter Access)",
+      "tier": "Collegiate Membership Pass",
+      "annual_fee": 650,
+      "status": "Active / Verified",
+      "sae_id_entered_by": "Chapter Chairman",
+      "sae_id_assigned_at": "2026-09-01T10:00:00.000Z",
+      "created_at": "2026-09-01T09:30:00.000Z"
+    },
+    {
+      "id": "mem-seed-2",
+      "membership_id": "SAE-MEM-2026-1002",
+      "sae_id": "724019482",
+      "full_name": "Devika Nambiar",
+      "email": "devika.nambiar@fisat.ac.in",
+      "phone": "+91 94471 88321",
+      "student_id": "FIT23EE012",
+      "college": "Federal Institute of Science and Technology",
+      "department": "Electrical & Electronics",
+      "year": "2nd Year (Sem 3-4)",
+      "preferred_division": "SAE Collegiate Member (Full Chapter Access)",
+      "tier": "Collegiate Membership Pass",
+      "annual_fee": 650,
+      "status": "Active / Verified",
+      "sae_id_entered_by": "Chapter Chairman",
+      "sae_id_assigned_at": "2026-09-05T11:00:00.000Z",
+      "created_at": "2026-09-05T10:15:00.000Z"
+    }
   ]
 };
 
@@ -884,7 +924,7 @@ class DatabaseManager {
       if (fs.existsSync(DB_FILE)) {
         const raw = fs.readFileSync(DB_FILE, 'utf8');
         const parsed = JSON.parse(raw);
-        if (!parsed.memberships || !Array.isArray(parsed.memberships)) {
+        if (!parsed.memberships || !Array.isArray(parsed.memberships) || parsed.memberships.length === 0) {
           parsed.memberships = JSON.parse(JSON.stringify(SEED_DATA.memberships));
         }
         return parsed;
@@ -986,6 +1026,52 @@ class DatabaseManager {
     return this.data.teams.find(t => t.id.toLowerCase() === q || (q === 'vortex' && t.id === 'velox') || (q === 'velox' && t.id === 'vortex')) || null;
   }
 
+  getTeamMembers(teamId) {
+    const team = this.getTeamById(teamId);
+    if (!team) return [];
+    if (!Array.isArray(team.members)) {
+      team.members = [];
+    }
+    return team.members;
+  }
+
+  addTeamMember(teamId, memberData) {
+    const team = this.getTeamById(teamId);
+    if (!team) throw new Error(`Team '${teamId}' not found`);
+    if (!Array.isArray(team.members)) {
+      team.members = [];
+    }
+    const randomNum = Math.floor(1000 + Math.random() * 9000);
+    const newMember = {
+      id: memberData.id || `tm-${Date.now()}-${randomNum}`,
+      unique_id: memberData.unique_id || `TM-2026-${randomNum}`,
+      name: memberData.name || memberData.full_name || 'Team Member',
+      role: memberData.role || memberData.subsystem || 'Team Engineer',
+      department: memberData.department || 'Mechanical Engineering',
+      academic_year: memberData.academic_year || memberData.year || '2nd Year',
+      email: memberData.email || '',
+      phone: memberData.phone || '',
+      added_at: new Date().toISOString()
+    };
+    team.members.push(newMember);
+    team.members_count = team.members.length;
+    this.saveData();
+    return newMember;
+  }
+
+  removeTeamMember(teamId, memberId) {
+    const team = this.getTeamById(teamId);
+    if (!team || !Array.isArray(team.members)) return false;
+    const initialLen = team.members.length;
+    team.members = team.members.filter(m => m.id !== memberId && m.unique_id !== memberId);
+    if (team.members.length !== initialLen) {
+      team.members_count = team.members.length;
+      this.saveData();
+      return true;
+    }
+    return false;
+  }
+
   updateTeam(id, teamData) {
     const idx = this.data.teams.findIndex(t => t.id === id || t.id.toLowerCase() === id.toLowerCase());
     if (idx === -1) return null;
@@ -1009,20 +1095,15 @@ class DatabaseManager {
       throw new Error("Registration is closed. Event has reached maximum capacity.");
     }
 
-    const saeId = (regData.sae_id || '').trim();
-    if (!saeId) {
-      throw new Error("Official 9-digit SAE Member ID is required to register for events.");
-    }
-
-    // Verify official membership against database
-    const member = this.getMemberBySaeId(saeId);
-    if (!member) {
-      throw new Error(`Access Denied: SAE Member ID '${saeId}' is not found in the chapter database. Only verified SAE members can register for competition events. Please check your 9-digit ID or register for SAE collegiate membership first.`);
-    }
+    const member = (regData.sae_id ? this.getMemberBySaeId(regData.sae_id) : null) || 
+                   this.getMemberships().find(m => 
+                     (regData.email && m.email && m.email.toLowerCase() === regData.email.toLowerCase()) ||
+                     (regData.student_id && m.student_id && m.student_id.toLowerCase() === regData.student_id.toLowerCase())
+                   ) || null;
 
     const randomNum = Math.floor(1000 + Math.random() * 9000);
     const codePrefix = event.category.substring(0, 3).toUpperCase();
-    const ticketCode = `SAE-2026-${codePrefix}${randomNum}`;
+    const passCode = `SAE-PASS-${codePrefix}${randomNum}`;
 
     // Resolve associated division / team and team lead
     const teams = this.getTeams();
@@ -1047,30 +1128,39 @@ class DatabaseManager {
 
     const newReg = {
       id: `reg-${Date.now()}`,
-      ticket_code: ticketCode,
+      unique_id: passCode,
+      candidate_id: passCode,
+      pass_code: passCode,
+      ticket_code: passCode,
       event_id: event.id,
       event_title: event.title,
       team_id: team ? team.id : null,
       team_name_division: team ? team.name : event.team,
       team_lead_name: team ? team.lead_name : null,
       team_lead_email: team ? team.lead_contact : null,
-      sae_id: member.sae_id || saeId,
-      member_id: member.id,
-      member_status: 'Verified Active Member',
-      full_name: regData.full_name || member.full_name || "Delegate",
-      email: regData.email || member.email || "",
-      phone: regData.phone || member.phone || "",
-      college: regData.college || member.college || "Federal Institute of Science and Technology",
+      member_id: member ? member.id : null,
+      member_status: member ? 'Collegiate Member' : 'Registered Attendee',
+      full_name: regData.full_name || (member ? member.full_name : "Delegate"),
+      email: regData.email || (member ? member.email : ""),
+      phone: regData.phone || (member ? member.phone : ""),
+      college: regData.college || (member ? member.college : "Federal Institute of Science and Technology"),
       team_name: regData.team_name || "Individual Participant",
       delegation_size: Number(regData.delegation_size) || 1,
-      ticket_tier: regData.ticket_tier || "SAE Member Pass",
-      amount_paid: 0, // No payment required for SAE members!
+      pass_category: regData.pass_category || regData.ticket_tier || "Delegate Pass",
+      ticket_tier: regData.pass_category || regData.ticket_tier || "Delegate Pass",
+      area_of_interest: regData.area_of_interest || "General Motorsport",
+      experience: regData.experience || "",
+      past_activities: regData.past_activities || "",
+      department: regData.department || (member ? member.department : ""),
+      academic_year: regData.academic_year || (member ? member.year : ""),
+      amount_paid: 0,
       payment_screenshot: null,
       transaction_id: null,
-      payment_status: 'Complimentary Member Pass (Paid Chapter Dues)',
+      payment_status: 'Complimentary Pass',
       email_sent_to_admin: 'saefisat@gmail.com',
+      email_sent_to_chairman: 'benoshinubaby19@gmail.com',
       email_sent_to_lead: team ? team.lead_contact : null,
-      email_sent_to_user: regData.email || member.email || '',
+      email_sent_to_user: regData.email || (member ? member.email : ''),
       email_status: 'Delivered / Synced',
       checked_in: false,
       created_at: new Date().toISOString()
@@ -1085,10 +1175,79 @@ class DatabaseManager {
     return { registration: newReg, event, team, member };
   }
 
+  createTeamRegistration(regData) {
+    const teams = this.getTeams();
+    const team = teams.find(t => 
+      t.id.toLowerCase() === (regData.team_id || '').toLowerCase() || 
+      t.name.toLowerCase() === (regData.team_id || '').toLowerCase() ||
+      (t.id === 'vortex' && (regData.team_id || '').toLowerCase().includes('velox'))
+    );
+    if (!team) {
+      throw new Error(`Team '${regData.team_id}' not found`);
+    }
+
+    if (!regData.full_name || !regData.email) {
+      throw new Error("Full name and email address are required to apply for competition teams.");
+    }
+
+    const member = (regData.sae_id ? this.getMemberBySaeId(regData.sae_id) : null) || 
+                   this.getMemberships().find(m => 
+                     (regData.email && m.email && m.email.toLowerCase() === regData.email.toLowerCase()) ||
+                     (regData.student_id && m.student_id && m.student_id.toLowerCase() === regData.student_id.toLowerCase())
+                   ) || null;
+
+    // Generate a unique person ID for each candidate
+    const randomNum = Math.floor(1000 + Math.random() * 9000);
+    const candidateUniqueId = `TM-2026-${randomNum}`;
+
+    const newReg = {
+      id: `team-reg-${Date.now()}`,
+      unique_id: candidateUniqueId,
+      candidate_id: candidateUniqueId,
+      pass_code: candidateUniqueId,
+      ticket_code: candidateUniqueId,
+      type: 'Team Application',
+      event_id: null,
+      event_title: `${team.name} Division Recruitment`,
+      team_id: team.id,
+      team_name_division: team.name,
+      team_lead_name: team.lead_name,
+      team_lead_email: team.lead_contact,
+      member_id: member ? member.id : null,
+      member_status: member ? 'Collegiate Member' : 'Team Candidate',
+      full_name: regData.full_name || (member ? member.full_name : "Applicant"),
+      email: regData.email || (member ? member.email : ""),
+      phone: regData.phone || (member ? member.phone : ""),
+      college: regData.college || (member ? member.college : "Federal Institute of Science and Technology"),
+      department: regData.department || (member ? member.department : ""),
+      academic_year: regData.academic_year || (member ? member.year : ""),
+      experience: regData.experience || "",
+      area_of_interest: regData.area_of_interest || "General Motorsport",
+      past_activities: regData.past_activities || "",
+      pass_category: "Competition Division Recruitment",
+      ticket_tier: "Competition Division Recruitment",
+      amount_paid: 0,
+      payment_status: 'Complimentary Application',
+      email_sent_to_admin: 'saefisat@gmail.com',
+      email_sent_to_chairman: 'benoshinubaby19@gmail.com',
+      email_sent_to_lead: team.lead_contact,
+      email_sent_to_user: regData.email || (member ? member.email : ''),
+      email_status: 'Delivered / Synced',
+      checked_in: false,
+      created_at: new Date().toISOString()
+    };
+
+    this.data.registrations.unshift(newReg);
+    this.saveData();
+
+    return { registration: newReg, team, member };
+  }
+
   updateRegistrationEmailStatus(id, emailMeta) {
     const reg = this.data.registrations.find(r => r.id === id || r.ticket_code === id);
     if (!reg) return null;
     reg.email_sent_to_admin = emailMeta.email_sent_to_admin || 'saefisat@gmail.com';
+    reg.email_sent_to_chairman = emailMeta.email_sent_to_chairman || reg.email_sent_to_chairman || 'benoshinubaby19@gmail.com';
     reg.email_sent_to_lead = emailMeta.email_sent_to_lead || reg.team_lead_email || null;
     reg.email_sent_to_user = emailMeta.email_sent_to_user || reg.email;
     reg.email_status = emailMeta.email_status || 'Delivered';

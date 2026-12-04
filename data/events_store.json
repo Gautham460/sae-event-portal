@@ -34,7 +34,8 @@
         "insta_handle": "frc_corsa",
         "linkedin_name": "FRC CORSA"
       },
-      "location": "CoASTT High Performance Centre in Coimbatore, Tamil Nadu"
+      "location": "CoASTT High Performance Centre in Coimbatore, Tamil Nadu",
+      "members": []
     },
     {
       "id": "forza",
@@ -70,7 +71,8 @@
         "insta_handle": "frc_forza",
         "linkedin_name": "FRC FORZA"
       },
-      "location": "Hyderabad"
+      "location": "Hyderabad",
+      "members": []
     },
     {
       "id": "redline",
@@ -106,7 +108,8 @@
         "insta_handle": "frc.redline",
         "linkedin_name": "FRC REDLINE"
       },
-      "location": "Coimbatore"
+      "location": "Coimbatore",
+      "members": []
     },
     {
       "id": "zeon",
@@ -142,7 +145,8 @@
         "insta_handle": "frc.zeon",
         "linkedin_name": "FRC ZEON"
       },
-      "location": "Chennai"
+      "location": "Chennai",
+      "members": []
     },
     {
       "id": "kaizen",
@@ -178,7 +182,8 @@
         "insta_handle": "frc_kaizen",
         "linkedin_name": "FRC KAIZEN"
       },
-      "location": "Kari Motor Speedway, Coimbatore"
+      "location": "Kari Motor Speedway, Coimbatore",
+      "members": []
     },
     {
       "id": "stellar",
@@ -214,7 +219,8 @@
         "insta_handle": "frc_stellar",
         "linkedin_name": "STELLAR"
       },
-      "location": "Chengalpattu, Tamil Nadu, India"
+      "location": "Chengalpattu, Tamil Nadu, India",
+      "members": []
     },
     {
       "id": "falcon",
@@ -250,7 +256,8 @@
         "insta_handle": "sae_fisat",
         "linkedin_name": "SAE FISAT"
       },
-      "location": "KCG College of Technology in Chennai, Tamil Nadu"
+      "location": "KCG College of Technology in Chennai, Tamil Nadu",
+      "members": []
     },
     {
       "id": "ionix",
@@ -286,7 +293,8 @@
         "insta_handle": "frc.ionix",
         "linkedin_name": "FRC IONIX"
       },
-      "location": "Coimbatore"
+      "location": "Coimbatore",
+      "members": []
     },
     {
       "id": "vortex",
@@ -322,7 +330,8 @@
         "insta_handle": "frc_vortex",
         "linkedin_name": "FRC VORTEX"
       },
-      "location": "Kollam"
+      "location": "Kollam",
+      "members": []
     }
   ],
   "events": [

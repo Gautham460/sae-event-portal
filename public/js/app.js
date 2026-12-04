@@ -395,7 +395,7 @@ async function loadTeams() {
               </div>
             </div>
 
-            <div class="team-footer-actions">
+            <div class="team-footer-actions" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.85rem;">
               <div class="social-links">
                 <a href="${t.socials?.instagram || 'https://www.instagram.com'}" target="_blank" rel="noopener noreferrer" class="social-btn instagram-btn" title="Open Instagram Profile: @${t.socials?.insta_handle || t.name}">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -422,8 +422,13 @@ async function loadTeams() {
                 </a>
               </div>
 
-              <div style="font-size:0.8rem; font-weight:700; color:var(--blue-primary); text-transform:uppercase; letter-spacing:0.05em;">
-                ${t.members_count} Student Engineers
+              <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap;">
+                <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;">
+                  ${t.members_count} Engineers
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="openTeamRegistrationModal('${t.id}')" style="padding:0.45rem 1rem; font-weight:700; box-shadow:0 2px 8px rgba(0,98,255,0.25);">
+                  🏎️ Register / Join ${t.name} &rarr;
+                </button>
               </div>
             </div>
           </div>
@@ -496,8 +501,95 @@ async function loadSchedule() {
   }
 }
 
+// BHARATHAM-STYLE OPENING SCENE LOADER CONTROLLER
+let openingLoaderTimer = null;
+let openingLoaderDismissed = false;
+
+function dismissOpeningLoader() {
+  if (openingLoaderDismissed) return;
+  openingLoaderDismissed = true;
+  if (openingLoaderTimer) clearInterval(openingLoaderTimer);
+
+  const loader = document.getElementById('sae-opening-loader');
+  if (!loader) return;
+
+  const bar = document.getElementById('sae-loader-bar');
+  const percentText = document.getElementById('sae-loader-percent');
+  const statusText = document.getElementById('sae-loader-status');
+
+  if (bar) bar.style.width = '100%';
+  if (percentText) percentText.textContent = '100%';
+  if (statusText) statusText.textContent = 'SYSTEMS ONLINE';
+
+  setTimeout(() => {
+    loader.classList.add('fade-out');
+    setTimeout(() => {
+      try { loader.remove(); } catch (e) { loader.style.display = 'none'; }
+    }, 1100);
+  }, 450);
+}
+
+function initOpeningSceneLoader() {
+  const loader = document.getElementById('sae-opening-loader');
+  if (!loader) return;
+
+  const bar = document.getElementById('sae-loader-bar');
+  const percentText = document.getElementById('sae-loader-percent');
+  const statusText = document.getElementById('sae-loader-status');
+
+  const milestones = [
+    { threshold: 0, text: 'INITIALIZING TELEMETRY...' },
+    { threshold: 22, text: 'CALIBRATING 9 RACING DIVISIONS...' },
+    { threshold: 52, text: 'VERIFYING SAEINDIA REGISTRY...' },
+    { threshold: 80, text: 'WARMING UP ENGINES & PROPULSION...' },
+    { threshold: 94, text: 'SYSTEMS READY • LAUNCHING PORTAL...' },
+    { threshold: 100, text: 'SYSTEMS ONLINE' }
+  ];
+
+  let progress = 0;
+  openingLoaderDismissed = false;
+
+  // Escape key skip listener
+  const keyHandler = (e) => {
+    if (e.key === 'Escape') {
+      dismissOpeningLoader();
+      window.removeEventListener('keydown', keyHandler);
+    }
+  };
+  window.addEventListener('keydown', keyHandler);
+
+  // Smooth cinematic slow count (~3.8 seconds total)
+  openingLoaderTimer = setInterval(() => {
+    if (openingLoaderDismissed) return;
+
+    progress = Math.min(100, progress + 1);
+
+    if (bar) bar.style.width = `${progress}%`;
+    if (percentText) percentText.textContent = `${progress}%`;
+
+    // Find active milestone
+    for (let i = milestones.length - 1; i >= 0; i--) {
+      if (progress >= milestones[i].threshold) {
+        if (statusText && statusText.textContent !== milestones[i].text) {
+          statusText.textContent = milestones[i].text;
+        }
+        break;
+      }
+    }
+
+    if (progress >= 100) {
+      clearInterval(openingLoaderTimer);
+      setTimeout(() => {
+        dismissOpeningLoader();
+        window.removeEventListener('keydown', keyHandler);
+      }, 500);
+    }
+  }, 36);
+}
+
 // Initial Boot
 function initApp() {
+  initOpeningSceneLoader();
   initCountdown();
   loadFeaturedEvents();
   loadStats();
