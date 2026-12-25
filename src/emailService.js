@@ -1,12 +1,18 @@
 const nodemailer = require('nodemailer');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
-const OUTBOX_FILE = path.join(__dirname, '..', 'data', 'emails_outbox.json');
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.VERCEL_ENV || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const OUTBOX_FILE = IS_SERVERLESS
+  ? path.join(os.tmpdir(), 'sae-data', 'emails_outbox.json')
+  : path.join(__dirname, '..', 'data', 'emails_outbox.json');
 const ADMIN_NOTIFICATION_EMAIL = process.env.ADMIN_EMAIL || 'saefisat@gmail.com';
 const CHAIRMAN_EMAIL = process.env.CHAIRMAN_EMAIL || 'benoshinubaby19@gmail.com';
 const SENDER_EMAIL = process.env.SMTP_USER || 'saefisat@gmail.com';
 const SENDER_NAME = 'SAEINDIA Collegiate Chapter FISAT';
+const VERCEL_HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const APP_URL = (process.env.APP_URL || (VERCEL_HOST ? `https://${VERCEL_HOST}` : 'https://sae.fisat.ac.in')).replace(/\/+$/, '');
 
 // Create transporter if credentials exist
 let transporter = null;
@@ -242,7 +248,7 @@ async function sendEventRegistrationEmails(reg, event, team) {
           </div>
 
           <div style="margin-top:20px; text-align:center;">
-            <a href="http://localhost:3000" style="background:#0062FF; color:#fff; text-decoration:none; padding:10px 20px; border-radius:6px; font-weight:700; font-size:14px; display:inline-block;">
+            <a href="${APP_URL}" style="background:#0062FF; color:#fff; text-decoration:none; padding:10px 20px; border-radius:6px; font-weight:700; font-size:14px; display:inline-block;">
               Open Admin Registrations Table &rarr;
             </a>
           </div>
@@ -333,7 +339,7 @@ async function sendEventRegistrationEmails(reg, event, team) {
               <a href="mailto:${reg.email}?subject=Regarding%20${encodeURIComponent(eventTitle)}%20-%20SAE%20FISAT" style="background:#0062FF; color:#fff; text-decoration:none; padding:10px 20px; border-radius:6px; font-weight:700; font-size:13px; display:inline-block; margin-right:8px;">
                 ✉️ Contact Attendee (${reg.email})
               </a>
-              <a href="http://localhost:3000" style="background:#0F172A; color:#fff; text-decoration:none; padding:10px 20px; border-radius:6px; font-weight:700; font-size:13px; display:inline-block;">
+              <a href="${APP_URL}" style="background:#0F172A; color:#fff; text-decoration:none; padding:10px 20px; border-radius:6px; font-weight:700; font-size:13px; display:inline-block;">
                 🛡️ View in Portal
               </a>
             </div>
@@ -858,7 +864,7 @@ async function sendMembershipEmails(member) {
           </table>
 
           <div style="margin-top:20px; text-align:center;">
-            <a href="http://localhost:3000" style="background:#0062FF; color:#fff; text-decoration:none; padding:10px 20px; border-radius:6px; font-weight:700; font-size:14px; display:inline-block;">
+            <a href="${APP_URL}" style="background:#0062FF; color:#fff; text-decoration:none; padding:10px 20px; border-radius:6px; font-weight:700; font-size:14px; display:inline-block;">
               View Membership Roster in Admin Portal &rarr;
             </a>
           </div>
@@ -960,7 +966,7 @@ async function sendSaeIdAssignedEmail(member) {
           </div>
 
           <div style="text-align:center; margin-top:25px;">
-            <a href="http://localhost:3000" class="btn">Explore Events &amp; Register Now &rarr;</a>
+            <a href="${APP_URL}" class="btn">Explore Events &amp; Register Now &rarr;</a>
           </div>
         </div>
         <div class="footer">

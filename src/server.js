@@ -2,6 +2,24 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const url = require('url');
+
+// Load .env file if present (zero-dependency)
+const envPath = path.join(__dirname, '..', '.env');
+if (fs.existsSync(envPath)) {
+  fs.readFileSync(envPath, 'utf8').split(/\r?\n/).forEach(line => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) return;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx > 0) {
+      const key = trimmed.slice(0, eqIdx).trim();
+      const val = trimmed.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, '');
+      if (key && !(key in process.env)) {
+        process.env[key] = val;
+      }
+    }
+  });
+}
+
 const db = require('./db');
 const emailService = require('./emailService');
 
@@ -10,26 +28,45 @@ const crypto = require('crypto');
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
-// Admin Authentication Config
+// Admin Authentication Config (Stateless HMAC tokens so Vercel serverless instances share auth)
 const ADMIN_USERNAME = process.env.ADMIN_USER || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'sae@fisat2026';
-const ACTIVE_ADMIN_TOKENS = new Set();
+const TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
+const REVOKED_ADMIN_TOKENS = new Set();
 
 function generateAdminToken() {
-  const token = 'sae_adm_' + crypto.randomBytes(24).toString('hex');
-  ACTIVE_ADMIN_TOKENS.add(token);
-  return token;
+  const exp = (Date.now() + TOKEN_TTL_MS).toString(36);
+  const nonce = crypto.randomBytes(8).toString('hex');
+  const payload = `${ADMIN_USERNAME}.${exp}.${nonce}`;
+  const sig = crypto.createHmac('sha256', ADMIN_PASSWORD).update(payload).digest('hex');
+  return `sae_adm_${payload}.${sig}`;
+}
+
+function isValidAdminToken(token) {
+  if (!token || !token.startsWith('sae_adm_') || REVOKED_ADMIN_TOKENS.has(token)) return false;
+  const raw = token.slice('sae_adm_'.length);
+  const parts = raw.split('.');
+  if (parts.length !== 4) return false;
+  const [user, expHex, nonce, sig] = parts;
+  if (user !== ADMIN_USERNAME) return false;
+  const exp = parseInt(expHex, 36);
+  if (!Number.isFinite(exp) || Date.now() > exp) return false;
+  const expectedSig = crypto.createHmac('sha256', ADMIN_PASSWORD).update(`${user}.${expHex}.${nonce}`).digest('hex');
+  const sigBuf = Buffer.from(sig, 'utf8');
+  const expBuf = Buffer.from(expectedSig, 'utf8');
+  if (sigBuf.length !== expBuf.length) return false;
+  return crypto.timingSafeEqual(sigBuf, expBuf);
 }
 
 function verifyAdmin(req, query = {}) {
   const authHeader = req.headers['authorization'] || '';
   if (authHeader.startsWith('Bearer ')) {
     const token = authHeader.substring(7).trim();
-    if (ACTIVE_ADMIN_TOKENS.has(token)) return true;
+    if (isValidAdminToken(token)) return true;
   }
   const customHeader = req.headers['x-admin-key'];
   if (customHeader && customHeader === ADMIN_PASSWORD) return true;
-  if (query && query.token && ACTIVE_ADMIN_TOKENS.has(query.token)) return true;
+  if (query && query.token && isValidAdminToken(query.token)) return true;
   if (query && query.key && query.key === ADMIN_PASSWORD) return true;
   return false;
 }
@@ -60,6 +97,9 @@ function sendJson(res, statusCode, data) {
 }
 
 function parseBody(req) {
+  if (req.body && typeof req.body === 'object') {
+    return Promise.resolve(req.body);
+  }
   return new Promise((resolve, reject) => {
     let body = '';
     req.on('data', chunk => {
@@ -123,7 +163,7 @@ function serveStatic(req, res, pathname) {
   });
 }
 
-const server = http.createServer(async (req, res) => {
+async function handleRequest(req, res) {
   const parsedUrl = url.parse(req.url, true);
   const pathname = parsedUrl.pathname;
   const query = parsedUrl.query;
@@ -168,7 +208,7 @@ const server = http.createServer(async (req, res) => {
         const authHeader = req.headers['authorization'] || '';
         if (authHeader.startsWith('Bearer ')) {
           const token = authHeader.substring(7).trim();
-          ACTIVE_ADMIN_TOKENS.delete(token);
+          REVOKED_ADMIN_TOKENS.add(token);
         }
         return sendJson(res, 200, { success: true, message: 'Logged out successfully.' });
       }
@@ -672,13 +712,19 @@ const server = http.createServer(async (req, res) => {
 
   // Serve static assets
   serveStatic(req, res, pathname);
-});
+}
 
-server.listen(PORT, () => {
-  console.log(`====================================================`);
-  console.log(`🚀 SAE Event Management Server is running!`);
-  console.log(`📡 URL: http://localhost:${PORT}`);
-  console.log(`⚡ API: http://localhost:${PORT}/api/events`);
-  console.log(`🏎️ Teams: http://localhost:${PORT}/api/teams`);
-  console.log(`====================================================`);
-});
+const server = http.createServer(handleRequest);
+
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log(`====================================================`);
+    console.log(`🚀 SAE Event Management Server is running!`);
+    console.log(`📡 URL: http://localhost:${PORT}`);
+    console.log(`⚡ API: http://localhost:${PORT}/api/events`);
+    console.log(`🏎️ Teams: http://localhost:${PORT}/api/teams`);
+    console.log(`====================================================`);
+  });
+}
+
+module.exports = handleRequest;

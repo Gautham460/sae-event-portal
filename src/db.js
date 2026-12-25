@@ -1,11 +1,19 @@
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
-const DATA_DIR = path.join(__dirname, '..', 'data');
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.VERCEL_ENV || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const SEED_DATA_DIR = path.join(__dirname, '..', 'data');
+const SEED_DB_FILE = path.join(SEED_DATA_DIR, 'events_store.json');
+const DATA_DIR = process.env.DATA_DIR || (IS_SERVERLESS ? path.join(os.tmpdir(), 'sae-data') : SEED_DATA_DIR);
 const DB_FILE = path.join(DATA_DIR, 'events_store.json');
 
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
+try {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+} catch (err) {
+  console.warn('Could not initialize DATA_DIR:', err.message);
 }
 
 // Initial Seed Data mirroring SAE FISAT collegiate club & national engineering competitions
@@ -927,6 +935,15 @@ class DatabaseManager {
         if (!parsed.memberships || !Array.isArray(parsed.memberships) || parsed.memberships.length === 0) {
           parsed.memberships = JSON.parse(JSON.stringify(SEED_DATA.memberships));
         }
+        return parsed;
+      }
+      if (IS_SERVERLESS && fs.existsSync(SEED_DB_FILE)) {
+        const raw = fs.readFileSync(SEED_DB_FILE, 'utf8');
+        const parsed = JSON.parse(raw);
+        if (!parsed.memberships || !Array.isArray(parsed.memberships) || parsed.memberships.length === 0) {
+          parsed.memberships = JSON.parse(JSON.stringify(SEED_DATA.memberships));
+        }
+        this.saveData(parsed);
         return parsed;
       }
     } catch (err) {

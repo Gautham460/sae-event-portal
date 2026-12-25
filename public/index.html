@@ -2200,6 +2200,180 @@
 
     </div>
   </div>
+
+  <!-- DEDICATED COMPETITION TEAM REGISTRATION MODAL -->
+  <div id="modal-team-registration" class="modal-overlay">
+    <div class="modal-box" style="max-width:660px; max-height:92vh; overflow-y:auto;">
+      <div class="modal-header" style="background:linear-gradient(135deg, #071326 0%, #0B1C38 100%); color:#fff; border-bottom:3px solid #0062FF;">
+        <div>
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.12em; color:#00B4D8; font-weight:800;">
+            SAE FISAT MOTORSPORT RECRUITMENT
+          </div>
+          <h3 class="modal-title" id="treg-modal-title" style="color:#fff; margin-top:0.25rem;">
+            🏎️ Competition Team Application
+          </h3>
+        </div>
+        <button class="modal-close-btn" style="color:#fff;" onclick="closeModal('modal-team-registration')">&times;</button>
+      </div>
+
+      <div class="modal-body" style="padding:1.75rem 2rem;">
+        <!-- Pre-selected Team Badge & Leads Banner -->
+        <div id="treg-team-banner" style="background:#F0F6FF; border:1.5px solid #BFDBFE; border-radius:var(--radius-sm); padding:1rem 1.25rem; margin-bottom:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <div>
+            <div style="font-size:0.7rem; text-transform:uppercase; color:#0062FF; font-weight:800; letter-spacing:0.05em;">Target Competition Division</div>
+            <div id="treg-team-name-display" style="font-size:1.15rem; font-weight:800; color:var(--navy-dark);">FRC Corsa</div>
+            <div id="treg-team-lead-display" style="font-size:0.8rem; color:#475569; margin-top:0.15rem;">Team Lead: Beno Shinu Baby (benoshinubaby19@gmail.com)</div>
+          </div>
+          <div style="background:#DBEAFE; color:#1D4ED8; font-size:0.75rem; font-weight:700; padding:0.35rem 0.75rem; border-radius:20px;">
+            Dual Lead &amp; Chairman Notification
+          </div>
+        </div>
+
+        <form id="team-registration-form" onsubmit="submitTeamRegistration(event)">
+          <input type="hidden" id="treg-team-id" />
+
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" id="treg-name" class="form-control" placeholder="e.g. Arjun Sharma" required />
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" id="treg-email" class="form-control" placeholder="arjun@fisat.ac.in" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input type="tel" id="treg-phone" class="form-control" placeholder="+91 98765 43210" required />
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label">Department *</label>
+              <select id="treg-department" class="form-control" required>
+                <option value="Mechanical Engineering" selected>Mechanical Engineering</option>
+                <option value="Electrical & Electronics">Electrical &amp; Electronics</option>
+                <option value="Electronics & Communication">Electronics &amp; Communication</option>
+                <option value="Computer Science & AI">Computer Science &amp; AI</option>
+                <option value="Civil / Automobile / Other">Civil / Automobile / Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Academic Year *</label>
+              <select id="treg-year" class="form-control" required>
+                <option value="1st Year (Sem 1-2)">1st Year (Sem 1-2)</option>
+                <option value="2nd Year (Sem 3-4)" selected>2nd Year (Sem 3-4)</option>
+                <option value="3rd Year (Sem 5-6)">3rd Year (Sem 5-6)</option>
+                <option value="4th Year (Sem 7-8)">4th Year (Sem 7-8)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Technical Evaluation Profile -->
+          <div style="background:#F8FAFD; border:1px solid #E2E8F0; border-radius:var(--radius-sm); padding:1.25rem 1.35rem; margin-bottom:1.5rem;">
+            <div style="font-size:0.75rem; text-transform:uppercase; font-weight:800; letter-spacing:0.06em; color:#0062FF; margin-bottom:0.75rem;">
+              🛠️ Candidate Experience &amp; Technical Interests
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Primary Area of Interest in this Team *</label>
+              <select id="treg-area-interest" class="form-control" required>
+                <option value="" disabled selected>Select your engineering domain</option>
+                <option value="Aerodynamics & CFD Simulation">Aerodynamics &amp; CFD Simulation</option>
+                <option value="Chassis, Spaceframe & Structural Fabrication">Chassis, Spaceframe &amp; Structural Fabrication</option>
+                <option value="Powertrain, Engine Tuning & Transmission">Powertrain, Engine Tuning &amp; Transmission</option>
+                <option value="Battery Systems, BMS & EV Micro-mobility">Battery Systems, BMS &amp; EV Micro-mobility</option>
+                <option value="Vehicle Dynamics, Suspension & Braking">Vehicle Dynamics, Suspension &amp; Braking</option>
+                <option value="Electronics, Telemetry & CAN Bus Systems">Electronics, Telemetry &amp; CAN Bus Systems</option>
+                <option value="Autonomous Robotics, UAV & Flight Control">Autonomous Robotics, UAV &amp; Flight Control</option>
+                <option value="Race Operations, Driver & Team Management">Race Operations, Driver &amp; Team Management</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Relevant Experience &amp; Technical Skills *</label>
+              <textarea id="treg-experience" class="form-control" rows="3" placeholder="Detail your technical background: CAD/SolidWorks, ANSYS, machining, welding, soldering, Python/C++, ECU calibration, previous engineering projects..." required></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Past Related Activities &amp; Competitions *</label>
+              <textarea id="treg-past-activities" class="form-control" rows="2" placeholder="List past technical competitions, hackathons, robotics challenges, karting events, workshops, or high school/college technical teams you participated in..." required></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-top:1rem;">
+            <button type="button" class="btn btn-outline" onclick="closeModal('modal-team-registration')">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" id="treg-submit-btn" style="padding:0.75rem 1.6rem; font-weight:700;">
+              🚀 Submit Application &amp; Notify Leads &rarr;
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM REGISTRATION CONFIRMATION MODAL WITH UNIQUE CANDIDATE ID -->
+  <div id="modal-team-success" class="modal-overlay">
+    <div class="modal-box" style="max-width:540px; text-align:center; padding:2rem 2.25rem;">
+      <div style="width:60px; height:60px; border-radius:50%; background:#DCFCE7; color:#15803D; font-size:2rem; font-weight:800; display:inline-flex; align-items:center; justify-content:center; margin-bottom:1rem;">
+        ✓
+      </div>
+      <div class="badge" style="background:#ECFDF5; color:#065F46; font-size:0.75rem; padding:0.3rem 0.8rem; border-radius:20px; font-weight:700; border:1px solid #A7F3D0; margin-bottom:0.75rem; display:inline-block;">
+        Recruitment Application Confirmed
+      </div>
+      <h2 style="font-family:var(--font-heading); font-size:1.6rem; color:var(--navy-dark); margin:0 0 0.5rem;">
+        Application Registered Successfully!
+      </h2>
+      <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.5; margin:0 0 1.25rem;">
+        Thank you <strong id="tsuc-candidate-name">Applicant</strong>. Your application has been logged and your technical profile has been forwarded to the Chapter Chairman and Team Leader.
+      </p>
+
+      <!-- Unique Person ID Box -->
+      <div style="background:#F0F6FF; border:2px dashed #0062FF; border-radius:10px; padding:1.15rem 1rem; margin-bottom:1.25rem;">
+        <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:#1D4ED8; font-weight:800;">
+          Your Unique Candidate ID
+        </div>
+        <div id="tsuc-unique-id" style="font-family:var(--font-mono); font-size:1.8rem; font-weight:800; color:var(--navy-dark); letter-spacing:0.06em; margin:0.35rem 0;">
+          TM-2026-XXXX
+        </div>
+        <div style="font-size:0.76rem; color:#475569;">
+          Save this ID for interview scheduling, technical trials, and chapter correspondence.
+        </div>
+      </div>
+
+      <!-- Application Details Card -->
+      <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:1rem; text-align:left; font-size:0.82rem; margin-bottom:1.5rem;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+          <span style="color:#64748B;">Registered Division:</span>
+          <strong id="tsuc-team-name" style="color:var(--navy-dark);">Team</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+          <span style="color:#64748B;">Primary Area:</span>
+          <strong id="tsuc-area" style="color:#1D4ED8;">Domain</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+          <span style="color:#64748B;">Team Lead:</span>
+          <strong id="tsuc-lead-info" style="color:var(--navy-dark);">Lead</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span style="color:#64748B;">Chapter Chairman:</span>
+          <strong style="color:var(--navy-dark);">Beno Shinu Baby</strong>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:0.75rem; justify-content:center;">
+        <button type="button" class="btn btn-outline" id="tsuc-copy-btn" onclick="copyCandidateUniqueId()">
+          📋 Copy Unique ID
+        </button>
+        <button type="button" class="btn btn-primary" onclick="closeModal('modal-team-success')">
+          Done &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
 </body>
 
 </html>
