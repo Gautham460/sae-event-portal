@@ -40,13 +40,69 @@ function sanitizeTel(phone) {
   return String(phone || '').replace(/[^\d+]/g, '');
 }
 
-function renderAvatar(member, sizePx = 124) {
-  const initials = escapeHtml(getInitials(member.name));
-  if (member.photo_url) {
-    return `<img src="${escapeHtml(member.photo_url)}" alt="${escapeHtml(member.name)}" style="width:${sizePx}px; height:${sizePx}px; border-radius:50%; object-fit:cover; border:4px solid #ffffff; box-shadow:0 10px 28px rgba(0,98,255,0.28); background:#0B1C38;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-    <div style="display:none; width:${sizePx}px; height:${sizePx}px; border-radius:50%; background:linear-gradient(135deg,#0062FF,#00B4D8); color:#fff; font-size:${Math.round(sizePx * 0.34)}px; font-weight:800; align-items:center; justify-content:center; border:4px solid #ffffff; box-shadow:0 10px 28px rgba(0,98,255,0.28);">${initials}</div>`;
-  }
-  return `<div style="display:flex; width:${sizePx}px; height:${sizePx}px; border-radius:50%; background:linear-gradient(135deg,#0062FF,#00B4D8); color:#fff; font-size:${Math.round(sizePx * 0.34)}px; font-weight:800; align-items:center; justify-content:center; border:4px solid #ffffff; box-shadow:0 10px 28px rgba(0,98,255,0.28); margin:0 auto;">${initials}</div>`;
+function renderSiteHeader(activePath = 'execom') {
+  return `
+  <header class="site-header no-print">
+    <div class="container nav-wrap">
+      <a href="/" class="brand-logo" title="SAE FISAT — Igniting Minds">
+        <img src="/images/sae-fisat-logo.png" alt="SAE FISAT — Igniting Minds" class="site-header-logo" />
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/" class="nav-item-btn">Home</a></li>
+          <li><a href="/#events" class="nav-item-btn">Events</a></li>
+          <li><a href="/#teams" class="nav-item-btn">Teams</a></li>
+          <li><a href="/execom" class="nav-item-btn ${activePath === 'execom' ? 'active' : ''}">Execom QR</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="/execom" class="btn btn-outline btn-sm">All 25 QR Cards</a>
+        <a href="/" class="btn btn-primary btn-sm">Main Portal &rarr;</a>
+      </div>
+    </div>
+  </header>`;
+}
+
+function renderSiteFooter() {
+  return `
+  <footer class="site-footer no-print" style="margin-top: 3.5rem;">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="margin-bottom:1.25rem;">
+            <a href="/" style="background:#ffffff; border-radius:8px; padding:6px 14px; display:inline-block; box-shadow:0 4px 14px rgba(0,0,0,0.3);">
+              <img src="/images/sae-fisat-logo.png" alt="SAE FISAT — Igniting Minds" style="height:44px; width:auto; display:block;" />
+            </a>
+            <div style="font-size:0.75rem; color:#60A5FA; letter-spacing:0.12em; text-transform:uppercase; margin-top:0.65rem; font-weight:700;">
+              Federal Institute of Science and Technology &bull; Kerala
+            </div>
+          </div>
+          <p style="font-size:0.88rem; color:#94A3B8; line-height:1.6; max-width:320px;">
+            The official SAEINDIA collegiate club of FISAT. Fostering future automotive innovators and motorsport engineers.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="/">Home Portal</a></li>
+            <li><a href="/execom">25 Execom QR Directory</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Contact &amp; Venue</h4>
+          <p style="font-size:0.85rem; color:#94A3B8; margin-bottom:0.75rem;">
+            FISAT Campus, Hormis Nagar, Mookkannoor P.O., Angamaly, Kerala &bull; 683577
+          </p>
+          <p style="font-size:0.85rem; color:#60A5FA; margin-bottom:0.35rem;"><a href="mailto:saefisat@gmail.com" style="color:#60A5FA;">saefisat@gmail.com</a></p>
+          <p style="font-size:0.85rem; color:#94A3B8;"><a href="tel:+917306274473" style="color:#94A3B8;">+91 73062 74473</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 SAE FISAT Collegiate Club. All rights reserved.</div>
+        <div>SAEINDIA FISAT &bull; Executive Committee</div>
+      </div>
+    </div>
+  </footer>`;
 }
 
 function renderExecomProfilePage(member, baseUrl) {
@@ -57,6 +113,16 @@ function renderExecomProfilePage(member, baseUrl) {
   const telClean = sanitizeTel(member.phone);
   const waDigits = telClean.replace(/\D/g, '');
   const instaHandle = extractInstaHandle(member.instagram);
+  const initials = escapeHtml(getInitials(member.name));
+  const isChairman = (member.role || '').toLowerCase().includes('chairman');
+
+  const photoHtml = member.photo_url
+    ? `<img src="${escapeHtml(member.photo_url)}" alt="${escapeHtml(member.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+       <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:4.5rem; font-weight:700; color:#ffffff; letter-spacing:0.06em;">${initials}</div>`
+    : `<div style="display:flex; width:100%; height:100%; align-items:center; justify-content:center; flex-direction:column; gap:0.5rem; color:#ffffff;">
+         <div style="width:120px; height:120px; border-radius:50%; background:linear-gradient(135deg,#0062FF,#00B4D8); display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:3rem; font-weight:700; box-shadow:0 10px 30px rgba(0,98,255,0.45); border:3px solid rgba(255,255,255,0.35);">${initials}</div>
+         <span style="font-family:var(--font-mono); font-size:0.72rem; color:#93C5FD; letter-spacing:0.12em;">SAE FISAT EXECOM</span>
+       </div>`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -65,373 +131,243 @@ function renderExecomProfilePage(member, baseUrl) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(member.name)} — SAE FISAT Execom #${slotNum}</title>
   <meta property="og:title" content="${escapeHtml(member.name)} — ${escapeHtml(member.role)}" />
-  <meta property="og:description" content="Official SAEINDIA FISAT Execom Member Profile" />
+  <meta property="og:description" content="Official SAEINDIA FISAT Collegiate Chapter Executive Committee Profile" />
   ${member.photo_url && !member.photo_url.startsWith('data:') ? `<meta property="og:image" content="${escapeHtml(member.photo_url)}" />` : ''}
   <link rel="icon" type="image/png" href="/images/sae-fisat-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css" />
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top, #0E2954 0%, #061224 55%, #030812 100%);
-      color: #0F172A;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem 1rem 2.5rem;
+    .execom-profile-wrap {
+      padding: 2.25rem 1rem 3.5rem;
+      max-width: 520px;
+      margin: 0 auto;
     }
-    .card {
-      width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    .execom-profile-wrap .executive-leader-card {
+      transform: none;
     }
-    .hero-band {
-      background: linear-gradient(135deg, #071326 0%, #0044B3 65%, #0062FF 100%);
-      color: #ffffff;
-      padding: 1.35rem 1.5rem 4.5rem;
-      text-align: center;
-      position: relative;
+    .execom-profile-wrap .executive-leader-card:hover {
+      transform: translateY(-4px);
     }
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 0.3rem 0.7rem;
-      border-radius: 99px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .slot-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: rgba(0, 180, 216, 0.22);
-      color: #BAE6FD;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      padding: 0.28rem 0.65rem;
-      border-radius: 99px;
-    }
-    .avatar-wrap {
-      margin-top: -3.9rem;
-      display: flex;
-      justify-content: center;
-      position: relative;
-      z-index: 2;
-    }
-    .body {
-      padding: 0.9rem 1.5rem 1.65rem;
-      text-align: center;
-    }
-    .name {
-      font-family: 'Oswald', 'Inter', sans-serif;
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: #071326;
-      margin: 0.35rem 0 0.2rem;
-      letter-spacing: 0.02em;
-    }
-    .role {
-      display: inline-block;
-      background: #EFF6FF;
-      color: #0062FF;
-      border: 1px solid #BFDBFE;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 0.28rem 0.85rem;
-      border-radius: 99px;
-      margin-bottom: 0.45rem;
-    }
-    .dept {
-      font-size: 0.82rem;
-      color: #64748B;
-      margin-bottom: 1.3rem;
-    }
-    .links-stack {
+    .execom-contact-stack {
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
-      text-align: left;
+      margin: 1.25rem 0 1.4rem;
     }
-    .action-card {
+    .execom-contact-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
       padding: 0.85rem 1rem;
-      border-radius: 14px;
-      border: 1.5px solid #E2E8F0;
-      background: #F8FAFC;
-      text-decoration: none;
-      color: #0F172A;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      background: var(--blue-soft);
+      border: 1px solid rgba(0, 98, 255, 0.16);
+      border-radius: var(--radius-md);
+      transition: var(--transition);
     }
-    .action-card:hover {
-      transform: translateY(-2px);
-      border-color: #0062FF;
-      box-shadow: 0 8px 20px rgba(0, 98, 255, 0.1);
+    .execom-contact-row:hover {
+      border-color: var(--blue-primary);
+      box-shadow: 0 6px 18px rgba(0, 98, 255, 0.1);
+      transform: translateY(-1px);
     }
-    .action-left {
+    .execom-contact-left {
       display: flex;
       align-items: center;
       gap: 0.8rem;
       min-width: 0;
     }
-    .icon-box {
+    .execom-icon-pill {
       width: 40px;
       height: 40px;
-      border-radius: 11px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 1.15rem;
       font-weight: 700;
     }
-    .icon-phone { background: #DCFCE7; color: #15803D; }
-    .icon-insta { background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF); color: #fff; }
-    .icon-linkedin { background: #DBEAFE; color: #0A66C2; }
-    .icon-email { background: #FEF3C7; color: #B45309; }
-    .meta-label {
-      font-size: 0.7rem;
+    .execom-contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #64748B;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
     }
-    .meta-val {
-      font-size: 0.92rem;
+    .execom-contact-val {
+      font-size: 0.94rem;
       font-weight: 700;
-      color: #071326;
-      white-space: nowrap;
+      color: var(--navy-dark);
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
       max-width: 220px;
     }
-    .pill-btn {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.35rem 0.75rem;
+    .execom-qr-strip {
+      margin-top: 1.35rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .execom-qr-strip img {
+      width: 78px;
+      height: 78px;
       border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      flex-shrink: 0;
+      border: 1px solid var(--border-light);
+      padding: 4px;
+      background: #ffffff;
     }
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.65rem;
-      margin-top: 1.25rem;
+    @media (max-width: 480px) {
+      .execom-profile-wrap { padding: 1.25rem 0.85rem 2.5rem; }
+      .execom-contact-val { max-width: 155px; font-size: 0.86rem; }
     }
-    .primary-btn {
-      background: linear-gradient(135deg, #0062FF, #0044B3);
-      color: #ffffff;
-      border: none;
-      border-radius: 11px;
-      padding: 0.78rem 0.9rem;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-    }
-    .secondary-btn {
-      background: #EFF6FF;
-      color: #0062FF;
-      border: 1.5px solid #BFDBFE;
-      border-radius: 11px;
-      padding: 0.78rem 0.9rem;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-    }
-    .qr-mini {
-      margin-top: 1.25rem;
-      padding-top: 1rem;
-      border-top: 1px dashed #CBD5E1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-      text-align: left;
-    }
-    .footer-links {
-      margin-top: 1.15rem;
-      display: flex;
-      gap: 1.1rem;
-      justify-content: center;
-      font-size: 0.82rem;
-    }
-    .footer-links a {
-      color: #93C5FD;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .footer-links a:hover { text-decoration: underline; }
-    .muted-empty { color: #94A3B8; font-weight: 500; font-style: italic; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="hero-band">
-      <div class="top-bar">
-        <span class="brand-pill">
-          <img src="/images/sae-fisat-icon.png" alt="SAE" style="height:16px; width:auto;" />
-          SAEINDIA FISAT
+  ${renderSiteHeader('profile')}
+
+  <main class="execom-profile-wrap">
+    <div style="text-align:center; margin-bottom:1.35rem;">
+      <span class="section-tag" style="margin-bottom:0.35rem;">/ Executive Committee Profile</span>
+    </div>
+
+    <article class="executive-leader-card ${isChairman ? '' : ''}" style="${isChairman ? 'border-color: rgba(245, 158, 11, 0.45);' : ''}">
+      <div class="leader-photo-frame">
+        ${photoHtml}
+        <div class="leader-photo-gradient"></div>
+        <span class="leader-role-badge ${isChairman ? 'badge-chairman' : ''}">
+          ${isChairman ? '⭐' : '🏁'} EXECOM #${slotNum} &bull; ${escapeHtml(member.role)}
         </span>
-        <span class="slot-pill">EXECOM #${slotNum}</span>
       </div>
-    </div>
 
-    <div class="avatar-wrap">
-      ${renderAvatar(member, 128)}
-    </div>
+      <div class="leader-content">
+        <h1 class="leader-name" style="font-size:1.85rem;">${escapeHtml(member.name)}</h1>
+        <div class="leader-designation">${escapeHtml(member.role)} &bull; SAE FISAT</div>
+        <div style="font-size:0.84rem; color:var(--text-muted);">
+          ${escapeHtml(member.department || 'SAEINDIA FISAT Collegiate Chapter')}${member.year ? ` &bull; ${escapeHtml(member.year)}` : ''}
+        </div>
 
-    <div class="body">
-      <h1 class="name">${escapeHtml(member.name)}</h1>
-      <div class="role">${escapeHtml(member.role)}</div>
-      <div class="dept">${escapeHtml(member.department || 'SAE FISAT Chapter')}${member.year ? ` &bull; ${escapeHtml(member.year)}` : ''}</div>
-
-      <div class="links-stack">
-        <!-- Mobile Number -->
-        ${telClean ? `
-          <div class="action-card">
-            <a href="tel:${escapeHtml(telClean)}" class="action-left" style="text-decoration:none; color:inherit;">
-              <div class="icon-box icon-phone">📞</div>
-              <div>
-                <div class="meta-label">Mobile Number</div>
-                <div class="meta-val">${escapeHtml(member.phone)}</div>
+        <div class="execom-contact-stack">
+          <!-- Mobile Number -->
+          ${telClean ? `
+            <div class="execom-contact-row">
+              <a href="tel:${escapeHtml(telClean)}" class="execom-contact-left">
+                <div class="execom-icon-pill" style="background:#DCFCE7; color:#15803D;">📞</div>
+                <div>
+                  <div class="execom-contact-label">Mobile Number</div>
+                  <div class="execom-contact-val">${escapeHtml(member.phone)}</div>
+                </div>
+              </a>
+              <div style="display:flex; gap:0.4rem; flex-shrink:0;">
+                ${waDigits ? `<a href="https://wa.me/${escapeHtml(waDigits)}" target="_blank" rel="noopener" class="btn btn-sm btn-outline" style="color:#15803D; border-color:#86EFAC; background:#F0FDF4; padding:0.32rem 0.65rem; font-size:0.74rem;">WhatsApp</a>` : ''}
+                <a href="tel:${escapeHtml(telClean)}" class="btn btn-sm btn-primary" style="padding:0.32rem 0.7rem; font-size:0.74rem;">Call</a>
               </div>
+            </div>
+          ` : `
+            <div class="execom-contact-row" style="opacity:0.68;">
+              <div class="execom-contact-left">
+                <div class="execom-icon-pill" style="background:#E2E8F0; color:#64748B;">📞</div>
+                <div>
+                  <div class="execom-contact-label">Mobile Number</div>
+                  <div class="execom-contact-val" style="color:var(--text-muted); font-weight:500;">Not added yet</div>
+                </div>
+              </div>
+            </div>
+          `}
+
+          <!-- Instagram Profile -->
+          ${member.instagram ? `
+            <a href="${escapeHtml(member.instagram)}" target="_blank" rel="noopener noreferrer" class="execom-contact-row">
+              <div class="execom-contact-left">
+                <div class="execom-icon-pill" style="background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF); color:#ffffff;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+                </div>
+                <div>
+                  <div class="execom-contact-label">Instagram Profile</div>
+                  <div class="execom-contact-val">${escapeHtml(instaHandle)}</div>
+                </div>
+              </div>
+              <span class="btn btn-sm btn-outline" style="border-color:#FBCFE8; color:#BE185D; background:#FDF2F8; padding:0.32rem 0.7rem; font-size:0.74rem;">Open &rarr;</span>
             </a>
-            <div style="display:flex; gap:0.35rem; align-items:center;">
-              ${waDigits ? `<a href="https://wa.me/${escapeHtml(waDigits)}" target="_blank" rel="noopener" class="pill-btn" style="background:#DCFCE7; color:#15803D;">WhatsApp</a>` : ''}
-              <a href="tel:${escapeHtml(telClean)}" class="pill-btn" style="background:#0062FF; color:#fff;">Call</a>
+          ` : `
+            <div class="execom-contact-row" style="opacity:0.68;">
+              <div class="execom-contact-left">
+                <div class="execom-icon-pill" style="background:#E2E8F0; color:#64748B;">📸</div>
+                <div>
+                  <div class="execom-contact-label">Instagram Profile</div>
+                  <div class="execom-contact-val" style="color:var(--text-muted); font-weight:500;">Not added yet</div>
+                </div>
+              </div>
             </div>
+          `}
+
+          <!-- LinkedIn Profile -->
+          ${member.linkedin ? `
+            <a href="${escapeHtml(member.linkedin)}" target="_blank" rel="noopener noreferrer" class="execom-contact-row">
+              <div class="execom-contact-left">
+                <div class="execom-icon-pill" style="background:#DBEAFE; color:#0A66C2;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </div>
+                <div>
+                  <div class="execom-contact-label">LinkedIn Profile</div>
+                  <div class="execom-contact-val">Connect on LinkedIn</div>
+                </div>
+              </div>
+              <span class="btn btn-sm btn-outline" style="padding:0.32rem 0.7rem; font-size:0.74rem;">View &rarr;</span>
+            </a>
+          ` : `
+            <div class="execom-contact-row" style="opacity:0.68;">
+              <div class="execom-contact-left">
+                <div class="execom-icon-pill" style="background:#E2E8F0; color:#64748B;">💼</div>
+                <div>
+                  <div class="execom-contact-label">LinkedIn Profile</div>
+                  <div class="execom-contact-val" style="color:var(--text-muted); font-weight:500;">Not added yet</div>
+                </div>
+              </div>
+            </div>
+          `}
+
+          ${member.email ? `
+            <a href="mailto:${escapeHtml(member.email)}" class="execom-contact-row">
+              <div class="execom-contact-left">
+                <div class="execom-icon-pill" style="background:#FEF3C7; color:#B45309;">✉️</div>
+                <div>
+                  <div class="execom-contact-label">Email Address</div>
+                  <div class="execom-contact-val">${escapeHtml(member.email)}</div>
+                </div>
+              </div>
+              <span class="btn btn-sm btn-outline" style="border-color:#FDE68A; color:#B45309; background:#FFFBEB; padding:0.32rem 0.7rem; font-size:0.74rem;">Mail &rarr;</span>
+            </a>
+          ` : ''}
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+          <a href="${vcardUrl}" class="btn btn-primary" style="text-align:center;">💾 Save Contact</a>
+          <button type="button" class="btn btn-outline" onclick="copyProfileLink()">🔗 Copy Link</button>
+        </div>
+
+        <div class="execom-qr-strip">
+          <img src="${qrPngUrl}" alt="QR Code for ${escapeHtml(member.name)}" />
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--navy-dark);">Official Execom QR Pass</div>
+            <div style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted); word-break:break-all; margin-top:0.15rem;">${escapeHtml(profileUrl)}</div>
+            <a href="${qrPngUrl}?download=1" style="display:inline-block; margin-top:0.35rem; font-size:0.75rem; font-weight:700; color:var(--blue-primary);">⬇️ Download QR PNG</a>
           </div>
-        ` : `
-          <div class="action-card" style="opacity:0.7;">
-            <div class="action-left">
-              <div class="icon-box icon-phone">📞</div>
-              <div>
-                <div class="meta-label">Mobile Number</div>
-                <div class="meta-val muted-empty">Not added yet</div>
-              </div>
-            </div>
-          </div>
-        `}
+        </div>
 
-        <!-- Instagram -->
-        ${member.instagram ? `
-          <a href="${escapeHtml(member.instagram)}" target="_blank" rel="noopener noreferrer" class="action-card">
-            <div class="action-left">
-              <div class="icon-box icon-insta">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-              </div>
-              <div>
-                <div class="meta-label">Instagram Profile</div>
-                <div class="meta-val">${escapeHtml(instaHandle)}</div>
-              </div>
-            </div>
-            <span class="pill-btn" style="background:#FCE7F3; color:#BE185D;">Open &rarr;</span>
-          </a>
-        ` : `
-          <div class="action-card" style="opacity:0.7;">
-            <div class="action-left">
-              <div class="icon-box icon-insta">IG</div>
-              <div>
-                <div class="meta-label">Instagram Profile</div>
-                <div class="meta-val muted-empty">Not added yet</div>
-              </div>
-            </div>
-          </div>
-        `}
-
-        <!-- LinkedIn -->
-        ${member.linkedin ? `
-          <a href="${escapeHtml(member.linkedin)}" target="_blank" rel="noopener noreferrer" class="action-card">
-            <div class="action-left">
-              <div class="icon-box icon-linkedin">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-              </div>
-              <div>
-                <div class="meta-label">LinkedIn Profile</div>
-                <div class="meta-val">Connect on LinkedIn</div>
-              </div>
-            </div>
-            <span class="pill-btn" style="background:#DBEAFE; color:#1D4ED8;">View &rarr;</span>
-          </a>
-        ` : `
-          <div class="action-card" style="opacity:0.7;">
-            <div class="action-left">
-              <div class="icon-box icon-linkedin">in</div>
-              <div>
-                <div class="meta-label">LinkedIn Profile</div>
-                <div class="meta-val muted-empty">Not added yet</div>
-              </div>
-            </div>
-          </div>
-        `}
-
-        ${member.email ? `
-          <a href="mailto:${escapeHtml(member.email)}" class="action-card">
-            <div class="action-left">
-              <div class="icon-box icon-email">✉️</div>
-              <div>
-                <div class="meta-label">Email</div>
-                <div class="meta-val">${escapeHtml(member.email)}</div>
-              </div>
-            </div>
-            <span class="pill-btn" style="background:#FEF3C7; color:#92400E;">Mail &rarr;</span>
-          </a>
-        ` : ''}
-      </div>
-
-      <div class="btn-row">
-        <a href="${vcardUrl}" class="primary-btn">💾 Save Contact</a>
-        <button type="button" class="secondary-btn" onclick="copyProfileLink()">🔗 Share Profile</button>
-      </div>
-
-      <div class="qr-mini">
-        <img src="${qrPngUrl}" alt="QR Code for ${escapeHtml(member.name)}" style="width:74px; height:74px; border-radius:8px; border:1px solid #E2E8F0; padding:3px; background:#fff;" />
-        <div style="flex:1; min-width:0;">
-          <div style="font-size:0.75rem; font-weight:800; color:#071326;">Official Execom QR Card</div>
-          <div style="font-size:0.7rem; color:#64748B; word-break:break-all; margin-top:0.15rem;">${escapeHtml(profileUrl)}</div>
-          <a href="${qrPngUrl}?download=1" style="display:inline-block; margin-top:0.35rem; font-size:0.72rem; font-weight:700; color:#0062FF; text-decoration:none;">⬇️ Download QR PNG</a>
+        <div class="leader-footer" style="margin-top:1.15rem;">
+          <a href="/execom" style="color:var(--blue-primary); font-weight:700;">&larr; All 25 Execom Members</a>
+          <span>SAE FISAT &bull; #${slotNum}</span>
         </div>
       </div>
-    </div>
-  </div>
+    </article>
+  </main>
 
-  <div class="footer-links">
-    <a href="/execom">&larr; All 25 Execom Members</a>
-    <a href="/">SAE FISAT Portal &rarr;</a>
-  </div>
+  ${renderSiteFooter()}
 
   <script>
     function copyProfileLink() {
@@ -458,40 +394,40 @@ function renderExecomDirectoryPage(members, baseUrl) {
     const initials = escapeHtml(getInitials(m.name));
     const telClean = sanitizeTel(m.phone);
 
+    const avatarHtml = m.photo_url
+      ? `<img src="${escapeHtml(m.photo_url)}" alt="${escapeHtml(m.name)}" style="width:100%; height:100%; object-fit:cover; object-position:center top;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+         <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:2.5rem; font-weight:700; color:#fff;">${initials}</div>`
+      : `<div style="display:flex; width:100%; height:100%; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:2.5rem; font-weight:700; color:#fff;">${initials}</div>`;
+
     return `
-      <div class="execom-card">
-        <div class="card-top">
-          <span class="slot-tag">EXECOM #${slotNum}</span>
-          <span class="dept-tag">${escapeHtml(m.department || 'SAE FISAT')}</span>
+      <article class="executive-leader-card execom-dir-card">
+        <div class="leader-photo-frame" style="height:210px;">
+          ${avatarHtml}
+          <div class="leader-photo-gradient"></div>
+          <span class="leader-role-badge">EXECOM #${slotNum}</span>
         </div>
 
-        <div class="member-head">
-          ${m.photo_url
-            ? `<img src="${escapeHtml(m.photo_url)}" alt="${escapeHtml(m.name)}" class="avatar-sm" />`
-            : `<div class="avatar-sm avatar-initials">${initials}</div>`
-          }
-          <div style="min-width:0; text-align:left;">
-            <h3 class="member-name">${escapeHtml(m.name)}</h3>
-            <div class="member-role">${escapeHtml(m.role)}</div>
+        <div class="leader-content" style="padding:1.15rem 1.2rem;">
+          <h3 class="leader-name" style="font-size:1.2rem;">${escapeHtml(m.name)}</h3>
+          <div class="leader-designation" style="font-size:0.75rem; margin-bottom:0.65rem;">${escapeHtml(m.role)}</div>
+
+          <div style="background:var(--blue-soft); border:1px dashed rgba(0,98,255,0.28); border-radius:var(--radius-sm); padding:0.75rem; text-align:center; margin-bottom:0.8rem;">
+            <img src="${qrSvgPath}" alt="QR ${escapeHtml(m.name)}" style="width:144px; height:144px; display:block; margin:0 auto; background:#fff; border-radius:6px; padding:4px;" loading="lazy" />
+            <div style="font-family:var(--font-mono); font-size:0.64rem; color:var(--text-muted); margin-top:0.35rem; word-break:break-all;">${escapeHtml(baseUrl)}${profilePath}</div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.35rem 0.65rem; font-size:0.74rem; color:var(--text-main); margin-bottom:0.9rem;">
+            ${telClean ? `<span>📞 <strong>${escapeHtml(m.phone)}</strong></span>` : '<span style="color:var(--text-light);">📞 Mobile pending</span>'}
+            ${m.instagram ? `<a href="${escapeHtml(m.instagram)}" target="_blank" rel="noopener" style="color:var(--blue-primary); font-weight:600;">📸 Instagram</a>` : '<span style="color:var(--text-light);">📸 Insta pending</span>'}
+            ${m.linkedin ? `<a href="${escapeHtml(m.linkedin)}" target="_blank" rel="noopener" style="color:var(--blue-primary); font-weight:600;">💼 LinkedIn</a>` : '<span style="color:var(--text-light);">💼 LinkedIn pending</span>'}
+          </div>
+
+          <div class="no-print" style="margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+            <a href="${profilePath}" class="btn btn-primary btn-sm" style="text-align:center;">View Profile &rarr;</a>
+            <a href="${qrPngDownload}" class="btn btn-outline btn-sm" style="text-align:center;">⬇️ PNG QR</a>
           </div>
         </div>
-
-        <div class="qr-box">
-          <img src="${qrSvgPath}" alt="QR ${escapeHtml(m.name)}" class="qr-img" loading="lazy" />
-          <div class="qr-caption">${escapeHtml(baseUrl)}${profilePath}</div>
-        </div>
-
-        <div class="quick-meta">
-          ${telClean ? `<span>📞 ${escapeHtml(m.phone)}</span>` : '<span class="missing">📞 Mobile pending</span>'}
-          ${m.instagram ? `<a href="${escapeHtml(m.instagram)}" target="_blank" rel="noopener">📸 Instagram</a>` : '<span class="missing">📸 Insta pending</span>'}
-          ${m.linkedin ? `<a href="${escapeHtml(m.linkedin)}" target="_blank" rel="noopener">💼 LinkedIn</a>` : '<span class="missing">💼 LinkedIn pending</span>'}
-        </div>
-
-        <div class="card-actions no-print">
-          <a href="${profilePath}" class="btn-primary">View Page &rarr;</a>
-          <a href="${qrPngDownload}" class="btn-outline">⬇️ PNG QR</a>
-        </div>
-      </div>
+      </article>
     `;
   }).join('');
 
@@ -500,228 +436,58 @@ function renderExecomDirectoryPage(members, baseUrl) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAE FISAT Execom QR Directory (25 Members)</title>
+  <title>SAE FISAT Execom QR Directory (${members.length} Members)</title>
   <link rel="icon" type="image/png" href="/images/sae-fisat-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css" />
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Inter', -apple-system, sans-serif;
-      background: #F4F7FB;
-      color: #0F172A;
-    }
-    .topbar {
-      background: #071326;
-      color: #fff;
-      padding: 1.15rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .topbar-title {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .topbar h1 {
-      margin: 0;
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.45rem;
-      letter-spacing: 0.04em;
-    }
-    .top-actions {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-    .btn-top {
-      background: #0062FF;
-      color: #fff;
-      border: none;
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .btn-top-outline {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      text-decoration: none;
-    }
-    .container {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 1.75rem 1.25rem 3rem;
-    }
-    .grid {
+    .execom-dir-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.5rem;
     }
-    .execom-card {
-      background: #fff;
-      border: 1px solid #E2E8F0;
-      border-radius: 14px;
-      padding: 1rem;
-      box-shadow: 0 6px 20px rgba(7, 19, 38, 0.05);
-      display: flex;
-      flex-direction: column;
+    .execom-dir-card {
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
-    }
-    .slot-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 700;
-      background: #071326;
-      color: #fff;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-    }
-    .dept-tag {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #64748B;
-    }
-    .member-head {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
-    }
-    .avatar-sm {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #0062FF;
-      flex-shrink: 0;
-    }
-    .avatar-initials {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #0062FF, #00B4D8);
-      color: #fff;
-      font-weight: 800;
-      font-size: 1rem;
-    }
-    .member-name {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 800;
-      color: #071326;
-    }
-    .member-role {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #0062FF;
-      margin-top: 0.15rem;
-    }
-    .qr-box {
-      background: #F8FAFC;
-      border: 1px dashed #CBD5E1;
-      border-radius: 10px;
-      padding: 0.75rem;
-      text-align: center;
-      margin-bottom: 0.75rem;
-    }
-    .qr-img {
-      width: 156px;
-      height: 156px;
-      display: block;
-      margin: 0 auto;
-    }
-    .qr-caption {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.62rem;
-      color: #64748B;
-      margin-top: 0.35rem;
-      word-break: break-all;
-    }
-    .quick-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem 0.65rem;
-      font-size: 0.72rem;
-      color: #334155;
-      margin-bottom: 0.85rem;
-    }
-    .quick-meta a { color: #0062FF; font-weight: 600; text-decoration: none; }
-    .quick-meta .missing { color: #94A3B8; }
-    .card-actions {
-      margin-top: auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-    }
-    .btn-primary {
-      background: #0062FF;
-      color: #fff;
-      text-decoration: none;
-      text-align: center;
-      padding: 0.48rem 0.6rem;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .btn-outline {
-      background: #EFF6FF;
-      color: #0062FF;
-      border: 1px solid #BFDBFE;
-      text-decoration: none;
-      text-align: center;
-      padding: 0.48rem 0.6rem;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
     @media print {
       .no-print { display: none !important; }
-      body { background: #fff; }
-      .grid { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
-      .execom-card { box-shadow: none; border: 1px solid #94A3B8; }
+      body { background: #ffffff !important; }
+      .execom-dir-grid { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+      .execom-dir-card { box-shadow: none !important; border: 1px solid #CBD5E1 !important; transform: none !important; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar no-print">
-    <div class="topbar-title">
-      <img src="/images/sae-fisat-logo.png" alt="SAE FISAT" style="height:32px; width:auto;" />
+  ${renderSiteHeader('execom')}
+
+  <section class="hero-section no-print" style="padding: 3rem 0 2.25rem;">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.25rem;">
       <div>
-        <h1>EXECOM QR DIRECTORY (${members.length} MEMBERS)</h1>
-        <div style="font-size:0.75rem; color:#93C5FD;">Scan any QR code to open the member's individual card (Photo, Mobile, Instagram, LinkedIn)</div>
+        <div class="section-tag">/ Executive Committee &amp; QR Profiles</div>
+        <h1 class="hero-title" style="font-size: clamp(2.1rem, 4.5vw, 3.5rem); margin-bottom:0.5rem;">
+          Execom QR <span class="text-gradient-blue">Directory (${members.length})</span>
+        </h1>
+        <p class="hero-lead" style="margin-bottom:0; max-width:620px; font-size:1rem;">
+          Scan any QR code below to open that member&apos;s individual SAE FISAT profile card with photo, mobile number, Instagram, and LinkedIn.
+        </p>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Print All ${members.length} QR Cards</button>
+        <a href="/" class="btn btn-outline">&larr; Back to Portal</a>
       </div>
     </div>
-    <div class="top-actions">
-      <button type="button" class="btn-top" onclick="window.print()">🖨️ Print All ${members.length} QR Cards</button>
-      <a href="/" class="btn-top-outline">&larr; Main Portal</a>
-    </div>
-  </header>
+  </section>
 
-  <main class="container">
-    <div class="grid">
+  <main class="container" style="padding-top: 2.25rem; padding-bottom: 2rem;">
+    <div class="execom-dir-grid">
       ${cards}
     </div>
   </main>
+
+  ${renderSiteFooter()}
 </body>
 </html>`;
 }
