@@ -18,7 +18,22 @@ function getBaseUrl(req) {
   const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
   if (process.env.APP_URL) return process.env.APP_URL.replace(/\/+$/, '');
   if (vercelHost) return `https://${vercelHost}`;
-  return 'http://localhost:3000';
+  return 'https://sae-event-portal.vercel.app';
+}
+
+function getQrBaseUrl(req) {
+  if (process.env.QR_BASE_URL) return process.env.QR_BASE_URL.replace(/\/+$/, '');
+  if (process.env.APP_URL && !process.env.APP_URL.includes('localhost')) {
+    return process.env.APP_URL.replace(/\/+$/, '');
+  }
+  const host = req.headers['x-forwarded-host'] || req.headers.host || '';
+  if (host && !host.includes('localhost') && !host.startsWith('127.')) {
+    const proto = req.headers['x-forwarded-proto'] || 'https';
+    return `${proto}://${host}`;
+  }
+  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (vercelHost) return `https://${vercelHost}`;
+  return 'https://sae-event-portal.vercel.app';
 }
 
 function getInitials(name) {
@@ -41,6 +56,7 @@ function sanitizeTel(phone) {
 }
 
 function renderSiteHeader(activePath = 'execom') {
+  const showDirectoryNav = activePath === 'execom';
   return `
   <header class="site-header no-print">
     <div class="container nav-wrap">
@@ -52,12 +68,12 @@ function renderSiteHeader(activePath = 'execom') {
           <li><a href="/" class="nav-item-btn">Home</a></li>
           <li><a href="/#events" class="nav-item-btn">Events</a></li>
           <li><a href="/#teams" class="nav-item-btn">Teams</a></li>
-          <li><a href="/execom" class="nav-item-btn ${activePath === 'execom' ? 'active' : ''}">Execom QR</a></li>
+          ${showDirectoryNav ? '<li><a href="/execom" class="nav-item-btn active">Execom QR</a></li>' : ''}
         </ul>
       </nav>
       <div class="nav-actions">
-        <a href="/execom" class="btn btn-outline btn-sm">All 25 QR Cards</a>
-        <a href="/" class="btn btn-primary btn-sm">Main Portal &rarr;</a>
+        ${showDirectoryNav ? '<a href="/execom" class="btn btn-outline btn-sm">All 25 QR Cards</a>' : ''}
+        <a href="/" class="btn btn-primary btn-sm">SAE Portal &rarr;</a>
       </div>
     </div>
   </header>`;
@@ -85,7 +101,6 @@ function renderSiteFooter() {
           <h4 class="footer-col-title">Quick Links</h4>
           <ul class="footer-links">
             <li><a href="/">Home Portal</a></li>
-            <li><a href="/execom">25 Execom QR Directory</a></li>
           </ul>
         </div>
         <div>
@@ -106,7 +121,8 @@ function renderSiteFooter() {
 }
 
 function renderExecomProfilePage(member, baseUrl) {
-  const profileUrl = `${baseUrl}/execom/${encodeURIComponent(member.slug || member.id)}`;
+  const qrBase = baseUrl && !baseUrl.includes('localhost') && !baseUrl.includes('127.') ? baseUrl : 'https://sae-event-portal.vercel.app';
+  const profileUrl = `${qrBase}/execom/${encodeURIComponent(member.slug || member.id)}`;
   const qrPngUrl = `/api/execom/${encodeURIComponent(member.id)}/qr.png`;
   const vcardUrl = `/api/execom/${encodeURIComponent(member.id)}/vcard`;
   const slotNum = String(member.slot_number || 1).padStart(2, '0');
@@ -360,7 +376,7 @@ function renderExecomProfilePage(member, baseUrl) {
         </div>
 
         <div class="leader-footer" style="margin-top:1.15rem;">
-          <a href="/execom" style="color:var(--blue-primary); font-weight:700;">&larr; All 25 Execom Members</a>
+          <a href="/" style="color:var(--blue-primary); font-weight:700;">&larr; SAE FISAT Portal</a>
           <span>SAE FISAT &bull; #${slotNum}</span>
         </div>
       </div>
@@ -530,6 +546,7 @@ function generateVCard(member, profileUrl) {
 
 module.exports = {
   getBaseUrl,
+  getQrBaseUrl,
   renderExecomProfilePage,
   renderExecomDirectoryPage,
   generateQrPngBuffer,

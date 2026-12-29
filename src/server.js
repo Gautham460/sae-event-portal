@@ -726,7 +726,7 @@ async function handleRequest(req, res) {
         const id = pathname.replace('/api/execom/', '').replace('/qr.png', '');
         const member = db.getExecomMember(id);
         if (!member) return sendJson(res, 404, { success: false, error: 'Execom member not found' });
-        const baseUrl = execomPages.getBaseUrl(req);
+        const baseUrl = execomPages.getQrBaseUrl(req);
         const targetUrl = `${baseUrl}/execom/${encodeURIComponent(member.slug || member.id)}`;
         const pngBuf = await execomPages.generateQrPngBuffer(targetUrl);
         const headers = {
@@ -745,7 +745,7 @@ async function handleRequest(req, res) {
         const id = pathname.replace('/api/execom/', '').replace('/qr.svg', '');
         const member = db.getExecomMember(id);
         if (!member) return sendJson(res, 404, { success: false, error: 'Execom member not found' });
-        const baseUrl = execomPages.getBaseUrl(req);
+        const baseUrl = execomPages.getQrBaseUrl(req);
         const targetUrl = `${baseUrl}/execom/${encodeURIComponent(member.slug || member.id)}`;
         const svgStr = await execomPages.generateQrSvgString(targetUrl);
         const headers = {
@@ -764,7 +764,7 @@ async function handleRequest(req, res) {
         const id = pathname.replace('/api/execom/', '').replace('/vcard', '');
         const member = db.getExecomMember(id);
         if (!member) return sendJson(res, 404, { success: false, error: 'Execom member not found' });
-        const baseUrl = execomPages.getBaseUrl(req);
+        const baseUrl = execomPages.getQrBaseUrl(req);
         const profileUrl = `${baseUrl}/execom/${encodeURIComponent(member.slug || member.id)}`;
         const vcf = execomPages.generateVCard(member, profileUrl);
         const fname = `${(member.slug || member.id).replace(/[^a-z0-9-_]/gi, '_')}.vcf`;
@@ -823,7 +823,7 @@ async function handleRequest(req, res) {
   // Individual Execom Profile Pages & 25-Member QR Directory (SSR for fast QR scan)
   if ((pathname === '/execom' || pathname === '/execom/') && method === 'GET') {
     const members = db.getExecomMembers();
-    const html = execomPages.renderExecomDirectoryPage(members, execomPages.getBaseUrl(req));
+    const html = execomPages.renderExecomDirectoryPage(members, execomPages.getQrBaseUrl(req));
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
     return res.end(html);
   }
@@ -833,9 +833,9 @@ async function handleRequest(req, res) {
     const member = db.getExecomMember(slug);
     if (!member) {
       res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(`<!DOCTYPE html><html><body style="font-family:sans-serif;text-align:center;padding:4rem;background:#071326;color:#fff;"><h2>Execom Member Not Found</h2><p><a href="/execom" style="color:#38BDF8;">View All Execom Members &rarr;</a></p></body></html>`);
+      return res.end(`<!DOCTYPE html><html><body style="font-family:sans-serif;text-align:center;padding:4rem;background:#F5F8FC;color:#071326;"><h2>Execom Member Not Found</h2><p><a href="/" style="color:#0062FF;">Return to SAE FISAT Portal &rarr;</a></p></body></html>`);
     }
-    const html = execomPages.renderExecomProfilePage(member, execomPages.getBaseUrl(req));
+    const html = execomPages.renderExecomProfilePage(member, execomPages.getQrBaseUrl(req));
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
     return res.end(html);
   }
