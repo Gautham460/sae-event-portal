@@ -124,6 +124,7 @@ function renderExecomProfilePage(member, baseUrl) {
   const qrBase = baseUrl && !baseUrl.includes('localhost') && !baseUrl.includes('127.') ? baseUrl : 'https://sae-event-portal.vercel.app';
   const profileUrl = `${qrBase}/execom/${encodeURIComponent(member.slug || member.id)}`;
   const qrPngUrl = `/api/execom/${encodeURIComponent(member.id)}/qr.png`;
+  const qrPngFreshUrl = `${qrPngUrl}?v=2`;
   const vcardUrl = `/api/execom/${encodeURIComponent(member.id)}/vcard`;
   const slotNum = String(member.slot_number || 1).padStart(2, '0');
   const telClean = sanitizeTel(member.phone);
@@ -367,7 +368,7 @@ function renderExecomProfilePage(member, baseUrl) {
         </div>
 
         <div class="execom-qr-strip">
-          <img src="${qrPngUrl}" alt="QR Code for ${escapeHtml(member.name)}" />
+          <img src="${qrPngFreshUrl}" alt="QR Code for ${escapeHtml(member.name)}" />
           <div style="min-width:0; flex:1;">
             <div style="font-size:0.78rem; font-weight:800; color:var(--navy-dark);">Official Execom QR Pass</div>
             <div style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted); word-break:break-all; margin-top:0.15rem;">${escapeHtml(profileUrl)}</div>
@@ -405,7 +406,7 @@ function renderExecomDirectoryPage(members, baseUrl) {
   const cards = members.map(m => {
     const slotNum = String(m.slot_number || 1).padStart(2, '0');
     const profilePath = `/execom/${encodeURIComponent(m.slug || m.id)}`;
-    const qrSvgPath = `/api/execom/${encodeURIComponent(m.id)}/qr.svg`;
+    const qrSvgPath = `/api/execom/${encodeURIComponent(m.id)}/qr.svg?v=2`;
     const qrPngDownload = `/api/execom/${encodeURIComponent(m.id)}/qr.png?download=1`;
     const initials = escapeHtml(getInitials(m.name));
     const telClean = sanitizeTel(m.phone);

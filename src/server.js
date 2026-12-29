@@ -731,7 +731,7 @@ async function handleRequest(req, res) {
         const pngBuf = await execomPages.generateQrPngBuffer(targetUrl);
         const headers = {
           'Content-Type': 'image/png',
-          'Cache-Control': 'public, max-age=300'
+          'Cache-Control': 'no-store, no-cache, must-revalidate'
         };
         if (query.download === '1') {
           const fname = `${(member.slug || member.id).replace(/[^a-z0-9-_]/gi, '_')}-qr.png`;
@@ -750,7 +750,7 @@ async function handleRequest(req, res) {
         const svgStr = await execomPages.generateQrSvgString(targetUrl);
         const headers = {
           'Content-Type': 'image/svg+xml; charset=utf-8',
-          'Cache-Control': 'public, max-age=300'
+          'Cache-Control': 'no-store, no-cache, must-revalidate'
         };
         if (query.download === '1') {
           const fname = `${(member.slug || member.id).replace(/[^a-z0-9-_]/gi, '_')}-qr.svg`;

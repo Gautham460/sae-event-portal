@@ -1204,8 +1204,8 @@ async function loadAdminExecom() {
       const slot = String(m.slot_number || 1).padStart(2, '0');
       const slug = m.slug || m.id;
       const profileUrl = `/execom/${encodeURIComponent(slug)}`;
-      const qrPng = `/api/execom/${encodeURIComponent(m.id)}/qr.png`;
-      const qrSvg = `/api/execom/${encodeURIComponent(m.id)}/qr.svg`;
+      const qrPng = `/api/execom/${encodeURIComponent(m.id)}/qr.png?v=2`;
+      const qrSvg = `/api/execom/${encodeURIComponent(m.id)}/qr.svg?v=2`;
       const avatarHtml = m.photo_url
         ? `<img src="${m.photo_url}" alt="${m.name}" style="width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid #0062FF;" />`
         : `<div style="width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#0062FF,#00B4D8); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center;">#${slot}</div>`;
@@ -1234,8 +1234,8 @@ async function loadAdminExecom() {
               <div style="display:flex; flex-direction:column; gap:0.25rem;">
                 <a href="${profileUrl}" target="_blank" style="font-size:0.74rem; font-weight:700; color:#0062FF;">🔗 Open Page</a>
                 <div style="display:flex; gap:0.35rem;">
-                  <a href="${qrPng}?download=1" class="btn btn-sm btn-outline" style="padding:0.15rem 0.45rem; font-size:0.68rem;">PNG</a>
-                  <a href="${qrSvg}?download=1" class="btn btn-sm btn-outline" style="padding:0.15rem 0.45rem; font-size:0.68rem;">SVG</a>
+                  <a href="${qrPng}&download=1" class="btn btn-sm btn-outline" style="padding:0.15rem 0.45rem; font-size:0.68rem;">PNG</a>
+                  <a href="${qrSvg}&download=1" class="btn btn-sm btn-outline" style="padding:0.15rem 0.45rem; font-size:0.68rem;">SVG</a>
                 </div>
               </div>
             </div>
