@@ -9,6 +9,7 @@
     "dev": "node src/server.js"
   },
   "dependencies": {
-    "nodemailer": "^10.0.12"
+    "nodemailer": "^10.0.12",
+    "qrcode": "^1.5.4"
   }
 }

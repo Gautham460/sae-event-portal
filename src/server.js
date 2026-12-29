@@ -22,6 +22,7 @@ if (fs.existsSync(envPath)) {
 
 const db = require('./db');
 const emailService = require('./emailService');
+const execomPages = require('./execomPages');
 
 const crypto = require('crypto');
 
@@ -693,7 +694,116 @@ async function handleRequest(req, res) {
         return res.end(csvContent);
       }
 
-      // 21. Reset Demo DB (Admin Only)
+      // 21. Execom Directory & QR Profile APIs
+      if (pathname === '/api/execom' && method === 'GET') {
+        const list = db.getExecomMembers(query);
+        return sendJson(res, 200, { success: true, count: list.length, data: list });
+      }
+
+      if (pathname === '/api/execom' && method === 'POST') {
+        if (!verifyAdmin(req, query)) {
+          return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin authentication required.' });
+        }
+        const body = await parseBody(req);
+        const created = db.createExecomMember(body);
+        return sendJson(res, 201, { success: true, message: 'Execom member added.', data: created });
+      }
+
+      if (pathname === '/api/execom/bulk' && method === 'POST') {
+        if (!verifyAdmin(req, query)) {
+          return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin authentication required.' });
+        }
+        const body = await parseBody(req);
+        const rows = Array.isArray(body.members) ? body.members : [];
+        if (rows.length === 0) {
+          return sendJson(res, 400, { success: false, error: 'No members array provided.' });
+        }
+        const updated = db.bulkUpsertExecomMembers(rows);
+        return sendJson(res, 200, { success: true, count: updated.length, message: `Imported ${updated.length} Execom members.`, data: updated });
+      }
+
+      if (pathname.startsWith('/api/execom/') && pathname.endsWith('/qr.png') && method === 'GET') {
+        const id = pathname.replace('/api/execom/', '').replace('/qr.png', '');
+        const member = db.getExecomMember(id);
+        if (!member) return sendJson(res, 404, { success: false, error: 'Execom member not found' });
+        const baseUrl = execomPages.getBaseUrl(req);
+        const targetUrl = `${baseUrl}/execom/${encodeURIComponent(member.slug || member.id)}`;
+        const pngBuf = await execomPages.generateQrPngBuffer(targetUrl);
+        const headers = {
+          'Content-Type': 'image/png',
+          'Cache-Control': 'public, max-age=300'
+        };
+        if (query.download === '1') {
+          const fname = `${(member.slug || member.id).replace(/[^a-z0-9-_]/gi, '_')}-qr.png`;
+          headers['Content-Disposition'] = `attachment; filename="${fname}"`;
+        }
+        res.writeHead(200, headers);
+        return res.end(pngBuf);
+      }
+
+      if (pathname.startsWith('/api/execom/') && pathname.endsWith('/qr.svg') && method === 'GET') {
+        const id = pathname.replace('/api/execom/', '').replace('/qr.svg', '');
+        const member = db.getExecomMember(id);
+        if (!member) return sendJson(res, 404, { success: false, error: 'Execom member not found' });
+        const baseUrl = execomPages.getBaseUrl(req);
+        const targetUrl = `${baseUrl}/execom/${encodeURIComponent(member.slug || member.id)}`;
+        const svgStr = await execomPages.generateQrSvgString(targetUrl);
+        const headers = {
+          'Content-Type': 'image/svg+xml; charset=utf-8',
+          'Cache-Control': 'public, max-age=300'
+        };
+        if (query.download === '1') {
+          const fname = `${(member.slug || member.id).replace(/[^a-z0-9-_]/gi, '_')}-qr.svg`;
+          headers['Content-Disposition'] = `attachment; filename="${fname}"`;
+        }
+        res.writeHead(200, headers);
+        return res.end(svgStr);
+      }
+
+      if (pathname.startsWith('/api/execom/') && pathname.endsWith('/vcard') && method === 'GET') {
+        const id = pathname.replace('/api/execom/', '').replace('/vcard', '');
+        const member = db.getExecomMember(id);
+        if (!member) return sendJson(res, 404, { success: false, error: 'Execom member not found' });
+        const baseUrl = execomPages.getBaseUrl(req);
+        const profileUrl = `${baseUrl}/execom/${encodeURIComponent(member.slug || member.id)}`;
+        const vcf = execomPages.generateVCard(member, profileUrl);
+        const fname = `${(member.slug || member.id).replace(/[^a-z0-9-_]/gi, '_')}.vcf`;
+        res.writeHead(200, {
+          'Content-Type': 'text/vcard; charset=utf-8',
+          'Content-Disposition': `attachment; filename="${fname}"`
+        });
+        return res.end(vcf);
+      }
+
+      if (pathname.startsWith('/api/execom/') && method === 'GET') {
+        const id = pathname.replace('/api/execom/', '');
+        const member = db.getExecomMember(id);
+        if (!member) return sendJson(res, 404, { success: false, error: 'Execom member not found' });
+        return sendJson(res, 200, { success: true, data: member });
+      }
+
+      if (pathname.startsWith('/api/execom/') && (method === 'PUT' || method === 'PATCH')) {
+        if (!verifyAdmin(req, query)) {
+          return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin authentication required.' });
+        }
+        const id = pathname.replace('/api/execom/', '');
+        const body = await parseBody(req);
+        const updated = db.updateExecomMember(id, body);
+        if (!updated) return sendJson(res, 404, { success: false, error: 'Execom member not found' });
+        return sendJson(res, 200, { success: true, message: 'Execom member updated.', data: updated });
+      }
+
+      if (pathname.startsWith('/api/execom/') && method === 'DELETE') {
+        if (!verifyAdmin(req, query)) {
+          return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin authentication required.' });
+        }
+        const id = pathname.replace('/api/execom/', '');
+        const deleted = db.deleteExecomMember(id);
+        if (!deleted) return sendJson(res, 404, { success: false, error: 'Execom member not found' });
+        return sendJson(res, 200, { success: true, message: 'Execom member removed.' });
+      }
+
+      // 22. Reset Demo DB (Admin Only)
       if (pathname === '/api/reset' && method === 'POST') {
         if (!verifyAdmin(req, query)) {
           return sendJson(res, 401, { success: false, error: 'Unauthorized: Admin authentication required.' });
@@ -708,6 +818,26 @@ async function handleRequest(req, res) {
       console.error("API Error:", err);
       return sendJson(res, 500, { success: false, error: 'Server internal error', message: err.message });
     }
+  }
+
+  // Individual Execom Profile Pages & 25-Member QR Directory (SSR for fast QR scan)
+  if ((pathname === '/execom' || pathname === '/execom/') && method === 'GET') {
+    const members = db.getExecomMembers();
+    const html = execomPages.renderExecomDirectoryPage(members, execomPages.getBaseUrl(req));
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+    return res.end(html);
+  }
+
+  if (pathname.startsWith('/execom/') && method === 'GET') {
+    const slug = pathname.replace('/execom/', '').replace(/\/+$/, '');
+    const member = db.getExecomMember(slug);
+    if (!member) {
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end(`<!DOCTYPE html><html><body style="font-family:sans-serif;text-align:center;padding:4rem;background:#071326;color:#fff;"><h2>Execom Member Not Found</h2><p><a href="/execom" style="color:#38BDF8;">View All Execom Members &rarr;</a></p></body></html>`);
+    }
+    const html = execomPages.renderExecomProfilePage(member, execomPages.getBaseUrl(req));
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+    return res.end(html);
   }
 
   // Serve static assets

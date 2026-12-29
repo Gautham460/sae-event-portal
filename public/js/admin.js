@@ -371,15 +371,17 @@ function switchAdminTab(tabName) {
   const panelTeams = document.getElementById('admin-panel-teams');
   const panelEvents = document.getElementById('admin-panel-events');
   const panelEmails = document.getElementById('admin-panel-emails');
+  const panelExecom = document.getElementById('admin-panel-execom');
 
   const btnRegs = document.getElementById('admin-tab-regs');
   const btnMembers = document.getElementById('admin-tab-members');
   const btnTeams = document.getElementById('admin-tab-teams');
   const btnEvents = document.getElementById('admin-tab-events');
   const btnEmails = document.getElementById('admin-tab-emails');
+  const btnExecom = document.getElementById('admin-tab-execom');
 
-  [panelRegs, panelMembers, panelTeams, panelEvents, panelEmails].forEach(p => { if (p) p.style.display = 'none'; });
-  [btnRegs, btnMembers, btnTeams, btnEvents, btnEmails].forEach(b => { if (b) b.classList.remove('active'); });
+  [panelRegs, panelMembers, panelTeams, panelEvents, panelEmails, panelExecom].forEach(p => { if (p) p.style.display = 'none'; });
+  [btnRegs, btnMembers, btnTeams, btnEvents, btnEmails, btnExecom].forEach(b => { if (b) b.classList.remove('active'); });
 
   if (tabName === 'members') {
     if (panelMembers) panelMembers.style.display = 'block';
@@ -393,6 +395,10 @@ function switchAdminTab(tabName) {
     if (panelEvents) panelEvents.style.display = 'block';
     if (btnEvents) btnEvents.classList.add('active');
     if (typeof loadAdminEvents === 'function') loadAdminEvents();
+  } else if (tabName === 'execom') {
+    if (panelExecom) panelExecom.style.display = 'block';
+    if (btnExecom) btnExecom.classList.add('active');
+    loadAdminExecom();
   } else if (tabName === 'emails') {
     if (panelEmails) panelEmails.style.display = 'block';
     if (btnEmails) btnEmails.classList.add('active');
@@ -1172,4 +1178,231 @@ function openPaymentProofModal(id, type = 'registration') {
 
   openModal('modal-payment-proof');
 }
+
+// =========================================================================
+// EXECOM 25 QR PROFILES & MANAGEMENT
+// =========================================================================
+let cachedExecomMembers = [];
+
+async function loadAdminExecom() {
+  const tbody = document.getElementById('admin-execom-tbody');
+  if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text-muted);">Loading Execom QR profiles...</td></tr>';
+
+  try {
+    const search = document.getElementById('admin-execom-search')?.value || '';
+    const res = await API.getExecomMembers(search ? { search } : {});
+    const list = res.data || [];
+    cachedExecomMembers = list;
+
+    if (list.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text-muted);">No Execom members matched your search.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = list.map(m => {
+      const slot = String(m.slot_number || 1).padStart(2, '0');
+      const slug = m.slug || m.id;
+      const profileUrl = `/execom/${encodeURIComponent(slug)}`;
+      const qrPng = `/api/execom/${encodeURIComponent(m.id)}/qr.png`;
+      const qrSvg = `/api/execom/${encodeURIComponent(m.id)}/qr.svg`;
+      const avatarHtml = m.photo_url
+        ? `<img src="${m.photo_url}" alt="${m.name}" style="width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid #0062FF;" />`
+        : `<div style="width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#0062FF,#00B4D8); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center;">#${slot}</div>`;
+
+      return `
+        <tr>
+          <td style="font-family:var(--font-mono); font-weight:700;">#${slot}</td>
+          <td>
+            <div style="display:flex; align-items:center; gap:0.7rem;">
+              ${avatarHtml}
+              <div>
+                <div style="font-weight:700; color:var(--navy-dark);">${m.name}</div>
+                <div style="font-size:0.75rem; color:#0062FF; font-weight:600;">${m.role}</div>
+                <div style="font-size:0.7rem; color:#64748B;">${m.department || ''} ${m.year ? '&bull; ' + m.year : ''}</div>
+              </div>
+            </div>
+          </td>
+          <td style="font-size:0.78rem;">
+            <div>${m.phone ? `📞 <strong>${m.phone}</strong>` : '<span style="color:#94A3B8;">No phone</span>'}</div>
+            <div style="margin-top:0.2rem;">${m.instagram ? `<a href="${m.instagram}" target="_blank" style="color:#BE185D; font-weight:600;">📸 Instagram</a>` : '<span style="color:#94A3B8;">No Instagram</span>'}</div>
+            <div style="margin-top:0.2rem;">${m.linkedin ? `<a href="${m.linkedin}" target="_blank" style="color:#0A66C2; font-weight:600;">💼 LinkedIn</a>` : '<span style="color:#94A3B8;">No LinkedIn</span>'}</div>
+          </td>
+          <td>
+            <div style="display:flex; align-items:center; gap:0.6rem;">
+              <img src="${qrPng}" alt="QR" style="width:52px; height:52px; border:1px solid #E2E8F0; border-radius:6px; background:#fff;" />
+              <div style="display:flex; flex-direction:column; gap:0.25rem;">
+                <a href="${profileUrl}" target="_blank" style="font-size:0.74rem; font-weight:700; color:#0062FF;">🔗 Open Page</a>
+                <div style="display:flex; gap:0.35rem;">
+                  <a href="${qrPng}?download=1" class="btn btn-sm btn-outline" style="padding:0.15rem 0.45rem; font-size:0.68rem;">PNG</a>
+                  <a href="${qrSvg}?download=1" class="btn btn-sm btn-outline" style="padding:0.15rem 0.45rem; font-size:0.68rem;">SVG</a>
+                </div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" onclick="openEditExecomModal('${m.id}')" style="padding:0.3rem 0.65rem; font-size:0.75rem;">
+                ✏️ Edit
+              </button>
+              <button class="btn btn-sm btn-outline" onclick="handleDeleteExecom('${m.id}')" style="color:#EF4444; border-color:#FECACA; padding:0.3rem 0.55rem; font-size:0.75rem;" title="Delete">
+                🗑️
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:2rem; color:#EF4444;">Failed to load Execom: ${err.message}</td></tr>`;
+  }
+}
+
+function openEditExecomModal(id) {
+  const m = cachedExecomMembers.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById('ex-modal-title').textContent = `Edit Execom #${String(m.slot_number || 1).padStart(2, '0')} — ${m.name}`;
+  document.getElementById('ex-id').value = m.id;
+  document.getElementById('ex-slot').value = m.slot_number || 1;
+  document.getElementById('ex-name').value = m.name || '';
+  document.getElementById('ex-role').value = m.role || '';
+  document.getElementById('ex-phone').value = m.phone || '';
+  document.getElementById('ex-dept').value = m.department || '';
+  document.getElementById('ex-year').value = m.year || '';
+  document.getElementById('ex-instagram').value = m.instagram || '';
+  document.getElementById('ex-linkedin').value = m.linkedin || '';
+  document.getElementById('ex-email').value = m.email || '';
+  document.getElementById('ex-photo-url').value = (m.photo_url && !m.photo_url.startsWith('data:')) ? m.photo_url : '';
+  document.getElementById('ex-photo-data').value = m.photo_url || '';
+  document.getElementById('ex-photo-file').value = '';
+  document.getElementById('ex-photo-preview').src = m.photo_url || '/images/sae-fisat-icon.png';
+  openModal('modal-edit-execom');
+}
+
+function openAddExecomModal() {
+  const nextSlot = cachedExecomMembers.length + 1;
+  document.getElementById('ex-modal-title').textContent = 'Add New Execom Member';
+  document.getElementById('edit-execom-form').reset();
+  document.getElementById('ex-id').value = '';
+  document.getElementById('ex-slot').value = nextSlot;
+  document.getElementById('ex-photo-data').value = '';
+  document.getElementById('ex-photo-preview').src = '/images/sae-fisat-icon.png';
+  openModal('modal-edit-execom');
+}
+
+function handleExecomPhotoUpload(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 480;
+      let w = img.width;
+      let h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      document.getElementById('ex-photo-data').value = dataUrl;
+      document.getElementById('ex-photo-preview').src = dataUrl;
+      showToast('Photo loaded & compressed for QR card!', 'success');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function handleSaveExecom(event) {
+  event.preventDefault();
+  const id = document.getElementById('ex-id').value;
+  const payload = {
+    slot_number: Number(document.getElementById('ex-slot').value) || 1,
+    name: document.getElementById('ex-name').value.trim(),
+    role: document.getElementById('ex-role').value.trim(),
+    phone: document.getElementById('ex-phone').value.trim(),
+    department: document.getElementById('ex-dept').value.trim(),
+    year: document.getElementById('ex-year').value.trim(),
+    instagram: document.getElementById('ex-instagram').value.trim(),
+    linkedin: document.getElementById('ex-linkedin').value.trim(),
+    email: document.getElementById('ex-email').value.trim(),
+    photo_url: document.getElementById('ex-photo-data').value.trim() || document.getElementById('ex-photo-url').value.trim()
+  };
+
+  try {
+    if (id) {
+      await API.updateExecomMember(id, payload);
+      showToast(`✓ Updated ${payload.name}!`, 'success');
+    } else {
+      await API.createExecomMember(payload);
+      showToast(`✓ Added ${payload.name} to Execom QR roster!`, 'success');
+    }
+    closeModal('modal-edit-execom');
+    await loadAdminExecom();
+  } catch (err) {
+    showToast(err.message || 'Failed to save Execom member.', 'error');
+  }
+}
+
+function openBulkExecomModal() {
+  document.getElementById('bulk-execom-text').value = '';
+  openModal('modal-bulk-execom');
+}
+
+async function handleBulkExecomImport(event) {
+  event.preventDefault();
+  const raw = document.getElementById('bulk-execom-text').value.trim();
+  if (!raw) return;
+
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const members = lines.map((line, idx) => {
+    const sep = line.includes('\t') ? '\t' : ',';
+    const cols = line.split(sep).map(c => c.trim());
+    return {
+      slot_number: idx + 1,
+      name: cols[0] || `Execom Member ${idx + 1}`,
+      role: cols[1] || 'Executive Committee Member',
+      phone: cols[2] || '',
+      instagram: cols[3] || '',
+      linkedin: cols[4] || '',
+      department: cols[5] || 'SAE FISAT Chapter',
+      year: cols[6] || '',
+      photo_url: cols[7] || ''
+    };
+  });
+
+  try {
+    const res = await API.bulkImportExecom(members);
+    closeModal('modal-bulk-execom');
+    showToast(`✓ Imported ${res.count || members.length} Execom profiles!`, 'success');
+    await loadAdminExecom();
+  } catch (err) {
+    showToast(err.message || 'Bulk import failed.', 'error');
+  }
+}
+
+async function handleDeleteExecom(id) {
+  if (!confirm('Remove this Execom member profile?')) return;
+  try {
+    await API.deleteExecomMember(id);
+    showToast('Execom member removed.', 'success');
+    await loadAdminExecom();
+  } catch (err) {
+    showToast(err.message || 'Failed to remove member.', 'error');
+  }
+}
+
+function exportExecomJson() {
+  const blob = new Blob([JSON.stringify(cachedExecomMembers, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'SAE_Execom_25_Members.json';
+  a.click();
+}
+
 

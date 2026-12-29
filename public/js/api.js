@@ -217,6 +217,43 @@ const API = {
     });
   },
 
+  // Execom Members & QR Profiles
+  getExecomMembers(params = {}) {
+    const query = new URLSearchParams(params).toString();
+    return this.request(`/api/execom${query ? '?' + query : ''}`);
+  },
+
+  getExecomMember(idOrSlug) {
+    return this.request(`/api/execom/${encodeURIComponent(idOrSlug)}`);
+  },
+
+  createExecomMember(data) {
+    return this.request('/api/execom', {
+      method: 'POST',
+      body: JSON.stringify(data)
+    });
+  },
+
+  updateExecomMember(idOrSlug, data) {
+    return this.request(`/api/execom/${encodeURIComponent(idOrSlug)}`, {
+      method: 'PUT',
+      body: JSON.stringify(data)
+    });
+  },
+
+  bulkImportExecom(members) {
+    return this.request('/api/execom/bulk', {
+      method: 'POST',
+      body: JSON.stringify({ members })
+    });
+  },
+
+  deleteExecomMember(idOrSlug) {
+    return this.request(`/api/execom/${encodeURIComponent(idOrSlug)}`, {
+      method: 'DELETE'
+    });
+  },
+
   // Schedule & Announcements & Stats
   getSchedule(eventId) {
     return this.request(`/api/schedule${eventId ? '?event_id=' + eventId : ''}`);

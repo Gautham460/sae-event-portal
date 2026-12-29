@@ -2,7 +2,9 @@
   "version": 2,
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.js" },
-    { "source": "/((?!api/|css/|js/|images/|.*\\..*).*)", "destination": "/index.html" }
+    { "source": "/execom", "destination": "/api/index.js" },
+    { "source": "/execom/(.*)", "destination": "/api/index.js" },
+    { "source": "/((?!api/|execom|css/|js/|images/|.*\\..*).*)", "destination": "/index.html" }
   ],
   "functions": {
     "api/index.js": {

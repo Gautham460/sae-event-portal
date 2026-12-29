@@ -919,7 +919,40 @@ const SEED_DATA = {
       "sae_id_assigned_at": "2026-09-05T11:00:00.000Z",
       "created_at": "2026-09-05T10:15:00.000Z"
     }
-  ]
+  ],
+  "execom_members": Array.from({ length: 25 }, (_, i) => {
+    const num = String(i + 1).padStart(2, '0');
+    if (i === 0) {
+      return {
+        id: "execom-01",
+        slug: "execom-01",
+        slot_number: 1,
+        name: "Beno Shinu Baby",
+        role: "Chapter Chairman",
+        department: "Mechanical Engineering",
+        year: "4th Year",
+        photo_url: "/images/leadership/chairman-beno-shinu-baby.jpg",
+        phone: "+91 73062 74473",
+        email: "benoshinubaby19@gmail.com",
+        instagram: "https://www.instagram.com/sae_fisat/",
+        linkedin: "https://www.linkedin.com/search/results/all/?keywords=Beno%20Shinu%20Baby"
+      };
+    }
+    return {
+      id: `execom-${num}`,
+      slug: `execom-${num}`,
+      slot_number: i + 1,
+      name: `Execom Member ${num}`,
+      role: "Executive Committee Member",
+      department: "SAE FISAT Chapter",
+      year: "2026-27",
+      photo_url: "",
+      phone: "",
+      email: "",
+      instagram: "",
+      linkedin: ""
+    };
+  })
 };
 
 class DatabaseManager {
@@ -932,9 +965,16 @@ class DatabaseManager {
       if (fs.existsSync(DB_FILE)) {
         const raw = fs.readFileSync(DB_FILE, 'utf8');
         const parsed = JSON.parse(raw);
+        let changed = false;
         if (!parsed.memberships || !Array.isArray(parsed.memberships) || parsed.memberships.length === 0) {
           parsed.memberships = JSON.parse(JSON.stringify(SEED_DATA.memberships));
+          changed = true;
         }
+        if (!parsed.execom_members || !Array.isArray(parsed.execom_members) || parsed.execom_members.length === 0) {
+          parsed.execom_members = JSON.parse(JSON.stringify(SEED_DATA.execom_members));
+          changed = true;
+        }
+        if (changed) this.saveData(parsed);
         return parsed;
       }
       if (IS_SERVERLESS && fs.existsSync(SEED_DB_FILE)) {
@@ -942,6 +982,9 @@ class DatabaseManager {
         const parsed = JSON.parse(raw);
         if (!parsed.memberships || !Array.isArray(parsed.memberships) || parsed.memberships.length === 0) {
           parsed.memberships = JSON.parse(JSON.stringify(SEED_DATA.memberships));
+        }
+        if (!parsed.execom_members || !Array.isArray(parsed.execom_members) || parsed.execom_members.length === 0) {
+          parsed.execom_members = JSON.parse(JSON.stringify(SEED_DATA.execom_members));
         }
         this.saveData(parsed);
         return parsed;
@@ -1099,6 +1142,141 @@ class DatabaseManager {
     };
     this.saveData();
     return this.data.teams[idx];
+  }
+
+  // Execom Members & Individual QR Profiles
+  _normalizeSocialUrl(val, type) {
+    const raw = String(val || '').trim();
+    if (!raw) return '';
+    if (/^https?:\/\//i.test(raw)) return raw;
+    if (type === 'instagram') {
+      const handle = raw.replace(/^@/, '').replace(/^instagram\.com\//i, '').replace(/\/+$/, '');
+      return `https://www.instagram.com/${handle}/`;
+    }
+    if (type === 'linkedin') {
+      if (/linkedin\.com/i.test(raw)) return `https://${raw.replace(/^\/+/, '')}`;
+      return `https://www.linkedin.com/in/${raw.replace(/^@/, '')}`;
+    }
+    return raw;
+  }
+
+  _slugify(str) {
+    return String(str || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
+  getExecomMembers(filter = {}) {
+    if (!Array.isArray(this.data.execom_members)) {
+      this.data.execom_members = JSON.parse(JSON.stringify(SEED_DATA.execom_members));
+    }
+    let list = [...this.data.execom_members].sort((a, b) => (a.slot_number || 999) - (b.slot_number || 999));
+    if (filter.search) {
+      const q = String(filter.search).toLowerCase().trim();
+      list = list.filter(m =>
+        (m.name || '').toLowerCase().includes(q) ||
+        (m.role || '').toLowerCase().includes(q) ||
+        (m.department || '').toLowerCase().includes(q) ||
+        (m.phone || '').toLowerCase().includes(q) ||
+        (m.id || '').toLowerCase().includes(q)
+      );
+    }
+    return list;
+  }
+
+  getExecomMember(idOrSlug) {
+    if (!Array.isArray(this.data.execom_members)) {
+      this.data.execom_members = JSON.parse(JSON.stringify(SEED_DATA.execom_members));
+    }
+    const q = decodeURIComponent(String(idOrSlug || '')).toLowerCase().trim();
+    return this.data.execom_members.find(m =>
+      (m.id && m.id.toLowerCase() === q) ||
+      (m.slug && m.slug.toLowerCase() === q)
+    ) || null;
+  }
+
+  createExecomMember(data) {
+    if (!Array.isArray(this.data.execom_members)) {
+      this.data.execom_members = [];
+    }
+    const nextNum = this.data.execom_members.length + 1;
+    const pad = String(nextNum).padStart(2, '0');
+    const id = `execom-${pad}-${Date.now().toString().slice(-4)}`;
+    const baseSlug = this._slugify(data.slug || data.name) || id;
+    const slug = this.getExecomMember(baseSlug) ? `${baseSlug}-${pad}` : baseSlug;
+
+    const newMember = {
+      id,
+      slug,
+      slot_number: Number(data.slot_number) || nextNum,
+      name: (data.name || `Execom Member ${pad}`).trim(),
+      role: (data.role || 'Executive Committee Member').trim(),
+      department: (data.department || 'SAE FISAT Chapter').trim(),
+      year: (data.year || '2026-27').trim(),
+      photo_url: data.photo_url || '',
+      phone: (data.phone || '').trim(),
+      email: (data.email || '').trim(),
+      instagram: this._normalizeSocialUrl(data.instagram, 'instagram'),
+      linkedin: this._normalizeSocialUrl(data.linkedin, 'linkedin'),
+      updated_at: new Date().toISOString()
+    };
+    this.data.execom_members.push(newMember);
+    this.saveData();
+    return newMember;
+  }
+
+  updateExecomMember(idOrSlug, data) {
+    const member = this.getExecomMember(idOrSlug);
+    if (!member) return null;
+
+    if (data.name !== undefined) member.name = String(data.name).trim() || member.name;
+    if (data.role !== undefined) member.role = String(data.role).trim() || member.role;
+    if (data.department !== undefined) member.department = String(data.department).trim();
+    if (data.year !== undefined) member.year = String(data.year).trim();
+    if (data.photo_url !== undefined) member.photo_url = String(data.photo_url).trim();
+    if (data.phone !== undefined) member.phone = String(data.phone).trim();
+    if (data.email !== undefined) member.email = String(data.email).trim();
+    if (data.instagram !== undefined) member.instagram = this._normalizeSocialUrl(data.instagram, 'instagram');
+    if (data.linkedin !== undefined) member.linkedin = this._normalizeSocialUrl(data.linkedin, 'linkedin');
+    if (data.slot_number !== undefined) member.slot_number = Number(data.slot_number) || member.slot_number;
+    if (data.slug !== undefined && String(data.slug).trim()) {
+      const candidateSlug = this._slugify(data.slug);
+      const conflict = this.getExecomMember(candidateSlug);
+      if (!conflict || conflict.id === member.id) {
+        member.slug = candidateSlug;
+      }
+    }
+    member.updated_at = new Date().toISOString();
+    this.saveData();
+    return member;
+  }
+
+  bulkUpsertExecomMembers(rows = []) {
+    if (!Array.isArray(this.data.execom_members)) {
+      this.data.execom_members = JSON.parse(JSON.stringify(SEED_DATA.execom_members));
+    }
+    const updated = [];
+    rows.forEach((row, idx) => {
+      const slot = Number(row.slot_number) || (idx + 1);
+      const target = (row.id && this.getExecomMember(row.id)) ||
+                     this.data.execom_members.find(m => m.slot_number === slot);
+      if (target) {
+        updated.push(this.updateExecomMember(target.id, { ...row, slot_number: slot }));
+      } else {
+        updated.push(this.createExecomMember({ ...row, slot_number: slot }));
+      }
+    });
+    return updated;
+  }
+
+  deleteExecomMember(idOrSlug) {
+    if (!Array.isArray(this.data.execom_members)) return false;
+    const target = this.getExecomMember(idOrSlug);
+    if (!target) return false;
+    this.data.execom_members = this.data.execom_members.filter(m => m.id !== target.id);
+    this.saveData();
+    return true;
   }
 
   // Registrations
